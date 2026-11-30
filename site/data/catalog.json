@@ -133,7 +133,16 @@
         "bio_source": "https://en.wikipedia.org/wiki/Armand_Hammer_(group)",
         "wiki": "https://en.wikipedia.org/wiki/Armand_Hammer_(group)",
         "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.",
-        "facebook": "https://www.facebook.com/hammerandarm"
+        "facebook": "https://www.facebook.com/hammerandarm",
+        "bandcamp": "https://armandhammer.bandcamp.com/",
+        "twitter": "https://twitter.com/BackwoodzHipHop",
+        "social_source": "https://armandhammer.bandcamp.com/",
+        "instagram": "https://www.instagram.com/armandhammernyc/",
+        "photo": {
+          "url": "https://f4.bcbits.com/img/0033459421_21.jpg",
+          "source": "https://armandhammer.bandcamp.com/",
+          "license": "Direitos reservados · imagem externa"
+        }
       }
     ],
     "audio_links": [
@@ -146,7 +155,8 @@
     "duration": "43 min 28 s",
     "metadata_checked": "2026-11-30",
     "profile_v2": true,
-    "profile_v3": true
+    "profile_v3": true,
+    "profile_v4": true
   },
   {
     "id": "fine-jazz",
@@ -201,7 +211,8 @@
         "end": null,
         "genres": "hypnagogic pop",
         "bio": "Artista individual · Copenhagen · hypnagogic pop",
-        "bio_source": "https://musicbrainz.org/artist/8d50e39f-d7b1-405b-bd16-08ed4e5a398a"
+        "bio_source": "https://musicbrainz.org/artist/8d50e39f-d7b1-405b-bd16-08ed4e5a398a",
+        "instagram": "https://www.instagram.com/fineglindvad/"
       }
     ],
     "audio_links": [
@@ -226,7 +237,9 @@
       "area": "Copenhaga, Dinamarca",
       "bio_source": "https://www.inreal.life/fine",
       "instagram": "https://www.instagram.com/finefinefineofficial/"
-    }
+    },
+    "profile_v3": true,
+    "profile_v4": true
   },
   {
     "id": "alchemical",
@@ -282,7 +295,8 @@
       "This Is How It Should Be Done",
       "Why Not Dream"
     ],
-    "spotify_checked": "2026-11-30"
+    "spotify_checked": "2026-11-30",
+    "spotify_v3_checked": "2026-11-30"
   },
   {
     "id": "worldpeace-tea",
@@ -484,7 +498,21 @@
       "bio": "Projeto do compositor e multi-instrumentista francês Pascal Bideau, sediado em Londres. Formado em música no Goldsmiths College, cruza jazz, minimalismo e texturas eletrónicas e trabalha também na composição para cinema e publicidade. Estreou-se com Fleeting Future (2022), na Tonal Union.",
       "area": "Londres, Reino Unido",
       "bio_source": "https://www.erasedtapesmusic.com/composers/akusmi",
-      "website": "https://akusmi.bandcamp.com/"
+      "website": "https://akusmi.bandcamp.com/",
+      "instagram": "https://www.instagram.com/akusmi/",
+      "facebook": "https://www.facebook.com/akusmimusic",
+      "twitter": "https://twitter.com/akusmi",
+      "youtube": "https://www.youtube.com/@Akusmi",
+      "bandcamp": "https://akusmi.bandcamp.com/",
+      "social_source": "https://akusmi.bandcamp.com/album/terra-incognita",
+      "photo": {
+        "url": "https://twistedsoulmusic.org/wp-content/uploads/2022/07/Twistedsoul-Pascal-Bideau-aka-Akusmi.jpg",
+        "original_url": "https://images.squarespace-cdn.com/content/v1/56265f36e4b0bfe43101fcba/1647709862163-7FVCAPKKV5HCX402M6VV/image-asset.jpeg",
+        "author": "Alex Kozobolis",
+        "source": "https://twistedsoulmusic.org/2022/07/13/album-akusmi-fleeting-future/",
+        "license": "Direitos reservados · imagem externa",
+        "fallback_source": "https://www.alexkozobolis.com/portraits/"
+      }
     },
     "profile_v3": true,
     "spotify_v3_checked": "2026-11-30"
@@ -726,16 +754,27 @@
         "website": "https://www.thebeatles.com/",
         "wikidata": "https://www.wikidata.org/wiki/Q1299",
         "photo": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Beatles_Trenter_1963.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source": "https://commons.wikimedia.org/wiki/File:Beatles_Trenter_1963.jpg",
-          "author": "Bo Trenter",
-          "license": "Public domain",
-          "license_url": ""
+          "url": "https://www.thebeatles.com/sites/default/files/styles/responsive_thumbnail_mobile/public/2026-09/A-BWT-32.jpg?itok=6NA1fKS-",
+          "source": "https://www.thebeatles.com/",
+          "license": "Direitos reservados · imagem externa"
         },
-        "bio": "The Beatles foi uma banda de rock britânica formada na cidade de Liverpool em 1960. A formação mais conhecida da banda contava com John Lennon, Paul McCartney, George Harrison e Ringo Starr. Amplamente reconhecida como a maior e mais influente banda da história da música popular, foi essencial para o desenvolvimento da contracultura da década de 1960 e para o reconhecimento da música popular como forma de arte.",
+        "bio": "The Beatles foi uma banda de rock britânica formada na cidade de Liverpool em 1960. A formação mais conhecida da banda contava com John Lennon, Paul McCartney, George Harrison e Ringo Starr. Amplamente reconhecida como a maior e mais influente banda da história da música popular, foi essencial para o desenvolvimento da contracultura da década de 1960 e para o reconhecimento da música popular como forma de arte. Enraizados no skiffle, beat e o rock and roll dos anos 1950, os Beatles mais tarde experimentaram com diversos gêneros, desde baladas pop e a música indiana até a música psicodélica e o hard rock, e incorporaram elementos clássicos de maneiras inovadoras.",
         "bio_source": "https://pt.wikipedia.org/wiki/The_Beatles",
         "wiki": "https://pt.wikipedia.org/wiki/The_Beatles",
-        "bio_license": "Excerto da Wikipédia (pt), CC BY-SA 4.0; consultar artigo e histórico de autores."
+        "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.",
+        "photo_alternatives": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:The_Fabs.JPG",
+            "source": "https://commons.wikimedia.org/wiki/File:The_Fabs.JPG",
+            "license": "Direitos reservados · imagem externa"
+          }
+        ],
+        "twitter": "https://twitter.com/thebeatles",
+        "facebook": "https://www.facebook.com/thebeatles",
+        "instagram": "https://www.instagram.com/thebeatles/",
+        "tiktok": "https://www.tiktok.com/@thebeatles",
+        "youtube": "https://www.youtube.com/channel/UCc4K7bAqpdBP8jh1j9XZAww",
+        "soundcloud": "https://soundcloud.com/thebeatles"
       }
     ],
     "album_context": "Abbey Road é o décimo primeiro álbum de estúdio da banda britânica de rock The Beatles, lançado em 26 de setembro de 1969 pela Apple Records. É o último álbum que o grupo gravou, embora Let It Be (1970) tenha sido o último álbum concluído antes da separação da banda em abril de 1970. Foi gravado principalmente em abril, julho e agosto de 1969, e liderou as paradas de discos nos Estados Unidos e no Reino Unido.",
@@ -779,7 +818,9 @@
     "duration": "47 min 25 s",
     "engineer": "Geoff Emerick, Phil McDonald, Jeff Jarratt, Glyn Johns, Barry Sheffield",
     "metadata_checked": "2026-11-30",
-    "spotify_checked": "2026-11-30"
+    "spotify_checked": "2026-11-30",
+    "profile_v3": true,
+    "profile_v4": true
   },
   {
     "id": "coltrane-love",
@@ -874,7 +915,8 @@
       "A Love Supreme, Part 1: Acknowledgement",
       "A Love Supreme, Part 3: Pursuance / A Love Supreme, Part 4: Psalm"
     ],
-    "spotify_checked": "2026-11-30"
+    "spotify_checked": "2026-11-30",
+    "spotify_v3_checked": "2026-11-30"
   },
   {
     "id": "marvin-going",
@@ -905,6 +947,26 @@
       {
         "label": "Discogs · edição / créditos",
         "url": "https://www.discogs.com/master/66631"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/7860944"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/1800298"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/16949523"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/5087532"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/2024469"
       }
     ],
     "artist_profiles": [
@@ -917,16 +979,59 @@
         "end": "1984-04-01",
         "genres": "soul, funk, motown, smooth soul",
         "wikidata": "https://www.wikidata.org/wiki/Q189758",
-        "bio": "Marvin Gaye (Washington, 2 de abril de 1939 – Los Angeles, 1 de abril de 1984), nascido Marvin Pentz Gay, Jr., foi um cantor popular de soul e R&B, arranjador, multi-instrumentista, compositor e produtor. Ganhou fama internacional durante os anos 1960 e 1970 como um artista da gravadora Motown.\nO início da carreira do cantor foi em 1961, na Motown, onde Gaye rapidamente se tornaria o principal cantor da gravadora e emplacaria numerosos sucessos durante os anos sessenta, entre eles \"Stubborn Kind of Fellow\", \"How Sweet It Is (To Be Loved By You)\", \"I Heard It Through the Grapevine\" e vários duetos com Tammi Terrell, incluindo \"Ain't No Mountain High Enough\" e \"You're All I Need to Get By\", antes de mudar sua própria forma de se expressar musicalmente.",
+        "bio": "Marvin Gaye (Washington, 2 de abril de 1939 – Los Angeles, 1 de abril de 1984), nascido Marvin Pentz Gay, Jr., foi um cantor popular de soul e R&B, arranjador, multi-instrumentista, compositor e produtor. Ganhou fama internacional durante os anos 1960 e 1970 como um artista da gravadora Motown.\nO início da carreira do cantor foi em 1961, na Motown, onde Gaye rapidamente se tornaria o principal cantor da gravadora e emplacaria numerosos sucessos durante os anos sessenta, entre eles \"Stubborn Kind of Fellow\", \"How Sweet It Is (To Be Loved By You)\", \"I Heard It Through the Grapevine\" e vários duetos com Tammi Terrell, incluindo \"Ain't No Mountain High Enough\" e \"You're All I Need to Get By\", antes de mudar sua própria forma de se expressar musicalmente. Gaye é importante por sua luta por produzir seus sucessos, mas criativamente restritivo — no processo de gravação da Motown, intérpretes, c",
         "bio_source": "https://pt.wikipedia.org/wiki/Marvin_Gaye",
         "wiki": "https://pt.wikipedia.org/wiki/Marvin_Gaye",
-        "bio_license": "Excerto da Wikipédia (pt), CC BY-SA 4.0; consultar artigo e histórico de autores."
+        "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.",
+        "facebook": "https://www.facebook.com/MarvinGaye",
+        "youtube": "https://www.youtube.com/channel/UCq1KEhv1y-z6QEFIaMccLxg",
+        "instagram": "https://www.instagram.com/officialmarvingayemusic/",
+        "tiktok": "https://www.tiktok.com/@marvingaye",
+        "soundcloud": "https://soundcloud.com/marvin-gaye",
+        "website": "https://www.marvingaye.net/",
+        "photo": {
+          "url": "https://commons.wikimedia.org/wiki/File:Marvin_Gaye_(1973).png",
+          "source": "https://commons.wikimedia.org/wiki/File:Marvin_Gaye_(1973).png",
+          "license": "Direitos reservados · imagem externa"
+        }
       }
     ],
     "profile_v2": true,
     "album_context": "What's Going On é um álbum de soul do cantor norte-americano Marvin Gaye, lançado em  21 de maio de 1971. O LP refletiu o início de uma nova tendência na soul music norte-americana. Com letras introspectivas sobre o abuso nas drogas, a pobreza e a Guerra do Vietnã, ele  tornou-se imediatamente uma sensação e é considerado, pela crítica, não só um marco da música pop, como também um dos maiores álbuns de todos os tempos.",
     "context_source": "https://pt.wikipedia.org/wiki/What%27s_Going_On",
-    "spotify": "https://open.spotify.com/album/2v6ANhWhZBUKkg6pJJBs3B"
+    "spotify": "https://open.spotify.com/album/2v6ANhWhZBUKkg6pJJBs3B",
+    "profile_v3": true,
+    "profile_v4": true,
+    "audio_links": [
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/us-en/album/whats-going-on-marvin-gaye/0060253780989?qref=dpa"
+      },
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://open.qobuz.com/album/0060253780989"
+      },
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/us-en/album/whats-going-on-marvin-gaye/0060253780989"
+      },
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/gb-en/album/whats-going-on-marvin-gaye/ib1sr8oho7j1a"
+      }
+    ],
+    "cd_source": "https://musicbrainz.org/release/22f960af-4341-462c-aca9-d84bb25007a1",
+    "release_formats": "12\" Vinyl, CD, Digital Media, Hybrid SACD (CD layer), Hybrid SACD (SACD layer, 2 channels), SHM-CD, Blu-ray, HQCD",
+    "track_count": 9,
+    "sample_tracks": [
+      "What’s Going On",
+      "Inner City Blues (Make Me Wanna Holler)"
+    ],
+    "duration": "35 min 21 s",
+    "mixing": "Lawrence Miles",
+    "metadata_checked": "2026-11-30",
+    "spotify_checked": "2026-11-30",
+    "spotify_v3_checked": "2026-11-30"
   },
   {
     "id": "james-apollo",
