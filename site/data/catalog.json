@@ -178,7 +178,9 @@
         "type": "Artista individual",
         "begin": null,
         "end": null,
-        "genres": "hypnagogic pop"
+        "genres": "hypnagogic pop",
+        "bio": "Artista individual · Copenhagen · hypnagogic pop",
+        "bio_source": "https://musicbrainz.org/artist/8d50e39f-d7b1-405b-bd16-08ed4e5a398a"
       }
     ],
     "audio_links": [
@@ -189,7 +191,14 @@
     ],
     "release_formats": "Digital Media",
     "duration": "35 min 27 s",
-    "metadata_checked": "2026-11-30"
+    "metadata_checked": "2026-11-30",
+    "profile_v2": true,
+    "spotify": "https://open.spotify.com/album/04vD00822fgNjeKsJTldbT",
+    "sample_tracks": [
+      "The thing",
+      "Much to say"
+    ],
+    "spotify_checked": "2026-11-30"
   },
   {
     "id": "alchemical",
@@ -225,7 +234,9 @@
         "type": "Grupo",
         "begin": null,
         "end": null,
-        "genres": ""
+        "genres": "",
+        "bio": "Grupo",
+        "bio_source": "https://musicbrainz.org/artist/b0bad557-ec87-4e74-b690-1fbae06fc3ee"
       }
     ],
     "credit_links": [
@@ -237,7 +248,13 @@
     "release_formats": "Digital Media",
     "track_count": 8,
     "duration": "46 min 21 s",
-    "metadata_checked": "2026-11-30"
+    "metadata_checked": "2026-11-30",
+    "profile_v2": true,
+    "sample_tracks": [
+      "This Is How It Should Be Done",
+      "Why Not Dream"
+    ],
+    "spotify_checked": "2026-11-30"
   },
   {
     "id": "worldpeace-tea",
@@ -270,7 +287,24 @@
         "label": "Qobuz · créditos",
         "url": "https://www.qobuz.com/es-es/album/stick-around-for-tea-worldpeace-dmt/ga99j1894ih88"
       }
-    ]
+    ],
+    "cover_alt": "https://coverartarchive.org/release-group/be19463d-3b24-4697-a05b-3e637dc28b61/front-500",
+    "spotify": "https://open.spotify.com/album/6fHv4lP1mfXizl1StQkRLU",
+    "audio_links": [
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/gb-en/album/stick-around-for-tea-worldpeace-dmt/ga99j1894ih88"
+      }
+    ],
+    "release_formats": "Digital Media",
+    "track_count": 12,
+    "sample_tracks": [
+      "School's Out!",
+      "End Song"
+    ],
+    "duration": "32 min 38 s",
+    "metadata_checked": "2026-11-30",
+    "spotify_checked": "2026-11-30"
   },
   {
     "id": "sofie-biva",
@@ -386,7 +420,9 @@
         "type": "Artista individual",
         "begin": null,
         "end": null,
-        "genres": "electronic, jazz, minimalism, ambient"
+        "genres": "electronic, jazz, minimalism, ambient",
+        "bio": "Artista individual · London · electronic, jazz, minimalism, ambient",
+        "bio_source": "https://musicbrainz.org/artist/d47ed907-7067-450e-b2ac-03aaed7076a2"
       }
     ],
     "audio_links": [
@@ -396,7 +432,15 @@
       }
     ],
     "release_formats": "Digital Media",
-    "metadata_checked": "2026-11-30"
+    "metadata_checked": "2026-11-30",
+    "profile_v2": true,
+    "track_count": 7,
+    "sample_tracks": [
+      "A Waking Dream",
+      "Dawning Dusk"
+    ],
+    "duration": "47 min 47 s",
+    "spotify_checked": "2026-11-30"
   },
   {
     "id": "miles-kind",
@@ -471,7 +515,8 @@
     "release_formats": "Reel-to-reel, 12\" Vinyl, Cassette, CD, DVD-Video, SACD (2 channels), SACD (multichannel), Hybrid SACD",
     "track_count": 5,
     "duration": "45 min 08 s",
-    "metadata_checked": "2026-11-30"
+    "metadata_checked": "2026-11-30",
+    "spotify": "https://open.spotify.com/album/1weenld61qoidwYuZ1GESA"
   },
   {
     "id": "joni-blue",
@@ -553,7 +598,8 @@
     "track_count": 10,
     "duration": "36 min 14 s",
     "engineer": "Henry Lewy",
-    "metadata_checked": "2026-11-30"
+    "metadata_checked": "2026-11-30",
+    "spotify": "https://open.spotify.com/album/1vz94WpXDVYIEGja8cjFNa"
   },
   {
     "id": "beatles-abbey",
