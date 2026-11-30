@@ -1,49 +1,22 @@
-# needle. — 0.1.0
+# needle. — 0.1.1 | atualização incremental
 
-Um álbum por dia, escolhido para todos os visitantes. Página pública, sem conta, em português de Portugal. HTML/CSS/JavaScript nativos, Python 3.12 para a atualização, GitHub Pages para alojamento. Não é necessário Node, npm ou um backend.
+## Atualizar a instalação existente (não criar outro repositório)
 
-## Publicar no GitHub Pages
+1. Extrai o ZIP na raiz de uma cópia **atual** do repositório GitHub, ou carrega os ficheiros extraídos na raiz do repositório existente. Confirma a substituição dos ficheiros de código. Não apagues nem substituas `site/data/catalog.json` ou `site/data/agenda.json`: estes dois ficheiros **não estão incluídos** no ZIP de atualização, de propósito.
+2. Mantém a configuração de Pages e o endereço atual. Faz commit/push para `main` (ou carrega os ficheiros pelo GitHub). O workflow já existente corre automaticamente; também podes usar Actions → needle — atualizar e publicar → Run workflow.
+3. Aguarda que o workflow termine no GitHub e atualiza a página. O rodapé deve indicar v0.1.1. Se ainda vires a versão antiga, atualiza novamente; o novo service worker é instalado automaticamente. Não precisas de limpar os dados do site (isso apagaria os favoritos e avaliações locais).
 
-1. Cria um repositório **público**, por exemplo `needle`, no GitHub, com a branch `main`.
-2. Extrai o ZIP. Coloca **todo o conteúdo** na raiz do repositório, incluindo a pasta oculta `.github`. Não coloques a pasta `needle-0.1.0` inteira dentro do repositório.
-3. Em **Settings → Pages → Build and deployment → Source**, escolhe **GitHub Actions**.
-4. Em **Actions → needle — atualizar e publicar → Run workflow**, escolhe `main` e executa. Se o workflow não estiver visível, confirma que `.github/workflows/needle.yml` está na raiz e que Actions está ativo.
-5. No final, consulta o URL publicado em **Settings → Pages**. Normalmente é `https://UTILIZADOR.github.io/needle/`.
+## O que muda
 
-O workflow precisa de poder escrever na branch `main` e publicar no ambiente `github-pages`. Se o repositório impedir o push do bot, ajusta as permissões e regras da branch (Settings → Actions → General e Settings → Rules). Se houver alterações concorrentes, volta a executar o workflow. Não é preciso configurar chaves. A atualização está agendada para as 03:17 e 15:17, hora de Lisboa. GitHub Actions pode atrasar ou suspender tarefas agendadas em repositórios públicos inativos.
+- O evento `visibilitychange` deixa de reconstruir a página indiscriminadamente. Atualização de dados após 15 minutos, sem redesenhar se o álbum visível for igual. Na mudança de dia, mantém a regra de meia-noite de Lisboa. Favoritos, estado ouvido e estrelas mudam sem reconstruir o álbum. Cache de capas com limite de 60 entradas, fallback quando disponível; a cor amostrada também é reutilizada na sessão. Uma imagem externa pode continuar indisponível se a fonte falhar.
+- Nome do artista abre uma ficha com biografia, origem, tipo, datas, géneros e fontes, quando disponíveis. MusicBrainz + Wikidata + Wikipédia (excertos atribuídos e licenciados CC BY-SA). Preferência por português, inglês como alternativa. Sem consulta por nome ambíguo à Wikipédia: usa ligações da entidade MusicBrainz. Algumas fichas iniciais têm uma alternativa editorial verificada.
+- A recolha MusicBrainz consulta até três edições oficiais do ano original, incluindo relações ao nível das gravações, e regista os links das fontes. Apresenta também mistura, duração, faixas e formatos de edição. Se não há crédito do ano original, não atribui automaticamente crédito de remaster a gravação original.
+- Os links de edições Discogs, Bandcamp, Qobuz e TIDAL que o MusicBrainz documenta são apresentados quando encontrados. Os dados verificados manualmente em `scripts/verified.json` são adicionados sem substituir valores existentes; inclui nove novas referências de resolução Qobuz e créditos de artistas/editoras. Resolução Qobuz de uma edição e região específicas, não promessa de qualidade TIDAL. O CD áudio é uma referência PCM de 16 bits/44,1 kHz apenas quando existe edição CD documentada. Não comprova resolução do master. Gravação analógica não tem profundidade de bits ou frequência de amostragem original. Não se usam APIs privadas nem se inventam valores.
+- O enriquecimento corre em lotes até oito álbuns por execução, priorizando a agenda e preenchendo o restante catálogo progressivamente. Dados não obtidos podem ser revistos nas execuções posteriores. O catálogo continua a ser atualizado com Pitchfork e MusicBrainz; os limites das fontes mantêm-se. Os comentários editoriais novos continuam a ser genéricos quando não há uma nota individual verificada. Não existe ainda um catálogo de 3000 clássicos ou garantia de resolução digital automática para todos os discos.
+- Agenda, proporção 70/30, histórico, dados locais, PWA, exportação/importação e links TIDAL mantêm-se. Não é necessário configurar chaves novas.
 
-## Testar localmente (Windows)
+## Validação
 
-Com Python instalado, abre PowerShell na pasta extraída:
+Com os dados existentes no repositório, `python -m unittest discover -s scripts -v` executa oito testes (agenda e enriquecimento). Também foram verificadas a sintaxe JavaScript e Python. O navegador de teste bloqueou o acesso ao servidor local; a correção visual e as integrações externas devem ser confirmadas no GitHub e num navegador real. Para verificar localmente: `python -m http.server 8000 --directory site` e abrir http://localhost:8000. Não é necessário recompilar nem instalar dependências.
 
-```powershell
-py -3 -m http.server 8000 --directory site
-```
-
-Abre `http://localhost:8000` no browser. Não abras o HTML diretamente por `file://`, porque o carregamento dos JSON e a PWA dependem de HTTP. O pacote contém a agenda de 30/11 a 02/12/2026; para uma data posterior, corre `py -3 scripts/update.py` com acesso à Internet antes do teste. O modo offline só usa o catálogo incluído:
-
-```powershell
-py -3 scripts/update.py --offline
-py -3 -m unittest discover -s scripts -v
-```
-
-## Funcionamento
-
-- O sorteio é feito no script, não no navegador. Cada bloco fixo de dez dias, iniciado em 30/11/2026, contém sete dias de lançamentos recentes e três de clássicos, em ordem pseudoaleatória. A escolha usa apenas álbuns ainda não atribuídos. A janela de seis meses é de calendário.
-- `site/data/agenda.json` é o registo público das escolhas. O script nunca altera entradas existentes e prepara hoje e os dois dias seguintes. Se não existir um candidato elegível, deixa a data indisponível e tenta novamente na atualização seguinte; não troca de categoria nem repete discos. O histórico começa no lançamento, não inventa datas anteriores. Uma data perdida não é preenchida retroativamente.
-- O botão apenas revela a edição comum a todos. Limpar a cache não permite sortear um disco diferente. GitHub Pages é estático: um utilizador técnico pode consultar os JSON, descobrir as escolhas futuras e manipular o relógio do dispositivo. Não existe imposição segura de acesso temporal no servidor. Os dados pessoais são locais e podem ser apagados ou exportados/importados. A edição muda à meia-noite de Lisboa.
-- Tema adaptado por análise da capa quando o servidor da imagem permite CORS, com cor definida no catálogo como alternativa. Sem conta, anúncios, analytics ou reprodução integrada.
-- Os links TIDAL são diretos quando confirmados; caso contrário abre uma pesquisa. A disponibilidade no serviço pode depender da região e subscrição.
-- A PWA inclui manifesto, ícones e service worker para cache do site e JSON. As capas externas podem precisar de rede. No Android/Chrome, usa Instalar; no iOS/Safari, Partilhar → Adicionar ao ecrã principal. A opção depende do browser.
-
-## Fontes e limitações do catálogo
-
-A primeira versão inclui 14 álbuns (7 recentes + 7 clássicos) com comentários originais. A atualização tenta acrescentar lançamentos a partir do feed oficial Pitchfork Best New Albums; só aceita correspondência exata de artista/título e um release-group do MusicBrainz classificado como Album, sem tipos secundários além de Live. A data original precisa de estar completa e dentro da janela. A atualização dos clássicos usa a série MusicBrainz da Rolling Stone 500 Greatest Albums 2023, em lotes até 20, excluindo coletâneas, EPs e bandas sonoras identificadas. O catálogo não contém ainda os 3.000 clássicos propostos inicialmente. Esta fonte suplementa a seleção inicial com referência ao Acclaimed Music. Não se copia o texto das críticas. Entradas automáticas têm uma nota genérica claramente assinalada, até edição manual de `comment`.
-
-O MusicBrainz fornece metadados e créditos de algumas edições, com pedidos espaçados a pelo menos 1,15 s. Nem todas as relações ou capas existem. O Cover Art Archive fornece capas quando disponíveis, e algumas entradas usam um URL externo de capa indicado na referência crítica; verifica os direitos de utilização dessas imagens antes de alargar a distribuição pública. Qobuz/Bandcamp são fontes manuais para resolução digital de edições concretas. Não se consulta uma API privada de TIDAL ou Qobuz. Não se assume que a edição digital tenha a resolução do master original. O catálogo pode ser enriquecido manualmente no JSON com `original`, `original_medium`, `original_bits`, `original_khz`, `bits`, `khz`, `edition`, `format`, `audio_source`, `studio`, `producers`, `engineer`, `mastering`, `credit_source` e `tidal`. Não preencher sem evidência.
-
-Fontes: https://pitchfork.com/info/rss/ · https://musicbrainz.org/doc/MusicBrainz_API · https://coverartarchive.org/ · https://www.acclaimedmusic.net/ · https://musicbrainz.org/series/bb3d9d84-75b8-4e67-8ad7-dcc38f764bf3 · https://www.qobuz.com/
-
-## Estado de validação
-
-Testes unitários da agenda (70/30, ausência de repetições, invariância a alterações de ordem, janela de seis meses, integridade de referências e catálogo vazio): passaram. JavaScript e service worker: verificação sintática Node passou. O ambiente de desenvolvimento bloqueou o navegador Chromium (ERR_BLOCKED_BY_ADMINISTRATOR) e as chamadas externas não foram executadas. A atualização online, o carregamento real de capas, a PWA e a publicação efetiva precisam de ser validados na primeira execução do GitHub Actions e num browser real. A recolha automática é experimental e pode exigir ajustes se o feed mudar ou o MusicBrainz não tiver dados. O site não foi publicado numa conta GitHub.
+Fontes técnicas: https://musicbrainz.org/doc/MusicBrainz_API · https://www.mediawiki.org/wiki/Extension:TextExtracts · https://www.wikidata.org/ · https://support.tidal.com/hc/en-us/articles/17412130162961-HiRes-FLAC-audio. As URLs das fontes de créditos e resolução constam no ficheiro `scripts/verified.json` e são publicadas nos álbuns.
