@@ -530,7 +530,14 @@
     "track_count": 5,
     "duration": "45 min 08 s",
     "metadata_checked": "2026-11-30",
-    "spotify": "https://open.spotify.com/album/1weenld61qoidwYuZ1GESA"
+    "spotify": "https://open.spotify.com/album/1weenld61qoidwYuZ1GESA",
+    "album_context": "Kind of Blue é um álbum de estúdio do músico estadunidense de jazz Miles Davis, lançado em 17 de agosto de 1959 pela Columbia Records, tanto em mono como em estéreo. As sessões de gravação para o disco foram realizadas no 30th Street Studio, na cidade de Nova Iorque, em 2 de março e 22 de abril daquele ano. Os encontros contaram com o conjunto sexteto de Davis, constituído pelo pianista Bill Evans, o baterista Jimmy Cobb, o baixista Paul Chambers e os saxofonistas John Coltrane e Julian \"Cannonball\" Adderley.",
+    "context_source": "https://pt.wikipedia.org/wiki/Kind_of_Blue",
+    "sample_tracks": [
+      "So What",
+      "All Blues"
+    ],
+    "spotify_checked": "2026-11-30"
   },
   {
     "id": "joni-blue",
@@ -613,7 +620,15 @@
     "duration": "36 min 14 s",
     "engineer": "Henry Lewy",
     "metadata_checked": "2026-11-30",
-    "spotify": "https://open.spotify.com/album/1vz94WpXDVYIEGja8cjFNa"
+    "spotify": "https://open.spotify.com/album/1vz94WpXDVYIEGja8cjFNa",
+    "profile_v2": true,
+    "album_context": "Blue é o quarto álbum de estúdio da cantora e compositora canadense Joni Mitchell e é creditado tanto pela critica especializada, quanto por fãs da artista, como o seu melhor disco, tendo grandiosa influência e prestigio no mundo da música desde o seu lançamento. O álbum é também comumente citado como um dos melhores já feitos, ocupando sempre lugar de destaque nas listas de “melhores álbuns de todos os tempos”. Foi certificado de ouro e chegou a atingir o #15 lugar nas paradas da Billboard daquele mesmo ano.",
+    "context_source": "https://pt.wikipedia.org/wiki/Blue_(%C3%A1lbum_de_Joni_Mitchell)",
+    "sample_tracks": [
+      "All I Want",
+      "The Last Time I Saw Richard"
+    ],
+    "spotify_checked": "2026-11-30"
   },
   {
     "id": "beatles-abbey",
@@ -644,6 +659,26 @@
       {
         "label": "Discogs · edição / créditos",
         "url": "https://www.discogs.com/master/24047"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/2289941"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/6033667"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/2498807"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/3964466"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/4771659"
       }
     ],
     "artist_profiles": [
@@ -657,6 +692,13 @@
         "genres": "rock, pop, pop rock, merseybeat",
         "website": "https://www.thebeatles.com/",
         "wikidata": "https://www.wikidata.org/wiki/Q1299",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Beatles_Trenter_1963.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source": "https://commons.wikimedia.org/wiki/File:Beatles_Trenter_1963.jpg",
+          "author": "Bo Trenter",
+          "license": "Public domain",
+          "license_url": ""
+        },
         "bio": "The Beatles foi uma banda de rock britânica formada na cidade de Liverpool em 1960. A formação mais conhecida da banda contava com John Lennon, Paul McCartney, George Harrison e Ringo Starr. Amplamente reconhecida como a maior e mais influente banda da história da música popular, foi essencial para o desenvolvimento da contracultura da década de 1960 e para o reconhecimento da música popular como forma de arte.",
         "bio_source": "https://pt.wikipedia.org/wiki/The_Beatles",
         "wiki": "https://pt.wikipedia.org/wiki/The_Beatles",
@@ -664,7 +706,47 @@
       }
     ],
     "album_context": "Abbey Road é o décimo primeiro álbum de estúdio da banda britânica de rock The Beatles, lançado em 26 de setembro de 1969 pela Apple Records. É o último álbum que o grupo gravou, embora Let It Be (1970) tenha sido o último álbum concluído antes da separação da banda em abril de 1970. Foi gravado principalmente em abril, julho e agosto de 1969, e liderou as paradas de discos nos Estados Unidos e no Reino Unido.",
-    "context_source": "https://pt.wikipedia.org/wiki/Abbey_Road"
+    "context_source": "https://pt.wikipedia.org/wiki/Abbey_Road",
+    "profile_v2": true,
+    "audio_links": [
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/nl-nl/album/abbey-road-the-beatles/trrcz9pvaaz6b"
+      },
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/gb-en/album/abbey-road-the-beatles/k0c227lzs5owa"
+      },
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://open.qobuz.com/album/k0c227lzs5owa"
+      },
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/ch-de/album/-/trrcz9pvaaz6b"
+      },
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/gb-en/album/abbey-road-the-beatles/trrcz9pvaaz6b"
+      },
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/us-en/album/abbey-road-the-beatles/trrcz9pvaaz6b"
+      }
+    ],
+    "tidal": "https://tidal.com/album/118390427",
+    "cd_source": "https://musicbrainz.org/release/6bb3793b-f991-378e-9bff-0bd3117f2298",
+    "spotify": "https://open.spotify.com/album/0ETFjACtuP2ADo6LFhL6HN",
+    "release_formats": "12\" Vinyl, Digital Media, CD, Cassette, Enhanced CD, SHM-CD, Blu-ray, Reel-to-reel",
+    "track_count": 17,
+    "sample_tracks": [
+      "Come Together",
+      "Her Majesty"
+    ],
+    "duration": "47 min 25 s",
+    "engineer": "Geoff Emerick, Phil McDonald, Jeff Jarratt, Glyn Johns, Barry Sheffield",
+    "metadata_checked": "2026-11-30",
+    "spotify_checked": "2026-11-30"
   },
   {
     "id": "coltrane-love",
@@ -750,7 +832,16 @@
     "track_count": 3,
     "duration": "33 min 04 s",
     "engineer": "Rudy van Gelder",
-    "metadata_checked": "2026-11-30"
+    "metadata_checked": "2026-11-30",
+    "profile_v2": true,
+    "album_context": "A Love Supreme é um álbum de estúdio do saxofonista e compositor de jazz norte-americano John Coltrane. O álbum foi gravado em uma única sessão, no dia 9 de dezembro de 1964, no Van Gelder Studio em Englewood Cliffs, Nova Jersey. Para gravar A Love Supreme, Coltrane liderou um quarteto formado pelo pianista McCoy Tyner, o baixista Jimmy Garrison e o baterista Elvin Jones.",
+    "context_source": "https://pt.wikipedia.org/wiki/A_Love_Supreme",
+    "spotify": "https://open.spotify.com/album/3JRgE1OqN7A8wrYqFxDfJO",
+    "sample_tracks": [
+      "A Love Supreme, Part 1: Acknowledgement",
+      "A Love Supreme, Part 3: Pursuance / A Love Supreme, Part 4: Psalm"
+    ],
+    "spotify_checked": "2026-11-30"
   },
   {
     "id": "marvin-going",
@@ -957,6 +1048,24 @@
     "duration": "77 min 46 s",
     "mixing": "Commissioner Gordon, Warren Riker, Greg Thompson, Jamie Siegel, Storm Jefferson, Devon Kirkpatrick",
     "engineer": "Commissioner Gordon, Brian Vibberts, Tony Prendatt",
-    "metadata_checked": "2026-11-30"
+    "metadata_checked": "2026-11-30",
+    "artist_profiles": [
+      {
+        "name": "Ms. Lauryn Hill",
+        "source": "https://musicbrainz.org/artist/e8414012-4a1c-4ad4-be5e-fc55294e28cc",
+        "area": "East Orange",
+        "type": "Artista individual",
+        "begin": "1975-05-26",
+        "end": null,
+        "genres": "hip hop, neo soul, alternative hip hop, contemporary r&b",
+        "website": "https://www.mslaurynhill.com/",
+        "wikidata": "https://www.wikidata.org/wiki/Q214226",
+        "bio": "Lauryn Noel Hill (East Orange, 26 de Maio de 1975) é uma rapper, cantora, compositora e produtora musical estadunidense. Ela é reconhecida pela crítica musical como uma das artistas musicais mais influentes de sua geração. Hill é reconhecida por quebrar barreiras para rappers femininas, contribuindo para o sucesso mainstream do hip-hop e do neo soul, e combinando rap com vocais melódicos.",
+        "bio_source": "https://pt.wikipedia.org/wiki/Lauryn_Hill",
+        "wiki": "https://pt.wikipedia.org/wiki/Lauryn_Hill",
+        "bio_license": "Excerto da Wikipédia (pt), CC BY-SA 4.0; consultar artigo e histórico de autores."
+      }
+    ],
+    "profile_v2": true
   }
 ]
