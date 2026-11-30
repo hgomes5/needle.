@@ -16,7 +16,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -38,6 +38,9 @@ jobs:
             git commit -m 'needle: atualização da agenda e catálogo'
             git push origin HEAD:main
           fi
+      - name: Preparar capas para partilha
+        continue-on-error: true
+        run: python scripts/share_art.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
