@@ -14,7 +14,8 @@
         "label": "Qobuz · engenharia de gravação",
         "url": "https://www.qobuz.com/us-en/album/kind-of-blue-miles-davis/5099749522428"
       }
-    ]
+    ],
+    "spotify": "https://open.spotify.com/album/1weenld61qoidwYuZ1GESA"
   },
   {
     "id": "joni-blue",
@@ -24,7 +25,8 @@
     "khz": 192,
     "audio_source": "https://www.qobuz.com/gb-en/album/blue-joni-mitchell/0603497921805",
     "edition": "Edição Qobuz (Reino Unido)",
-    "format": "Stereo"
+    "format": "Stereo",
+    "spotify": "https://open.spotify.com/album/1vz94WpXDVYIEGja8cjFNa"
   },
   {
     "id": "beatles-abbey",

@@ -9,6 +9,11 @@ class EnrichmentTests(unittest.TestCase):
   b={'id':'akusmi-terra','title':'Terra Incognita','artist':'Akusmi'};curated([b]);self.assertEqual(b['mastering'],'Zino Mikorey')
  def test_sources_not_inferred_audio(self):
   a={};links(a,[{'url':{'resource':'https://www.qobuz.com/gb-en/album/example/123'}},{'url':{'resource':'https://tidal.com/album/123'}}]);self.assertEqual(a['tidal'],'https://tidal.com/album/123');self.assertIn('audio_links',a);self.assertNotIn('bits',a)
+ def test_spotify_album_only(self):
+  aid='1weenld61qoidwYuZ1GESA';a={}
+  for url in ['https://open.spotify.com/artist/'+aid,'https://evil.example/album/'+aid,'http://open.spotify.com/album/'+aid,'https://open.spotify.com/album/not-an-id']:
+   links(a,[{'url':{'resource':url}}]);self.assertNotIn('spotify',a)
+  links(a,[{'url':{'resource':'https://open.spotify.com/intl-pt/album/'+aid+'?si=test'}}]);self.assertEqual(a['spotify'],'https://open.spotify.com/album/'+aid)
  def test_original_and_cd_separate(self):
   a={'date':'1959-01-01','title':'Example','artist':'Example'}
   g={'id':'g','artist-credit':[]}

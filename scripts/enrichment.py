@@ -2,6 +2,7 @@
 import json,re,datetime as dt,urllib.parse
 from pathlib import Path
 from collections import defaultdict
+from nextgen import portrait, album_context, listening_note
 SEED=Path(__file__).with_name('verified.json')
 FIELDS={'producer':'producers','co-producer':'producers','recorded at':'studio','recording engineer':'engineer','engineer':'engineer','mix':'mixing','mixing':'mixing','mastering':'mastering'}
 def fill(a,k,v):
@@ -24,6 +25,9 @@ def links(a,rels):
   url=rel.get('url',{}).get('resource',''); u=urllib.parse.urlparse(url);host=u.hostname or ''
   if u.scheme!='https':continue
   if host in ('tidal.com','www.tidal.com','listen.tidal.com') and re.match(r'^/(?:browse/)?album/\d+/?$',u.path):fill(a,'tidal',url)
+  elif host=='open.spotify.com' and not u.port and not u.username and not u.password:
+   m=re.fullmatch(r'/(?:intl-[a-z]{2}(?:-[a-z]{2})?/)?album/([A-Za-z0-9]{22})/?',u.path,re.I)
+   if m:fill(a,'spotify','https://open.spotify.com/album/'+m[1])
   elif host in ('discogs.com','www.discogs.com') and re.match(r'^/(?:release|master)/',u.path):add_link(a,'credit_links','Discogs · edição / créditos',url)
   elif host=='bandcamp.com' or host.endswith('.bandcamp.com'):
    if u.path.startswith('/album/'):add_link(a,'credit_links','Bandcamp · edição / créditos',url)
@@ -58,6 +62,10 @@ def artist_profile(stub,mb,fetch):
  try:
   if p.get('wikidata'):
    q=p['wikidata'].rsplit('/',1)[1];wd=json.loads(fetch('https://www.wikidata.org/wiki/Special:EntityData/'+q+'.json'))['entities'][q]
+   try:
+    photo=portrait(wd,fetch)
+    if photo:p['photo']=photo
+   except Exception as e:print('Optional artist photo unavailable:',e)
    desc=wd.get('descriptions',{});p['bio']=(desc.get('pt') or desc.get('en') or {}).get('value');p['bio_source']=p['wikidata']
    for lang in ('ptwiki','enwiki'):
     if lang in wd.get('sitelinks',{}):p['wiki']=wd['sitelinks'][lang]['url'];break
@@ -69,6 +77,9 @@ def artist_profile(stub,mb,fetch):
     if text:
      p['bio']=text[:1200];p['bio_source']=p['wiki'];p['bio_license']='Excerto da Wikipédia ('+host.split('.')[0]+'), CC BY-SA 4.0; consultar artigo e histórico de autores.'
  except Exception as e:print('Optional artist biography unavailable:',e)
+ if not p.get('bio'):
+  p['bio']=' · '.join(str(v) for v in (p.get('type'),p.get('area'),p.get('genres')) if v) or 'Descrição biográfica ainda não disponível.'
+  p['bio_source']=p['source']
  return p
 
 def enrich(a,g,mb,fetch,profiles):
@@ -76,7 +87,7 @@ def enrich(a,g,mb,fetch,profiles):
  if a['cover']!=cover:fill(a,'cover_alt',cover)
  a['metadata_source']=f"https://musicbrainz.org/release-group/{g['id']}"
  fill(a,'genre',', '.join(x['name'] for x in sorted(g.get('genres',[]),key=lambda x:-x.get('count',0))[:3]));links(a,g.get('relations',[]))
- if not a.get('artist_profiles'):
+ if not a.get('artist_profiles') or not a.get('profile_v2'):
   ps=[]
   for c in g.get('artist-credit',[])[:4]:
    stub=c.get('artist',{});aid=stub.get('id')
@@ -85,7 +96,11 @@ def enrich(a,g,mb,fetch,profiles):
     if aid not in profiles:profiles[aid]=artist_profile(stub,mb,fetch)
     ps.append(profiles[aid])
    except Exception as e:print('Artist unavailable:',e)
-  if ps:a['artist_profiles']=ps
+  if ps:
+   a['artist_profiles']=ps;a['profile_v2']=True
+ if not a.get('album_context') and fetch:
+  try:album_context(a,g,fetch)
+  except Exception as e:print('Optional album context unavailable:',e)
  releases=mb('release',{'release-group':g['id'],'inc':'labels+url-rels+media','limit':100}).get('releases',[])
  official=sorted((r for r in releases if r.get('status')=='Official'),key=lambda r:(r.get('date') or '9999',r['id']))
  if not official:return
@@ -104,7 +119,8 @@ def enrich(a,g,mb,fetch,profiles):
    detail=mb('release/'+r['id'],{'inc':'artist-rels+place-rels+url-rels+recordings+recording-level-rels+labels'});url='https://musicbrainz.org/release/'+r['id'];links(a,detail.get('relations',[]))
    tracks=[t for m in detail.get('media',[]) for t in m.get('tracks',[])];lengths=[t.get('length') or t.get('recording',{}).get('length') for t in tracks]
    if r==first or r in candidates:
-    if tracks:fill(a,'track_count',len(tracks))
+    if tracks:
+     fill(a,'track_count',len(tracks));fill(a,'sample_tracks',[t.get('title') or t.get('recording',{}).get('title') for t in (tracks[0],tracks[-1]) if t.get('title') or t.get('recording',{}).get('title')])
     if lengths and all(lengths):
      seconds=round(sum(lengths)/1000);fill(a,'duration',f'{seconds//60} min {seconds%60:02d} s')
    if (r.get('date') or '')[:4]!=year:continue
@@ -113,3 +129,4 @@ def enrich(a,g,mb,fetch,profiles):
     if v and not a.get(k):a[k]=v;added=True
    if added:add_link(a,'credit_links','MusicBrainz · créditos da edição / faixas',url)
   except Exception as e:print('Edition details unavailable:',e)
+

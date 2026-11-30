@@ -3,6 +3,8 @@ import argparse,calendar,datetime as dt,hashlib,json,random,re,time,unicodedata,
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from enrichment import curated, enrich as rich_enrich
+from classics import expand
+from nextgen import listening_note, plain
 PROFILE_CACHE={}
 ROOT=Path(__file__).resolve().parents[1]/'site/data'
 FEED='https://pitchfork.com/feed/reviews/best/albums/rss'
@@ -51,30 +53,12 @@ def discover(catalog,day):
    if not g or g['id'] in seen:continue
    date=g.get('first-release-date','');a=dict(id=g['id'],artist=artist,title=name,date=date,kind='recent',genre='',source='Pitchfork · Best New Albums (RSS)',source_url=url,comment='Selecionado pela distinção editorial Best New Albums. Ouve o disco do início ao fim e repara na relação entre os arranjos e a sequência das faixas. Ainda sem comentário editorial individual.',comment_auto=True)
    if not eligible(a,day,'recent'):continue
+   excerpt=' '.join(plain(item.findtext('description') or '').split()[:25])
+   if excerpt:a['review_excerpt']=excerpt
    enrich(a,g);catalog.append(a);known.add(key(a));seen.add(g['id']);print('Added',artist,name)
   except Exception as e:print('Skipped candidate:',title,e)
 def discover_classics(catalog,agenda,day):
- # MusicBrainz's openly licensed metadata for a published critical list.
- series='bb3d9d84-75b8-4e67-8ad7-dcc38f764bf3'
- used={x['id'] for x in agenda.values()}
- if sum(a['kind']=='classic' and a['id'] not in used for a in catalog)>=35:return
- try:rels=mb('series/'+series,{'inc':'release-group-rels'}).get('relations',[])
- except Exception as e:print('Classic series unavailable:',e);return
- known={key(a) for a in catalog};seen={a.get('mbid') for a in catalog if a.get('mbid')}
- groups=[x['release-group'] for x in rels if 'release-group' in x];random.Random('needle-classics-v1').shuffle(groups)
- added=0
- for stub in groups:
-  if added>=20:break
-  if stub['id'] in seen:continue
-  try:
-   g=mb('release-group/'+stub['id'],{'inc':'artist-credits+genres'});types=set(g.get('secondary-types',[]))
-   if g.get('primary-type')!='Album' or not types<={'Live'}:continue
-   artist=''.join(x.get('name',x.get('artist',{}).get('name',''))+x.get('joinphrase','') for x in g.get('artist-credit',[]));title=g['title'];date=g.get('first-release-date','')
-   if not artist or not date or int(date[:4])>=day.year or norm(artist)+'|'+norm(title) in known:continue
-   a=dict(id=g['id'],mbid=g['id'],artist=artist,title=title,date=date,kind='classic',type='Ao vivo' if 'Live' in types else 'Estúdio',genre=', '.join(x['name'] for x in sorted(g.get('genres',[]),key=lambda x:-x.get('count',0))[:2]),cover=f"https://coverartarchive.org/release-group/{g['id']}/front-500",source='Rolling Stone · 500 Greatest Albums (2023)',source_url='https://musicbrainz.org/series/'+series,comment='Incluído numa seleção histórica de referência. Vale a pena ouvir o álbum completo, prestando atenção à sequência e à identidade sonora. Ainda sem comentário editorial individual.',comment_auto=True)
-   catalog.append(a);seen.add(g['id']);known.add(key(a));added+=1
-  except Exception as e:print('Classic candidate skipped:',e)
- print('New classics:',added)
+ expand(catalog,day,mb,read,write,key,norm)
 def schedule(catalog,agenda,day,horizon=2):
  # A shuffled block of ten calendar days (7 recent, 3 classic), not a mutable browser draw.
  used={x['id'] for x in agenda.values()};start=dt.date(2026,11,30)
@@ -101,16 +85,21 @@ def main():
   priority={v['id']:d for d,v in sorted(agenda.items(),reverse=True)}
   def order(a):
    d=priority.get(a['id']); age=abs((dt.date.fromisoformat(d)-day).days) if d else 99999
-   return (age if not a.get('metadata_checked') else 100000, a.get('metadata_checked',''),age,a['id'])
-  queue=[a for a in catalog if not a.get('metadata_checked') or a['metadata_checked']<= (day-dt.timedelta(days=30)).isoformat()]
-  for a in sorted(queue,key=order)[:8]:
+   return (0 if age<=3 else 1, 0 if not a.get('profile_v2') else 1, a.get('metadata_checked',''),age,a['id'])
+  queue=[a for a in catalog if not a.get('metadata_checked') or not a.get('spotify_checked') or (not a.get('profile_v2') and a['metadata_checked']<day.isoformat()) or a['metadata_checked']<= (day-dt.timedelta(days=30)).isoformat()]
+  for a in sorted(queue,key=order)[:6]:
    try:
     g=mb('release-group/'+a['mbid'],{'inc':'artist-credits+genres+url-rels'}) if a.get('mbid') else group(a['artist'],a['title'])
     if g:
      if not a.get('mbid'):g=mb('release-group/'+g['id'],{'inc':'artist-credits+genres+url-rels'})
      rich_enrich(a,g,mb,fetch,PROFILE_CACHE)
-    a['metadata_checked']=day.isoformat()
+    listening_note(a)
+    a['metadata_checked']=day.isoformat();a['spotify_checked']=day.isoformat()
    except Exception as e:print('Enrichment retry next run:',a['id'],e)
+ for a in catalog:
+  if a.get('comment_mode')=='Nota editorial assistida por IA':
+   a['comment_auto']=True;a.pop('comment_source',None);listening_note(a)
+  elif a.get('comment_auto') and not a.get('comment_mode'):listening_note(a)
  curated(catalog)
  write('catalog.json',catalog);write('agenda.json',agenda)
 if __name__=='__main__':main()
