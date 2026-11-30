@@ -156,7 +156,14 @@
     "metadata_checked": "2026-11-30",
     "profile_v2": true,
     "profile_v3": true,
-    "profile_v4": true
+    "profile_v4": true,
+    "spotify": "https://open.spotify.com/album/7mM5Tj5zFnL8ZSHbADTyjJ",
+    "sample_tracks": [
+      "Deadbolts",
+      "if we must die"
+    ],
+    "spotify_checked": "2026-11-30",
+    "spotify_v3_checked": "2026-11-30"
   },
   {
     "id": "fine-jazz",
@@ -239,7 +246,9 @@
       "instagram": "https://www.instagram.com/finefinefineofficial/"
     },
     "profile_v3": true,
-    "profile_v4": true
+    "profile_v4": true,
+    "youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_lvp-QfxNqHvMn8AXtgwoecfVEekU-6NN4",
+    "spotify_v3_checked": "2026-11-30"
   },
   {
     "id": "alchemical",
@@ -346,7 +355,23 @@
     ],
     "duration": "32 min 38 s",
     "metadata_checked": "2026-11-30",
-    "spotify_checked": "2026-11-30"
+    "spotify_checked": "2026-11-30",
+    "artist_profiles": [
+      {
+        "name": "Worldpeace DMT",
+        "source": "https://musicbrainz.org/artist/ccf34cee-ac88-482c-a651-cb5170a8c5f4",
+        "area": "London",
+        "instagram": "https://www.instagram.com/world.peace.dmt/",
+        "youtube": "https://www.youtube.com/channel/worldpeacedmt",
+        "bio": "London",
+        "bio_source": "https://musicbrainz.org/artist/ccf34cee-ac88-482c-a651-cb5170a8c5f4"
+      }
+    ],
+    "profile_v2": true,
+    "profile_v3": true,
+    "profile_v4": true,
+    "youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_ntlLlyfvIp2pbEOPJ-RSZi3jKlZvWhMTs",
+    "spotify_v3_checked": "2026-11-30"
   },
   {
     "id": "sofie-biva",
@@ -1167,7 +1192,13 @@
     "profile_v2": true,
     "album_context": "Live at the Apollo é um álbum ao vivo de James Brown e os The Famous Flames, gravado no Apollo Theater no Harlem e lançado em 1963 pela King Records. Em 2003, o álbum foi classificado como número 25 (24 em 2012) pela revista Rolling Stone em sua lista dos 500 melhores álbuns de todos os tempos. Em 2004, foi uma das 50 gravações escolhidas naquele ano pela Biblioteca do Congresso para ser adicionada ao Registro Nacional de Gravações.",
     "context_source": "https://pt.wikipedia.org/wiki/Live_at_the_Apollo_(%C3%A1lbum_de_1963)",
-    "spotify": "https://open.spotify.com/album/2cBfHBgA6ask1jpMz2XASH"
+    "spotify": "https://open.spotify.com/album/2cBfHBgA6ask1jpMz2XASH",
+    "sample_tracks": [
+      "I’ll Go Crazy",
+      "Night Train, Closing"
+    ],
+    "spotify_checked": "2026-11-30",
+    "spotify_v3_checked": "2026-11-30"
   },
   {
     "id": "lauryn-miseducation",
@@ -1252,6 +1283,8 @@
       }
     ],
     "profile_v2": true,
-    "spotify": "https://open.spotify.com/album/1BZoqf8Zje5nGdwZhOjAtD"
+    "spotify": "https://open.spotify.com/album/1BZoqf8Zje5nGdwZhOjAtD",
+    "album_context": "The Miseducation of Lauryn Hil é o álbum de estreia da artista musical estadunidense Lauryn Hill. O seu lançamento ocorreu em 19 de agosto de 1998, através das gravadoras Ruffhouse Records e Columbia Records. Enquanto estava na turnê The Score Tour com o grupo The Fugees, Hill conheceu Rohan Marley, filho do músico Bob Marley.",
+    "context_source": "https://pt.wikipedia.org/wiki/The_Miseducation_of_Lauryn_Hill"
   }
 ]
