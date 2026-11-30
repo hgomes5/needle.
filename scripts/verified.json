@@ -142,7 +142,21 @@
       "bio": "Projeto do compositor e multi-instrumentista francês Pascal Bideau, sediado em Londres. Formado em música no Goldsmiths College, cruza jazz, minimalismo e texturas eletrónicas e trabalha também na composição para cinema e publicidade. Estreou-se com Fleeting Future (2022), na Tonal Union.",
       "area": "Londres, Reino Unido",
       "bio_source": "https://www.erasedtapesmusic.com/composers/akusmi",
-      "website": "https://akusmi.bandcamp.com/"
+      "website": "https://akusmi.bandcamp.com/",
+      "instagram": "https://www.instagram.com/akusmi/",
+      "facebook": "https://www.facebook.com/akusmimusic",
+      "twitter": "https://twitter.com/akusmi",
+      "youtube": "https://www.youtube.com/@Akusmi",
+      "bandcamp": "https://akusmi.bandcamp.com/",
+      "social_source": "https://akusmi.bandcamp.com/album/terra-incognita",
+      "photo": {
+        "url": "https://twistedsoulmusic.org/wp-content/uploads/2022/07/Twistedsoul-Pascal-Bideau-aka-Akusmi.jpg",
+        "original_url": "https://images.squarespace-cdn.com/content/v1/56265f36e4b0bfe43101fcba/1647709862163-7FVCAPKKV5HCX402M6VV/image-asset.jpeg",
+        "author": "Alex Kozobolis",
+        "source": "https://twistedsoulmusic.org/2022/07/13/album-akusmi-fleeting-future/",
+        "license": "Direitos reservados · imagem externa",
+        "fallback_source": "https://www.alexkozobolis.com/portraits/"
+      }
     }
   },
   {

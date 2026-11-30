@@ -1,20 +1,35 @@
-# needle. — v0.2.3
+# needle. — v0.2.4
 
-Atualização incremental da v0.2.2. GitHub Pages; sem serviços pagos ou credenciais. Não substitui `site/data` nem o manifesto, ícones ou workflow atual. Copiar os ficheiros do ZIP para os mesmos caminhos no repositório, mantendo os restantes ficheiros. O push em main desencadeia o workflow existente; também pode ser executado manualmente. Exportar dados pessoais em Sobre o needle antes da atualização é uma precaução opcional. A chave de armazenamento `needle.personal.v1` mantém-se.
+Atualização incremental para uma instalação existente da v0.2.3 no GitHub Pages.
+
+## Instalação
+
+1. Extrair o ZIP e copiar as pastas `site/` e `scripts/` para a raiz do repositório, substituindo apenas os ficheiros correspondentes. Não apagar as outras pastas ou ficheiros do repositório.
+2. Executar o workflow **needle — atualizar e publicar** (ou deixar o push iniciá-lo). O workflow já existente é suficiente; a nova versão da recolha atualiza os dados do Akusmi e enriquece as fichas progressivamente.
+3. Após publicação, abrir a página/PWA e verificar `v0.2.4` no rodapé. Se a versão anterior ainda aparecer, atualizar a página ou fechar e reabrir a PWA.
+
+O pacote não inclui `site/data/catalog.json`, `site/data/agenda.json`, manifesto, ícones, dados pessoais ou alterações ao workflow. Não limpar os dados do navegador: favoritos, avaliações, escolhas diárias e histórico permanecem na mesma chave local.
 
 ## Alterações
 
-- Favorito e Ouvido sobre a capa, no canto inferior direito. Partilha ocupa as duas colunas de streaming. Logótipo TIDAL; sem setas nos botões Spotify/TIDAL e nome do artista. Sobre o needle à esquerda do footer.
-- PNG 1080 × 1350: marca centrada; título, artista, ano/género alinhados à margem esquerda da capa; O ÁLBUM DO DIA centrado no fundo; sem slogan/data/divisor anteriores.
-- Timer: cálculo do instante exato da próxima meia-noite de Lisboa uma vez por dia, atualização leve a cada 100 ms e números de largura fixa. Não acumula erros de `setInterval`; o navegador pode suspender páginas ocultas e, quando a thread principal está bloqueada, ainda pode haver saltos.
-- Artista: MusicBrainz, Wikidata (P434, P2003, P2013, P2397, P856), Wikipédia PT/EN e Wikimedia Commons. Retratos com licença validada, imagem do artigo quando livre, fallback ao original. Redes sociais apenas quando atribuídas por fonte. Três perfis iniciais com descrições PT verificadas (Akusmi, Fine, Sofie Birch). Não se fabricam fotos ou perfis. A fila de enriquecimento reprocessa os dados antigos; pode levar várias execuções e fontes podem não ter dados.
-- Spotify: links de edição MusicBrainz e P2205 Wikidata, até 300 edições consultadas se necessário; oito ligações iniciais verificadas (Kind of Blue, Blue, Abbey Road, A Love Supreme, What’s Going On, Live at the Apollo, The Miseducation of Lauryn Hill, Terra Incognita). Quando não há ID confirmado, a pesquisa continua disponível com rótulo explícito. Não garante edição idêntica entre plataformas.
-- Android Chromium: botão TIDAL tenta abrir o pacote oficial Mochy 8.x `com.mochyy.mochymusic` através de intent VIEW do YouTube Music, passando uma ligação de álbum quando conhecida ou a pesquisa de artista e álbum. Fallback de navegador para o URL TIDAL. O comportamento depende da versão do Mochy e do navegador/PWA; não é possível confirmar instalação por JavaScript nem controlar a fonte de áudio escolhida pelo Mochy. Desktop e restantes navegadores mantêm a ligação TIDAL. Não são necessárias credenciais nem alterações ao módulo. Validar no dispositivo real.
-- Géneros opcionais: etiquetas reais do catálogo e famílias de géneros; seleção múltipla (OU). Sem filtro, usa a agenda universal original, incluindo a proporção 70/30. Com filtro, seleciona um álbum elegível e não previamente reservado para outras datas conhecidas ou revelado neste dispositivo. Prefere o tipo recente/clássico da agenda se houver candidatos; se não, usa o outro. Não consome a agenda pública nem altera o workflow de sorteio. O resultado é guardado para o dia, não pode ser refeito pela interface e integra Histórico, Favoritos e Wrapped. O bloqueio local não é uma autenticação: apagar armazenamento ou mudar de dispositivo altera a experiência; o catálogo público continua a poder escolher no futuro uma alternativa pessoal previamente descoberta. Não se pode garantir 70/30 no modo filtrado. Se o dia já foi revelado, aguardar o seguinte. Quando não há correspondências, não se gera outro género à força. Catálogo e metadados são atualizados pelo workflow, não há pesquisa geral em serviços de streaming.
-- A partilha de álbuns filtrados tenta carregar diretamente a capa com CORS; o build só prepara capas locais da agenda universal. Quando não consegue, mantém o aviso e a ilustração alternativa já existente.
+- PNG de partilha: 1080 × 1920 (9:16), marca centrada, capa quadrada, título/artista/ano e género alinhados à margem esquerda da capa, legenda O ÁLBUM DO DIA centrada em baixo.
+- Ficha do artista: ícones SVG de Instagram, Facebook, X, YouTube, TikTok, Bluesky, SoundCloud e Bandcamp, quando existirem ligações identificadas. Redes antes dos links de fonte.
+- Recolha: relações do MusicBrainz, propriedades Wikidata, páginas oficiais associadas ao artista e Bandcamp, imagens identificadas e metadados públicos do Instagram quando acessíveis. A ausência de dados ou bloqueios externos não impedem a publicação.
+- Fotografias: preferência por fontes verificadas; alternativas em caso de erro; crédito e ligação à fonte. Fotografias externas sem licença aberta confirmada não são copiadas para o repositório e continuam sujeitas aos direitos dos respetivos titulares. Os servidores externos podem alterar as URLs ou impedir a incorporação.
+- Correção do enriquecimento: a informação curada da ficha do artista é atualizada mesmo que a versão antiga já esteja no catálogo. As restantes fichas são revistas progressivamente com `profile_v4`.
+- Akusmi: Instagram `https://www.instagram.com/akusmi/`, Facebook `https://www.facebook.com/akusmimusic`, X `https://twitter.com/akusmi`, YouTube `https://www.youtube.com/@Akusmi` e Bandcamp. Redes documentadas no Bandcamp e no canal oficial de YouTube. Fotografia de Alex Kozobolis publicada no TwistedSoul, com alternativa no portefólio do fotógrafo.
+- Modais: bloqueio de scroll do documento (incluindo dispositivos móveis), scroll interno quando necessário e recuperação da posição ao fechar pelo botão ou Escape. Aplicado também à partilha.
+- Desktop: espaçamentos, tipografia e grelha de metadados compactados, sem ocultar créditos. Em conteúdo longo, zoom elevado ou janelas de altura reduzida, o scroll continua disponível para garantir acessibilidade.
+- Cache PWA: versão 0.2.4 e parâmetros dos recursos atualizados.
+
+## Fontes Akusmi
+
+- https://akusmi.bandcamp.com/album/terra-incognita
+- https://www.youtube.com/@Akusmi
+- https://www.erasedtapesmusic.com/composers/akusmi
+- https://twistedsoulmusic.org/2022/07/13/album-akusmi-fleeting-future/
+- https://www.alexkozobolis.com/portraits/
 
 ## Validação
 
-`python -m unittest discover -s scripts` (15 testes) e `node --test scripts/test_wrapped.cjs scripts/test_v023.cjs` (9 testes). `node --check site/app.js`, `node --check site/wrapped-share.js` e `node --check site/sw.js`. Navegação automatizada bloqueada pelo ambiente (ERR_BLOCKED_BY_ADMINISTRATOR); validar interface, chamadas externas, PNG, PWA e intent real após publicação.
-
-Fontes: MusicBrainz API https://musicbrainz.org/doc/MusicBrainz_API ; Wikidata Spotify ID https://www.wikidata.org/wiki/Property:P2205 ; Mochy AndroidManifest e build.gradle.kts https://github.com/realidkroo/Mochy-Music ; fontes dos perfis no próprio catálogo de dados verificados.
+Na instalação de teste montada a partir das versões anteriores: 19 testes Python e 9 testes Node passaram. Verificações sintáticas Python e JavaScript passaram. Em Chromium, foi possível testar a interface com HTML/JS/CSS reais e dados locais simulados (a navegação normal é bloqueada pelo ambiente): PNG de 1080×1920, redes sociais em primeiro lugar, bloqueio/restauração do scroll e ausência de scroll vertical no álbum Akusmi em viewports 1920×920 e 1366×768. A geração testada usou a ilustração alternativa porque as imagens externas não estavam acessíveis no ambiente. A publicação real, carregamento remoto da fotografia e comportamento em dispositivos reais necessitam de confirmação. Não foram efetuadas alterações à agenda, histórico, motor de sorteios, Wrapped ou integração de streaming.
