@@ -18,10 +18,10 @@ def portrait(entity,fetch):
   for page in pages:
    for info in page.get('imageinfo',[]):
     m=info.get('extmetadata',{});val=lambda k:plain(m.get(k,{}).get('value',''));lic=val('LicenseShortName');author=val('Artist');licurl=val('LicenseUrl');url=info.get('thumburl') or info.get('url','');source=info.get('descriptionurl','')
-    if not re.fullmatch(r'CC BY(?:-SA)? [1-4]\.0|CC0(?: 1\.0)?|Public domain|PDM',lic,re.I):continue
+    if not re.fullmatch(r'CC BY(?:-SA)? (?:[1-4]\.0|2\.5)|CC0(?: 1\.0)?|Public domain|PDM',lic,re.I):continue
     if not url.startswith('https://upload.wikimedia.org/') or not source.startswith('https://commons.wikimedia.org/') or not info.get('mime','').startswith('image/'):continue
     if lic.upper().startswith('CC BY') and (not author or not licurl.startswith('https://')):continue
-    return {'url':url,'source':source,'author':author,'license':lic,'license_url':licurl}
+    return {'url':url,'original_url':info.get('url','') if info.get('url','').startswith('https://upload.wikimedia.org/') else url,'source':source,'author':author,'license':lic,'license_url':licurl}
  return None
 
 def wiki_extract(fetch,url,sentences=3):

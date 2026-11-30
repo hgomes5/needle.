@@ -1,30 +1,20 @@
-# needle. v0.2.2 — Share & Wrapped
+# needle. — v0.2.3
 
-Atualização incremental sobre a v0.2.1. Extrair o ZIP na raiz do repositório, substituindo os ficheiros correspondentes e incluindo `.github/workflows/needle.yml`. O GitHub Actions publica a página após o push. Não apagar as pastas existentes nem substituir `site/data`, os ícones, o manifesto PWA ou os restantes scripts de catálogo. Não são necessárias chaves API, novas contas, nem serviços pagos.
+Atualização incremental da v0.2.2. GitHub Pages; sem serviços pagos ou credenciais. Não substitui `site/data` nem o manifesto, ícones ou workflow atual. Copiar os ficheiros do ZIP para os mesmos caminhos no repositório, mantendo os restantes ficheiros. O push em main desencadeia o workflow existente; também pode ser executado manualmente. Exportar dados pessoais em Sobre o needle antes da atualização é uma precaução opcional. A chave de armazenamento `needle.personal.v1` mantém-se.
 
-## Partilha do álbum do dia
+## Alterações
 
-Depois de revelar a escolha de hoje, o botão **Partilhar** abre uma pré-visualização de um cartão PNG de 1080 × 1350 (4:5), com capa, título, artista, ano, género (quando conhecido), data da edição e identidade needle. As cores são extraídas da capa quando disponível. O PNG é gerado localmente no navegador. É possível guardá-lo, partilhá-lo através do menu nativo do sistema quando suportado, ou copiar a recomendação em texto com a ligação à página.
-
-O novo passo do workflow prepara cópias das capas públicas da agenda dos próximos três dias, incluindo hoje, no artefacto publicado (não as adiciona ao histórico Git). Assim, o canvas pode utilizar uma imagem da mesma origem, evitando bloqueios CORS. Se a fonte não responder, for demasiado grande, ou não autorizar a transferência, tenta-se a imagem remota diretamente; quando nenhuma estiver disponível, é apresentada uma alternativa gráfica de disco com aviso explícito. As capas continuam a pertencer aos respetivos titulares. A partilha nativa de ficheiros depende do navegador/SO; guardar PNG e copiar a recomendação são alternativas.
-
-## needle. Wrapped
-
-O novo separador **Wrapped** apresenta uma retrospetiva mensal ou anual. Escolher o ano e, no modo mensal, o mês. Inclui edições disponíveis, álbuns revelados, ouvidos, favoritos, quantidade de avaliações, média de classificação, duração conhecida dos álbuns marcados como ouvidos, géneros e artistas mais presentes entre os ouvidos, e até cinco discos mais bem avaliados e favoritos. Clicar num disco abre a sua ficha; voltar regressa à retrospetiva. Nenhuma edição futura ou álbum de hoje ainda não revelado é mostrado.
-
-Os totais são agrupados pela data original da edição diária, usando o estado pessoal atual. As versões anteriores não registam datas ou tempos de audição efetivos, pelo que a retrospetiva não é um registo de reprodução do TIDAL/Spotify. A duração é uma soma das durações conhecidas, não minutos efetivamente escutados. O armazenamento local `needle.personal.v1` mantém-se inalterado; favoritos, avaliações, audições e importação/exportação continuam compatíveis. Não há sincronização entre dispositivos.
+- Favorito e Ouvido sobre a capa, no canto inferior direito. Partilha ocupa as duas colunas de streaming. Logótipo TIDAL; sem setas nos botões Spotify/TIDAL e nome do artista. Sobre o needle à esquerda do footer.
+- PNG 1080 × 1350: marca centrada; título, artista, ano/género alinhados à margem esquerda da capa; O ÁLBUM DO DIA centrado no fundo; sem slogan/data/divisor anteriores.
+- Timer: cálculo do instante exato da próxima meia-noite de Lisboa uma vez por dia, atualização leve a cada 100 ms e números de largura fixa. Não acumula erros de `setInterval`; o navegador pode suspender páginas ocultas e, quando a thread principal está bloqueada, ainda pode haver saltos.
+- Artista: MusicBrainz, Wikidata (P434, P2003, P2013, P2397, P856), Wikipédia PT/EN e Wikimedia Commons. Retratos com licença validada, imagem do artigo quando livre, fallback ao original. Redes sociais apenas quando atribuídas por fonte. Três perfis iniciais com descrições PT verificadas (Akusmi, Fine, Sofie Birch). Não se fabricam fotos ou perfis. A fila de enriquecimento reprocessa os dados antigos; pode levar várias execuções e fontes podem não ter dados.
+- Spotify: links de edição MusicBrainz e P2205 Wikidata, até 300 edições consultadas se necessário; oito ligações iniciais verificadas (Kind of Blue, Blue, Abbey Road, A Love Supreme, What’s Going On, Live at the Apollo, The Miseducation of Lauryn Hill, Terra Incognita). Quando não há ID confirmado, a pesquisa continua disponível com rótulo explícito. Não garante edição idêntica entre plataformas.
+- Android Chromium: botão TIDAL tenta abrir o pacote oficial Mochy 8.x `com.mochyy.mochymusic` através de intent VIEW do YouTube Music, passando uma ligação de álbum quando conhecida ou a pesquisa de artista e álbum. Fallback de navegador para o URL TIDAL. O comportamento depende da versão do Mochy e do navegador/PWA; não é possível confirmar instalação por JavaScript nem controlar a fonte de áudio escolhida pelo Mochy. Desktop e restantes navegadores mantêm a ligação TIDAL. Não são necessárias credenciais nem alterações ao módulo. Validar no dispositivo real.
+- Géneros opcionais: etiquetas reais do catálogo e famílias de géneros; seleção múltipla (OU). Sem filtro, usa a agenda universal original, incluindo a proporção 70/30. Com filtro, seleciona um álbum elegível e não previamente reservado para outras datas conhecidas ou revelado neste dispositivo. Prefere o tipo recente/clássico da agenda se houver candidatos; se não, usa o outro. Não consome a agenda pública nem altera o workflow de sorteio. O resultado é guardado para o dia, não pode ser refeito pela interface e integra Histórico, Favoritos e Wrapped. O bloqueio local não é uma autenticação: apagar armazenamento ou mudar de dispositivo altera a experiência; o catálogo público continua a poder escolher no futuro uma alternativa pessoal previamente descoberta. Não se pode garantir 70/30 no modo filtrado. Se o dia já foi revelado, aguardar o seguinte. Quando não há correspondências, não se gera outro género à força. Catálogo e metadados são atualizados pelo workflow, não há pesquisa geral em serviços de streaming.
+- A partilha de álbuns filtrados tenta carregar diretamente a capa com CORS; o build só prepara capas locais da agenda universal. Quando não consegue, mantém o aviso e a ilustração alternativa já existente.
 
 ## Validação
 
-- `node --check site/app.js`, `node --check site/wrapped-share.js`, `node --check site/sw.js`.
-- `node --test scripts/test_wrapped.cjs` (6 testes).
-- `python -m unittest discover -s scripts -p 'test_*.py'` (15 testes na base v0.2.1 com esta atualização aplicada, incluindo 3 testes da preparação de capas).
-- A navegação automatizada em Chromium foi bloqueada pelo ambiente (`ERR_BLOCKED_BY_ADMINISTRATOR`). A composição visual, a transferência real das capas no GitHub, a partilha nativa e a atualização PWA necessitam de confirmação no ambiente publicado.
+`python -m unittest discover -s scripts` (15 testes) e `node --test scripts/test_wrapped.cjs scripts/test_v023.cjs` (9 testes). `node --check site/app.js`, `node --check site/wrapped-share.js` e `node --check site/sw.js`. Navegação automatizada bloqueada pelo ambiente (ERR_BLOCKED_BY_ADMINISTRATOR); validar interface, chamadas externas, PNG, PWA e intent real após publicação.
 
-## Teste após publicação
-
-1. Confirmar v0.2.2 no rodapé; se necessário, fechar e reabrir a PWA.
-2. Revelar hoje (caso ainda não revelado), abrir Partilhar e verificar a capa no PNG.
-3. Guardar a imagem; num telemóvel compatível, testar a partilha nativa.
-4. Marcar um álbum como ouvido, atribuir estrelas, guardar nos favoritos e abrir Wrapped; alternar entre mês/ano e verificar as métricas e a navegação para a ficha do álbum.
-5. Confirmar que os sorteios e dados locais anteriores se mantêm.
+Fontes: MusicBrainz API https://musicbrainz.org/doc/MusicBrainz_API ; Wikidata Spotify ID https://www.wikidata.org/wiki/Property:P2205 ; Mochy AndroidManifest e build.gradle.kts https://github.com/realidkroo/Mochy-Music ; fontes dos perfis no próprio catálogo de dados verificados.

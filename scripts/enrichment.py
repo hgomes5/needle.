@@ -2,7 +2,7 @@
 import json,re,datetime as dt,urllib.parse
 from pathlib import Path
 from collections import defaultdict
-from nextgen import portrait, album_context, listening_note
+from nextgen import portrait, album_context, listening_note, api, wikidata, wiki_extract
 SEED=Path(__file__).with_name('verified.json')
 FIELDS={'producer':'producers','co-producer':'producers','recorded at':'studio','recording engineer':'engineer','engineer':'engineer','mix':'mixing','mixing':'mixing','mastering':'mastering'}
 def fill(a,k,v):
@@ -24,7 +24,8 @@ def links(a,rels):
  for rel in rels:
   url=rel.get('url',{}).get('resource',''); u=urllib.parse.urlparse(url);host=u.hostname or ''
   if u.scheme!='https':continue
-  if host in ('tidal.com','www.tidal.com','listen.tidal.com') and re.match(r'^/(?:browse/)?album/\d+/?$',u.path):fill(a,'tidal',url)
+  if host=='music.youtube.com' and (re.fullmatch(r'/browse/MPRE[A-Za-z0-9_-]+',u.path) or (u.path=='/playlist' and re.fullmatch(r'OLAK5uy_[A-Za-z0-9_-]+',urllib.parse.parse_qs(u.query).get('list',[''])[0]))):fill(a,'youtube_music',url)
+  elif host in ('tidal.com','www.tidal.com','listen.tidal.com') and re.match(r'^/(?:browse/)?album/\d+/?$',u.path):fill(a,'tidal',url)
   elif host=='open.spotify.com' and not u.port and not u.username and not u.password:
    m=re.fullmatch(r'/(?:intl-[a-z]{2}(?:-[a-z]{2})?/)?album/([A-Za-z0-9]{22})/?',u.path,re.I)
    if m:fill(a,'spotify','https://open.spotify.com/album/'+m[1])
@@ -50,6 +51,16 @@ def credit_fields(details):
   if k and entity and entity.get('name') and entity['name'] not in out[k]:out[k].append(entity['name'])
  return {k:', '.join(v) for k,v in out.items()}
 
+def claim_values(entity,prop):
+ return [x.get('mainsnak',{}).get('datavalue',{}).get('value') for x in entity.get('claims',{}).get(prop,[]) if x.get('rank')!='deprecated']
+
+def social(p,url):
+ u=urllib.parse.urlparse(url);host=(u.hostname or '').removeprefix('www.');path=u.path.strip('/')
+ if u.scheme!='https' or u.username or u.password:return
+ if host=='instagram.com' and re.fullmatch(r'[A-Za-z0-9_.]{1,30}',path) and path not in ('p','reel','explore','accounts'):fill(p,'instagram','https://www.instagram.com/'+path+'/')
+ elif host=='facebook.com' and path:fill(p,'facebook',url)
+ elif host=='youtube.com' and (path.startswith('@') or path.startswith('channel/')):fill(p,'youtube',url)
+
 def artist_profile(stub,mb,fetch):
  aid=stub['id'];d=mb('artist/'+aid,{'inc':'url-rels+genres'});life=d.get('life-span') or {}
  p={'name':d.get('name') or stub.get('name'),'source':'https://musicbrainz.org/artist/'+aid,'area':(d.get('begin-area') or d.get('area') or {}).get('name'),'type':{'Person':'Artista individual','Group':'Grupo','Orchestra':'Orquestra','Choir':'Coro'}.get(d.get('type'),d.get('type')),'begin':life.get('begin'),'end':life.get('end'),'genres':', '.join(x['name'] for x in sorted(d.get('genres',[]),key=lambda x:-x.get('count',0))[:4])}
@@ -57,26 +68,48 @@ def artist_profile(stub,mb,fetch):
   url=r.get('url',{}).get('resource','');u=urllib.parse.urlparse(url)
   if u.scheme!='https':continue
   if r.get('type')=='official homepage':p.setdefault('website',url)
+  if r.get('type') in ('social network','official homepage','youtube'):social(p,url)
   if u.hostname=='www.wikidata.org' and re.fullmatch(r'/wiki/Q\d+',u.path):p['wikidata']=url
   if u.hostname in ('pt.wikipedia.org','en.wikipedia.org') and u.path.startswith('/wiki/'):p.setdefault('wiki',url)
- try:
-  if p.get('wikidata'):
-   q=p['wikidata'].rsplit('/',1)[1];wd=json.loads(fetch('https://www.wikidata.org/wiki/Special:EntityData/'+q+'.json'))['entities'][q]
-   try:
-    photo=portrait(wd,fetch)
-    if photo:p['photo']=photo
-   except Exception as e:print('Optional artist photo unavailable:',e)
-   desc=wd.get('descriptions',{});p['bio']=(desc.get('pt') or desc.get('en') or {}).get('value');p['bio_source']=p['wikidata']
+ wd={};wiki_urls=[];wiki_photo=None
+ if p.get('wiki'):wiki_urls.append(p['wiki'])
+ # Recover the item ID and a free article image from an exact, linked Wikipedia page.
+ for url in list(wiki_urls):
+  try:
+   u=urllib.parse.urlparse(url);page=api(fetch,'https://'+u.hostname+'/w/api.php',{'action':'query','prop':'pageprops|pageimages','piprop':'name','pilicense':'free','format':'json','formatversion':2,'redirects':1,'titles':urllib.parse.unquote(u.path[6:])})['query']['pages'][0]
+   q=page.get('pageprops',{}).get('wikibase_item','');wiki_photo=page.get('pageimage')
+   if re.fullmatch(r'Q\d+',q):fill(p,'wikidata','https://www.wikidata.org/wiki/'+q)
+  except Exception as e:print('Optional artist page metadata:',e)
+ if not p.get('wikidata') and re.fullmatch(r'[0-9a-f-]{36}',aid):
+  try:
+   query='SELECT ?item WHERE { ?item wdt:P434 '+json.dumps(aid)+' . } LIMIT 2';res=api(fetch,'https://query.wikidata.org/sparql',{'query':query,'format':'json'}).get('results',{}).get('bindings',[]);ids=[r.get('item',{}).get('value','').rsplit('/',1)[-1] for r in res]
+   if len(ids)==1 and re.fullmatch(r'Q\d+',ids[0]):p['wikidata']='https://www.wikidata.org/wiki/'+ids[0]
+  except Exception as e:print('Optional artist ID lookup:',e)
+ if p.get('wikidata'):
+  try:
+   wd=wikidata(fetch,p['wikidata'].rsplit('/',1)[1]);desc=wd.get('descriptions',{});p['bio']=(desc.get('pt') or desc.get('en') or {}).get('value');p['bio_source']=p['wikidata']
    for lang in ('ptwiki','enwiki'):
-    if lang in wd.get('sitelinks',{}):p['wiki']=wd['sitelinks'][lang]['url'];break
-  if p.get('wiki'):
-   u=urllib.parse.urlparse(p['wiki']);host=u.hostname
-   if host in ('pt.wikipedia.org','en.wikipedia.org'):
-    params={'action':'query','prop':'extracts','exintro':1,'explaintext':1,'exsentences':3,'format':'json','formatversion':2,'redirects':1,'titles':urllib.parse.unquote(u.path[6:]).replace('_',' ')}
-    pages=json.loads(fetch('https://'+host+'/w/api.php?'+urllib.parse.urlencode(params)))['query']['pages'];text=pages[0].get('extract','').strip()
-    if text:
-     p['bio']=text[:1200];p['bio_source']=p['wiki'];p['bio_license']='Excerto da Wikipédia ('+host.split('.')[0]+'), CC BY-SA 4.0; consultar artigo e histórico de autores.'
- except Exception as e:print('Optional artist biography unavailable:',e)
+    url=wd.get('sitelinks',{}).get(lang,{}).get('url')
+    if url:wiki_urls.append(url)
+   for prop,base in [('P2003','https://www.instagram.com/'),('P2013','https://www.facebook.com/'),('P2397','https://www.youtube.com/channel/')]:
+    for value in claim_values(wd,prop):
+     if isinstance(value,str) and re.fullmatch(r'[A-Za-z0-9_.-]+',value):social(p,base+value)
+   for url in claim_values(wd,'P856'):
+    if isinstance(url,str) and url.startswith('https://'):fill(p,'website',url)
+  except Exception as e:print('Optional Wikidata artist metadata:',e)
+ for url in sorted(set(wiki_urls),key=lambda u:('pt.wikipedia.org' not in u,u)):
+  try:
+   text=wiki_extract(fetch,url,4)
+   if len(text)>len(p.get('bio') or '') and (len(p.get('bio') or '')<220 or 'pt.wikipedia.org' in url):
+    p['bio']=text;p['wiki']=url;p['bio_source']=url;p['bio_license']='Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.'
+   if not wiki_photo:
+    u=urllib.parse.urlparse(url);page=api(fetch,'https://'+u.hostname+'/w/api.php',{'action':'query','prop':'pageimages','piprop':'name','pilicense':'free','format':'json','formatversion':2,'redirects':1,'titles':urllib.parse.unquote(u.path[6:])})['query']['pages'][0];wiki_photo=page.get('pageimage')
+  except Exception as e:print('Optional artist biography unavailable:',e)
+ try:
+  photo=portrait(wd,fetch)
+  if not photo and wiki_photo:photo=portrait({'claims':{'P18':[{'mainsnak':{'datavalue':{'value':wiki_photo}}}]}},fetch)
+  if photo:p['photo']=photo
+ except Exception as e:print('Optional artist photo unavailable:',e)
  if not p.get('bio'):
   p['bio']=' · '.join(str(v) for v in (p.get('type'),p.get('area'),p.get('genres')) if v) or 'Descrição biográfica ainda não disponível.'
   p['bio_source']=p['source']
@@ -87,7 +120,7 @@ def enrich(a,g,mb,fetch,profiles):
  if a['cover']!=cover:fill(a,'cover_alt',cover)
  a['metadata_source']=f"https://musicbrainz.org/release-group/{g['id']}"
  fill(a,'genre',', '.join(x['name'] for x in sorted(g.get('genres',[]),key=lambda x:-x.get('count',0))[:3]));links(a,g.get('relations',[]))
- if not a.get('artist_profiles') or not a.get('profile_v2'):
+ if not a.get('artist_profiles') or not a.get('profile_v3'):
   ps=[]
   for c in g.get('artist-credit',[])[:4]:
    stub=c.get('artist',{});aid=stub.get('id')
@@ -97,11 +130,31 @@ def enrich(a,g,mb,fetch,profiles):
     ps.append(profiles[aid])
    except Exception as e:print('Artist unavailable:',e)
   if ps:
-   a['artist_profiles']=ps;a['profile_v2']=True
+   old={p.get('source'):p for p in a.get('artist_profiles',[])}
+   a['artist_profiles']=[{**old.get(p.get('source'),{}),**{k:v for k,v in p.items() if v}} for p in ps];a['profile_v2']=True;a['profile_v3']=True
+ if not a.get('spotify') and fetch:
+  for rel in g.get('relations',[]):
+   q=re.fullmatch(r'https://www.wikidata.org/wiki/(Q\d+)',rel.get('url',{}).get('resource',''))
+   if q:
+    try:
+     for v in claim_values(wikidata(fetch,q[1]),'P2205'):
+      if isinstance(v,str) and re.fullmatch(r'[A-Za-z0-9]{22}',v):fill(a,'spotify','https://open.spotify.com/album/'+v)
+    except Exception as e:print('Optional Spotify Wikidata link:',e)
  if not a.get('album_context') and fetch:
   try:album_context(a,g,fetch)
   except Exception as e:print('Optional album context unavailable:',e)
- releases=mb('release',{'release-group':g['id'],'inc':'labels+url-rels+media','limit':100}).get('releases',[])
+ params={'release-group':g['id'],'inc':'labels+url-rels+media','limit':100}
+ result=mb('release',params);releases=result.get('releases',[])
+ for r in releases:
+  if r.get('status')=='Official':links(a,r.get('relations',[]))
+ if not a.get('spotify'):
+  for offset in range(100,min(result.get('release-count',0),300),100):
+   try:
+    more=mb('release',{**params,'offset':offset}).get('releases',[]);releases+=more
+    for r in more:
+     if r.get('status')=='Official':links(a,r.get('relations',[]))
+    if a.get('spotify'):break
+   except Exception as e:print('Additional release links unavailable:',e);break
  official=sorted((r for r in releases if r.get('status')=='Official'),key=lambda r:(r.get('date') or '9999',r['id']))
  if not official:return
  formats=[]

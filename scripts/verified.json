@@ -36,7 +36,8 @@
     "khz": 96,
     "audio_source": "https://www.qobuz.com/gb-en/album/abbey-road-the-beatles/vsqqmm6427rvb",
     "edition": "Qobuz · 2019 Mix (Reino Unido)",
-    "format": "Stereo"
+    "format": "Stereo",
+    "spotify": "https://open.spotify.com/album/0ETFjACtuP2ADo6LFhL6HN"
   },
   {
     "id": "coltrane-love",
@@ -46,7 +47,8 @@
     "khz": 96,
     "audio_source": "https://www.qobuz.com/us-en/album/a-love-supreme-john-coltrane/0060253742084",
     "edition": "Edição Qobuz (EUA)",
-    "format": "Stereo"
+    "format": "Stereo",
+    "spotify": "https://open.spotify.com/album/1OltVOupLa4URzHIcUo9nb"
   },
   {
     "id": "marvin-going",
@@ -56,7 +58,8 @@
     "khz": 192,
     "audio_source": "https://www.qobuz.com/gb-en/album/whats-going-on-marvin-gaye/0060253780989",
     "edition": "Edição Qobuz (Reino Unido)",
-    "format": "Stereo"
+    "format": "Stereo",
+    "spotify": "https://open.spotify.com/album/2v6ANhWhZBUKkg6pJJBs3B"
   },
   {
     "id": "james-apollo",
@@ -66,7 +69,8 @@
     "khz": 44.1,
     "audio_source": "https://www.qobuz.com/fr-fr/album/live-at-the-apollo-james-brown/yh9p6gtqs2zyb",
     "edition": "Qobuz · Expanded Edition (França)",
-    "format": "Stereo"
+    "format": "Stereo",
+    "spotify": "https://open.spotify.com/album/2cBfHBgA6ask1jpMz2XASH"
   },
   {
     "id": "lauryn-miseducation",
@@ -76,7 +80,8 @@
     "khz": 44.1,
     "audio_source": "https://www.qobuz.com/es-es/album/the-miseducation-of-lauryn-hill-lauryn-hill/0886446727189",
     "edition": "Edição Qobuz (Espanha)",
-    "format": "Stereo"
+    "format": "Stereo",
+    "spotify": "https://open.spotify.com/album/1BZoqf8Zje5nGdwZhOjAtD"
   },
   {
     "id": "worldpeace-tea",
@@ -130,7 +135,15 @@
         "genres": "Jazz experimental, minimalismo, eletrónica",
         "bio_source": "https://akusmi.bandcamp.com/album/terra-incognita"
       }
-    ]
+    ],
+    "spotify": "https://open.spotify.com/album/0uNaDvqUwpRcuE0kEyUrAx",
+    "artist_verified": {
+      "name": "Akusmi (Pascal Bideau)",
+      "bio": "Projeto do compositor e multi-instrumentista francês Pascal Bideau, sediado em Londres. Formado em música no Goldsmiths College, cruza jazz, minimalismo e texturas eletrónicas e trabalha também na composição para cinema e publicidade. Estreou-se com Fleeting Future (2022), na Tonal Union.",
+      "area": "Londres, Reino Unido",
+      "bio_source": "https://www.erasedtapesmusic.com/composers/akusmi",
+      "website": "https://akusmi.bandcamp.com/"
+    }
   },
   {
     "id": "fine-jazz",
@@ -144,7 +157,14 @@
         "label": "ANOST · créditos",
         "url": "https://www.anost.net/release/5A70/fine%2Fjazz-dreams"
       }
-    ]
+    ],
+    "artist_verified": {
+      "name": "Fine (Fine Glindvad Jensen)",
+      "bio": "Cantora, compositora e produtora sediada em Copenhaga. Antes do percurso a solo integrou os Chinah. O seu álbum de estreia, Rocky Top Ballads (2024), aproxima a folk e a country da eletrónica e de uma produção baseada em samples.",
+      "area": "Copenhaga, Dinamarca",
+      "bio_source": "https://www.inreal.life/fine",
+      "instagram": "https://www.instagram.com/finefinefineofficial/"
+    }
   },
   {
     "id": "armand-snakes",
@@ -189,7 +209,15 @@
         "label": "Qobuz · créditos",
         "url": "https://www.qobuz.com/be-nl/album/bivabippabualukka-sofie-birch/z9yw3mtmib07k"
       }
-    ]
+    ],
+    "artist_verified": {
+      "name": "Sofie Birch",
+      "bio": "Compositora e artista sonora dinamarquesa sediada em Copenhaga. Trabalha com música ambient, performance, instalações e experiências imersivas, explorando a escuta e a perceção.",
+      "area": "Copenhaga, Dinamarca",
+      "bio_source": "https://sofiebirch.dk/about",
+      "website": "https://sofiebirch.dk/",
+      "instagram": "https://www.instagram.com/sofiebirchxix/"
+    }
   },
   {
     "id": "atlas-thanatos",

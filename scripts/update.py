@@ -85,8 +85,8 @@ def main():
   priority={v['id']:d for d,v in sorted(agenda.items(),reverse=True)}
   def order(a):
    d=priority.get(a['id']); age=abs((dt.date.fromisoformat(d)-day).days) if d else 99999
-   return (0 if age<=3 else 1, 0 if not a.get('profile_v2') else 1, a.get('metadata_checked',''),age,a['id'])
-  queue=[a for a in catalog if not a.get('metadata_checked') or not a.get('spotify_checked') or (not a.get('profile_v2') and a['metadata_checked']<day.isoformat()) or a['metadata_checked']<= (day-dt.timedelta(days=30)).isoformat()]
+   return (0 if age<=3 else 1, 0 if not a.get('profile_v3') else 1, a.get('metadata_checked',''),age,a['id'])
+  queue=[a for a in catalog if not a.get('metadata_checked') or not a.get('spotify_v3_checked') or (not a.get('profile_v3') and a['metadata_checked']<day.isoformat()) or (not a.get('spotify') and a['metadata_checked']<= (day-dt.timedelta(days=7)).isoformat()) or a['metadata_checked']<= (day-dt.timedelta(days=30)).isoformat()]
   for a in sorted(queue,key=order)[:6]:
    try:
     g=mb('release-group/'+a['mbid'],{'inc':'artist-credits+genres+url-rels'}) if a.get('mbid') else group(a['artist'],a['title'])
@@ -94,7 +94,7 @@ def main():
      if not a.get('mbid'):g=mb('release-group/'+g['id'],{'inc':'artist-credits+genres+url-rels'})
      rich_enrich(a,g,mb,fetch,PROFILE_CACHE)
     listening_note(a)
-    a['metadata_checked']=day.isoformat();a['spotify_checked']=day.isoformat()
+    a['metadata_checked']=day.isoformat();a['spotify_checked']=day.isoformat();a['spotify_v3_checked']=day.isoformat()
    except Exception as e:print('Enrichment retry next run:',a['id'],e)
  for a in catalog:
   if a.get('comment_mode')=='Nota editorial assistida por IA':
