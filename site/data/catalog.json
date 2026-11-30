@@ -29,7 +29,37 @@
         "type": "Projeto individual",
         "bio_source": "https://pitchfork.com/story/atlas-sound-surprise-releases-first-album-in-15-years"
       }
-    ]
+    ],
+    "cover_alt": "https://coverartarchive.org/release-group/9a0deac2-de8d-42cf-a220-ca24d7d4aa19/front-500",
+    "artist_profiles": [
+      {
+        "name": "Atlas Sound",
+        "source": "https://musicbrainz.org/artist/1a02453e-5f86-4220-abd6-1d889d2fa517",
+        "area": "Marietta",
+        "type": "Artista individual",
+        "begin": "1982-05-15",
+        "end": null,
+        "genres": "indie rock, psychedelic rock, shoegaze",
+        "wikidata": "https://www.wikidata.org/wiki/Q2552873",
+        "bio": "Bradford James Cox (born May 15, 1982) is an American singer-songwriter and musician, best known as the lead singer and guitarist of the indie rock band Deerhunter. Cox formed Deerhunter with Paul Harper and Dan Walton in 2001, and, to date, the band has released eight studio albums, along with several singles and EPs.\nCox also pursues a solo career under the moniker Atlas Sound, a name he has used since he was ten to refer to his own music.",
+        "bio_source": "https://en.wikipedia.org/wiki/Bradford_Cox",
+        "wiki": "https://en.wikipedia.org/wiki/Bradford_Cox",
+        "bio_license": "Excerto da Wikipédia (en), CC BY-SA 4.0; consultar artigo e histórico de autores."
+      }
+    ],
+    "audio_links": [
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/album/thanatos-atlas-sound/kc6sjfhk1l0j5"
+      },
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/gb-en/album/thanatos-atlas-sound/svw6kx7p6z4el"
+      }
+    ],
+    "tidal": "https://tidal.com/album/576706838",
+    "release_formats": "Digital Media",
+    "metadata_checked": "2026-11-30"
   },
   {
     "id": "armand-snakes",
@@ -69,7 +99,33 @@
         "genres": "Hip-hop experimental",
         "bio_source": "https://armandhammer.bandcamp.com/album/snakes-ladders"
       }
-    ]
+    ],
+    "cover_alt": "https://coverartarchive.org/release-group/12044282-3892-4bba-bc7e-084af841fc10/front-500",
+    "artist_profiles": [
+      {
+        "name": "Armand Hammer",
+        "source": "https://musicbrainz.org/artist/167a6f86-2c26-43fe-82f0-e4c8a39ea490",
+        "area": "Queens",
+        "type": "Grupo",
+        "begin": "2013-08-02",
+        "end": null,
+        "genres": "hip hop, abstract hip hop, drumless hip hop, east coast hip hop",
+        "wikidata": "https://www.wikidata.org/wiki/Q19872529",
+        "bio": "Armand Hammer is an American hip hop duo from New York City consisting of Billy Woods and Elucid. Since forming around 2013 the two have released a mixtape, an EP, two compilations and seven studio albums, among them Paraffin (2018), Shrines (2020), We Buy Diabetic Test Strips (2023) as well as two collaborative albums with record producer the Alchemist, Haram (2021) and Mercy (2025), all of which have garnered them a cult following as well as critical success.\nArmand Hammer has released all their projects through Woods' label Backwoodz Studioz which he founded in 2002 and has run ever since together with Anton Schlesinger.",
+        "bio_source": "https://en.wikipedia.org/wiki/Armand_Hammer_(group)",
+        "wiki": "https://en.wikipedia.org/wiki/Armand_Hammer_(group)",
+        "bio_license": "Excerto da Wikipédia (en), CC BY-SA 4.0; consultar artigo e histórico de autores."
+      }
+    ],
+    "audio_links": [
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/au-en/album/snakes-ladders-armand-hammer-billy-woods-e-l-u-c-i-d/tcrx83ajnxyrb"
+      }
+    ],
+    "release_formats": "Digital Media",
+    "duration": "43 min 28 s",
+    "metadata_checked": "2026-11-30"
   },
   {
     "id": "fine-jazz",
@@ -252,7 +308,30 @@
         "label": "Qobuz · créditos",
         "url": "https://www.qobuz.com/be-nl/album/bivabippabualukka-sofie-birch/z9yw3mtmib07k"
       }
-    ]
+    ],
+    "cover_alt": "https://coverartarchive.org/release-group/4e3fa06e-cf08-486a-8300-72e4e3dfd4a1/front-500",
+    "artist_profiles": [
+      {
+        "name": "Sofie Birch",
+        "source": "https://musicbrainz.org/artist/f08301ca-7025-4835-9823-b88bab059ae4",
+        "area": "Copenhagen",
+        "type": "Artista individual",
+        "begin": null,
+        "end": null,
+        "genres": "ambient, drone, free folk, progressive electronic",
+        "website": "https://www.sofiebirch.dk/"
+      }
+    ],
+    "audio_links": [
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/fr-fr/album/bivabippabualukka-sofie-birch/z9yw3mtmib07k"
+      }
+    ],
+    "release_formats": "Digital Media",
+    "track_count": 13,
+    "duration": "33 min 35 s",
+    "metadata_checked": "2026-11-30"
   },
   {
     "id": "akusmi-terra",
@@ -348,8 +427,51 @@
       {
         "label": "Qobuz · engenharia de gravação",
         "url": "https://www.qobuz.com/us-en/album/kind-of-blue-miles-davis/5099749522428"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/master/5460"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/5307292"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/4529077"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/17482108"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/5945124"
       }
-    ]
+    ],
+    "metadata_source": "https://musicbrainz.org/release-group/8e8a594f-2175-38c7-a871-abb68ec363e7",
+    "artist_profiles": [
+      {
+        "name": "Miles Davis",
+        "source": "https://musicbrainz.org/artist/561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+        "area": "Alton",
+        "type": "Artista individual",
+        "begin": "1926-05-26",
+        "end": "1991-09-28",
+        "genres": "jazz, jazz fusion, modal jazz, cool jazz",
+        "website": "https://www.milesdavis.com/",
+        "wikidata": "https://www.wikidata.org/wiki/Q93341",
+        "bio": "Miles Dewey Davis III (em inglês: Miles Dewey Davis Third; nascido em Alton, Illinois, em 26 de maio de 1926 – Santa Mônica, 28 de setembro de 1991) foi um trompetista, líder de banda e compositor americano. Ele está entre as figuras mais influentes e aclamadas da história do jazz e da música do século XX. Davis adotou uma variedade de direções musicais em uma carreira de aproximadamente cinco décadas que o manteve na vanguarda de muitos dos principais desenvolvimentos estilísticos do jazz. \nConsiderado um dos mais influentes músicos do século XX, Davis esteve na vanguarda de quase todos os desenvolvimentos do jazz desde a Segunda Guerra Mundial até a década de 1990.",
+        "bio_source": "https://pt.wikipedia.org/wiki/Miles_Davis",
+        "wiki": "https://pt.wikipedia.org/wiki/Miles_Davis",
+        "bio_license": "Excerto da Wikipédia (pt), CC BY-SA 4.0; consultar artigo e histórico de autores."
+      }
+    ],
+    "cd_source": "https://musicbrainz.org/release/46c3472f-1cb0-481b-9dc9-da67b62bb89b",
+    "release_formats": "Reel-to-reel, 12\" Vinyl, Cassette, CD, DVD-Video, SACD (2 channels), SACD (multichannel), Hybrid SACD",
+    "track_count": 5,
+    "duration": "45 min 08 s",
+    "metadata_checked": "2026-11-30"
   },
   {
     "id": "joni-blue",
@@ -374,7 +496,64 @@
     "khz": 192,
     "audio_source": "https://www.qobuz.com/gb-en/album/blue-joni-mitchell/0603497921805",
     "edition": "Edição Qobuz (Reino Unido)",
-    "format": "Stereo"
+    "format": "Stereo",
+    "metadata_source": "https://musicbrainz.org/release-group/42d725fb-a8b7-388c-8866-3b02789af326",
+    "credit_links": [
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/master/47744"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/5870722"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/4203857"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/5396833"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/13943445"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/920005"
+      }
+    ],
+    "artist_profiles": [
+      {
+        "name": "Joni Mitchell",
+        "source": "https://musicbrainz.org/artist/a6de8ef9-b1a1-4756-97aa-481bbb8a4069",
+        "area": "Fort Macleod",
+        "type": "Artista individual",
+        "begin": "1943-11-07",
+        "end": null,
+        "genres": "contemporary folk, folk, folk pop, jazz pop",
+        "website": "https://jonimitchell.com/",
+        "wikidata": "https://www.wikidata.org/wiki/Q205721",
+        "bio": "Roberta Joan \"Joni\" Mitchell, nascida Roberta Joan Anderson, CC (Fort Macleod, 7 de novembro de 1943), é uma cantora, compositora, vocalista solo, artista plástica e poetisa canadense naturalizada estadunidense. Foi considerada a 9.ª melhor guitarrista de todos os tempos pela revista norte-americana Rolling Stone, que também a citou como \"uma das melhores compositoras da história\". De acordo com uma declaração da AllMusic, \"Quando a poeira baixar, Joni Mitchell pode vir a ser a artista musical feminina mais importante e influente do século XX\".",
+        "bio_source": "https://pt.wikipedia.org/wiki/Joni_Mitchell",
+        "wiki": "https://pt.wikipedia.org/wiki/Joni_Mitchell",
+        "bio_license": "Excerto da Wikipédia (pt), CC BY-SA 4.0; consultar artigo e histórico de autores."
+      }
+    ],
+    "cd_source": "https://musicbrainz.org/release/9795c506-80af-4839-ac4d-c437008c9199",
+    "audio_links": [
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/us-en/album/blue-joni-mitchell/0603497921805"
+      }
+    ],
+    "tidal": "https://tidal.com/album/391496",
+    "release_formats": "12\" Vinyl, CD, HDCD, Digital Media, Hybrid SACD (CD layer), Hybrid SACD (SACD layer, 2 channels)",
+    "track_count": 10,
+    "duration": "36 min 14 s",
+    "engineer": "Henry Lewy",
+    "metadata_checked": "2026-11-30"
   },
   {
     "id": "beatles-abbey",
@@ -630,7 +809,7 @@
     "cover": "https://coverartarchive.org/release/9c45ee64-c068-4813-86cb-52d395ab7730/front-500",
     "label": "Ruffhouse / Columbia",
     "producers": "Lauryn Hill",
-    "studio": "",
+    "studio": "Chung King Studios, Metropolis, Marley Music, Inc., RPM Studios, Circle House Studios, Perfect Pair Studios, Sony Music Studios, The Hit Factory, MSR Studios",
     "color": "#b78f56",
     "type": "Estúdio",
     "credit_source": "",
@@ -639,6 +818,47 @@
     "khz": 44.1,
     "audio_source": "https://www.qobuz.com/es-es/album/the-miseducation-of-lauryn-hill-lauryn-hill/0886446727189",
     "edition": "Edição Qobuz (Espanha)",
-    "format": "Stereo"
+    "format": "Stereo",
+    "cover_alt": "https://coverartarchive.org/release-group/8691d12c-abd8-385c-b1eb-d841190124f7/front-500",
+    "credit_links": [
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/master/57279"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/2597881"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/659561"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/3125899"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/1808614"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/5054678"
+      }
+    ],
+    "cd_source": "https://musicbrainz.org/release/09621f2a-1213-46a5-b79b-d246aa70bc4f",
+    "audio_links": [
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/us-en/album/the-miseducation-of-lauryn-hill-lauryn-hill/0886446727189"
+      }
+    ],
+    "tidal": "https://tidal.com/album/78067535",
+    "release_formats": "CD, 12\" Vinyl, Digital Media",
+    "track_count": 16,
+    "duration": "77 min 46 s",
+    "mixing": "Commissioner Gordon, Warren Riker, Greg Thompson, Jamie Siegel, Storm Jefferson, Devon Kirkpatrick",
+    "engineer": "Commissioner Gordon, Brian Vibberts, Tony Prendatt",
+    "metadata_checked": "2026-11-30"
   }
 ]
