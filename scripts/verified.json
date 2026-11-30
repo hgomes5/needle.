@@ -1,0 +1,208 @@
+[
+  {
+    "id": "miles-kind",
+    "artist": "Miles Davis",
+    "title": "Kind of Blue",
+    "bits": 24,
+    "khz": 192,
+    "audio_source": "https://www.qobuz.com/us-en/album/kind-of-blue-miles-davis/5099749522428",
+    "edition": "Edição Qobuz (EUA)",
+    "format": "Stereo",
+    "engineer": "Fred Plaut",
+    "credit_links": [
+      {
+        "label": "Qobuz · engenharia de gravação",
+        "url": "https://www.qobuz.com/us-en/album/kind-of-blue-miles-davis/5099749522428"
+      }
+    ]
+  },
+  {
+    "id": "joni-blue",
+    "artist": "Joni Mitchell",
+    "title": "Blue",
+    "bits": 24,
+    "khz": 192,
+    "audio_source": "https://www.qobuz.com/gb-en/album/blue-joni-mitchell/0603497921805",
+    "edition": "Edição Qobuz (Reino Unido)",
+    "format": "Stereo"
+  },
+  {
+    "id": "beatles-abbey",
+    "artist": "The Beatles",
+    "title": "Abbey Road",
+    "bits": 24,
+    "khz": 96,
+    "audio_source": "https://www.qobuz.com/gb-en/album/abbey-road-the-beatles/vsqqmm6427rvb",
+    "edition": "Qobuz · 2019 Mix (Reino Unido)",
+    "format": "Stereo"
+  },
+  {
+    "id": "coltrane-love",
+    "artist": "John Coltrane",
+    "title": "A Love Supreme",
+    "bits": 24,
+    "khz": 96,
+    "audio_source": "https://www.qobuz.com/us-en/album/a-love-supreme-john-coltrane/0060253742084",
+    "edition": "Edição Qobuz (EUA)",
+    "format": "Stereo"
+  },
+  {
+    "id": "marvin-going",
+    "artist": "Marvin Gaye",
+    "title": "What’s Going On",
+    "bits": 24,
+    "khz": 192,
+    "audio_source": "https://www.qobuz.com/gb-en/album/whats-going-on-marvin-gaye/0060253780989",
+    "edition": "Edição Qobuz (Reino Unido)",
+    "format": "Stereo"
+  },
+  {
+    "id": "james-apollo",
+    "artist": "James Brown",
+    "title": "Live at the Apollo",
+    "bits": 16,
+    "khz": 44.1,
+    "audio_source": "https://www.qobuz.com/fr-fr/album/live-at-the-apollo-james-brown/yh9p6gtqs2zyb",
+    "edition": "Qobuz · Expanded Edition (França)",
+    "format": "Stereo"
+  },
+  {
+    "id": "lauryn-miseducation",
+    "artist": "Lauryn Hill",
+    "title": "The Miseducation of Lauryn Hill",
+    "bits": 16,
+    "khz": 44.1,
+    "audio_source": "https://www.qobuz.com/es-es/album/the-miseducation-of-lauryn-hill-lauryn-hill/0886446727189",
+    "edition": "Edição Qobuz (Espanha)",
+    "format": "Stereo"
+  },
+  {
+    "id": "worldpeace-tea",
+    "artist": "Worldpeace DMT",
+    "title": "Stick Around For Tea",
+    "bits": 24,
+    "khz": 48,
+    "audio_source": "https://www.qobuz.com/es-es/album/stick-around-for-tea-worldpeace-dmt/ga99j1894ih88",
+    "edition": "Edição Qobuz (Espanha)",
+    "format": "Stereo",
+    "producers": "Leo Fincham (créditos Qobuz)",
+    "mixing": "Gabriel Schuman",
+    "mastering": "Gabriel Schuman",
+    "credit_links": [
+      {
+        "label": "Qobuz · créditos",
+        "url": "https://www.qobuz.com/es-es/album/stick-around-for-tea-worldpeace-dmt/ga99j1894ih88"
+      }
+    ]
+  },
+  {
+    "id": "alchemical",
+    "artist": "Alchemical Sisters",
+    "title": "Alchemical Sisters",
+    "bits": 24,
+    "khz": 44.1,
+    "audio_source": "https://www.qobuz.com/fr-fr/album/alchemical-sisters-alchemical-sisters/g9rrfy0sa1iti",
+    "edition": "Edição Qobuz (França)",
+    "format": "Stereo"
+  },
+  {
+    "id": "akusmi-terra",
+    "title": "Terra Incognita",
+    "artist": "Akusmi",
+    "producers": "Pascal Bideau",
+    "engineer": "Pascal Bideau; gravações adicionais: Jan Brauer",
+    "mixing": "Greg Freeman",
+    "mastering": "Zino Mikorey",
+    "credit_links": [
+      {
+        "label": "Bandcamp · créditos oficiais",
+        "url": "https://akusmi.bandcamp.com/album/terra-incognita"
+      }
+    ],
+    "artist_fallback": [
+      {
+        "name": "Akusmi",
+        "bio": "Projeto do compositor e multi-instrumentista francês Pascal Bideau, sediado em Londres. A música cruza jazz, minimalismo, eletrónica e instrumentos de várias tradições.",
+        "area": "França / Londres",
+        "type": "Projeto individual",
+        "genres": "Jazz experimental, minimalismo, eletrónica",
+        "bio_source": "https://akusmi.bandcamp.com/album/terra-incognita"
+      }
+    ]
+  },
+  {
+    "id": "fine-jazz",
+    "title": "Jazz dreams",
+    "artist": "Fine",
+    "engineer": "Fine",
+    "mixing": "Fine",
+    "track_count": 13,
+    "credit_links": [
+      {
+        "label": "ANOST · créditos",
+        "url": "https://www.anost.net/release/5A70/fine%2Fjazz-dreams"
+      }
+    ]
+  },
+  {
+    "id": "armand-snakes",
+    "title": "Snakes & Ladders",
+    "artist": "Armand Hammer",
+    "producers": "Preservation, clipping., Animoss, Kenny Segal, Sebb Bash, Mekala Session, Child Actor, Saint Abdullah & Eomac, Theravada, Jeff Markey, Messiah Musik, Steel Tipped Dove",
+    "engineer": "Steel Tipped Dove; assistentes: Mose Wheeler e Manuel Mascetti",
+    "mixing": "Willie Green; Kenny Segal (Nightswim)",
+    "mastering": "Willie Green · The Greenhouse Recording Co.",
+    "track_count": 16,
+    "credit_links": [
+      {
+        "label": "Bandcamp · créditos oficiais",
+        "url": "https://armandhammer.bandcamp.com/album/snakes-ladders"
+      }
+    ],
+    "artist_fallback": [
+      {
+        "name": "Armand Hammer",
+        "bio": "Duo de hip-hop independente de Nova Iorque constituído por billy woods e ELUCID. O projeto é conhecido por letras densas e uma abordagem experimental à produção.",
+        "area": "Nova Iorque, EUA",
+        "type": "Duo",
+        "genres": "Hip-hop experimental",
+        "bio_source": "https://armandhammer.bandcamp.com/album/snakes-ladders"
+      }
+    ]
+  },
+  {
+    "id": "sofie-biva",
+    "title": "Bivabippabualukka",
+    "artist": "Sofie Birch",
+    "producers": "Sofie Birch, Alfred Bundgaard; Anders Christophersen (Azurit)",
+    "studio": "Estúdio de Anders Christophersen, Solstiklen (Hvalsø), Melbourne Electronic Sound Studio",
+    "mastering": "Mathieu Savenay; master em cassete: Søren Harder",
+    "mixing": "Sofie Birch (créditos Qobuz)",
+    "credit_links": [
+      {
+        "label": "STROOM · créditos oficiais",
+        "url": "https://stroomtv.bandcamp.com/album/bivabippabualukka"
+      },
+      {
+        "label": "Qobuz · créditos",
+        "url": "https://www.qobuz.com/be-nl/album/bivabippabualukka-sofie-birch/z9yw3mtmib07k"
+      }
+    ]
+  },
+  {
+    "id": "atlas-thanatos",
+    "title": "Thanatos",
+    "artist": "Atlas Sound",
+    "track_count": 10,
+    "duration": "38 min",
+    "artist_fallback": [
+      {
+        "name": "Atlas Sound",
+        "bio": "Projeto a solo de Bradford Cox, também conhecido pelo seu trabalho nos Deerhunter. A discografia explora indie rock, ambientes psicadélicos e experimentação sonora.",
+        "area": "Atlanta, EUA",
+        "type": "Projeto individual",
+        "bio_source": "https://pitchfork.com/story/atlas-sound-surprise-releases-first-album-in-15-years"
+      }
+    ]
+  }
+]

@@ -2,6 +2,8 @@
 import argparse,calendar,datetime as dt,hashlib,json,random,re,time,unicodedata,urllib.request,urllib.parse,xml.etree.ElementTree as ET
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from enrichment import curated, enrich as rich_enrich
+PROFILE_CACHE={}
 ROOT=Path(__file__).resolve().parents[1]/'site/data'
 FEED='https://pitchfork.com/feed/reviews/best/albums/rss'
 UA='needle-daily/0.1 (public music discovery; GitHub Actions)'
@@ -31,23 +33,10 @@ def group(artist,title):
   if norm(g['title'])==norm(title) and norm(credited)==norm(artist) and g.get('primary-type')=='Album' and set(g.get('secondary-types',[]))<= {'Live'}:return g
  return None
 def enrich(a,g):
+ # Cheap discovery first; deeper work is scheduled in a bounded queue.
  a['mbid']=g['id'];a.setdefault('type','Ao vivo' if 'Live' in g.get('secondary-types',[]) else 'Estúdio')
  a['cover']=a.get('cover') or f"https://coverartarchive.org/release-group/{g['id']}/front-500"
  a['metadata_source']=f"https://musicbrainz.org/release-group/{g['id']}"
- try:
-  releases=mb('release',{'release-group':g['id'],'inc':'labels+url-rels','limit':25}).get('releases',[])
-  official=sorted((r for r in releases if r.get('status')=='Official'),key=lambda r:r.get('date') or '9999')
-  if official:
-   r=official[0]; a['label']=a.get('label') or ', '.join(dict.fromkeys(x['label']['name'] for x in r.get('label-info',[]) if x.get('label') and x['label']['name']!='[no label]'))
-   details=mb('release/'+r['id'],{'inc':'artist-rels+place-rels+url-rels'})
-   for field,entity,types in [('producers','artist',{'producer'}),('studio','place',{'recorded at'}),('engineer','artist',{'engineer','recording engineer'}),('mastering','artist',{'mastering'})]:
-    found=[x[entity]['name'] for x in details.get('relations',[]) if x.get('type') in types and entity in x]
-    if found and not a.get(field):a[field]=', '.join(dict.fromkeys(found));a['credit_source']='https://musicbrainz.org/release/'+r['id']
-   for release in official:
-    for rel in release.get('relations',[]):
-     url=rel.get('url',{}).get('resource','')
-     if re.match(r'https://(?:www\.|listen\.)?tidal\.com/(?:browse/)?album/\d+',url):a['tidal']=url;return
- except Exception as e:print('Optional credits unavailable:',e)
 def discover(catalog,day):
  try:root=ET.fromstring(fetch(FEED))
  except Exception as e:print('RSS unavailable; preserving catalogue:',e);return
@@ -74,7 +63,7 @@ def discover_classics(catalog,agenda,day):
  known={key(a) for a in catalog};seen={a.get('mbid') for a in catalog if a.get('mbid')}
  groups=[x['release-group'] for x in rels if 'release-group' in x];random.Random('needle-classics-v1').shuffle(groups)
  added=0
- for stub in groups[:200]:
+ for stub in groups:
   if added>=20:break
   if stub['id'] in seen:continue
   try:
@@ -102,22 +91,26 @@ def schedule(catalog,agenda,day,horizon=2):
 def main():
  p=argparse.ArgumentParser();p.add_argument('--offline',action='store_true');p.add_argument('--day');args=p.parse_args();day=dt.date.fromisoformat(args.day) if args.day else dt.datetime.now(ZoneInfo('Europe/Lisbon')).date()
  catalog=read('catalog.json',[]);agenda=read('agenda.json',{})
+ curated(catalog)
  if not args.offline:
   discover(catalog,day)
   discover_classics(catalog,agenda,day)
-  for a in catalog:
-   if not a.get('mbid'):
-    try:
-     g=group(a['artist'],a['title'])
-     if g:enrich(a,g)
-    except Exception as e:print('Metadata unavailable:',a['id'],e)
  agenda=schedule(catalog,agenda,day)
  if not args.offline:
-  upcoming={v['id'] for d,v in agenda.items() if d>=day.isoformat()}
-  for a in catalog:
-   if a['id'] in upcoming and a.get('mbid') and not a.get('enriched'):
-    try:
-     g=mb('release-group/'+a['mbid'],{});enrich(a,g);a['enriched']=True
-    except Exception as e:print('Upcoming metadata unavailable:',e)
+  # Prioritize the revealed/scheduled albums, then progressively fill the rest.
+  priority={v['id']:d for d,v in sorted(agenda.items(),reverse=True)}
+  def order(a):
+   d=priority.get(a['id']); age=abs((dt.date.fromisoformat(d)-day).days) if d else 99999
+   return (age if not a.get('metadata_checked') else 100000, a.get('metadata_checked',''),age,a['id'])
+  queue=[a for a in catalog if not a.get('metadata_checked') or a['metadata_checked']<= (day-dt.timedelta(days=30)).isoformat()]
+  for a in sorted(queue,key=order)[:8]:
+   try:
+    g=mb('release-group/'+a['mbid'],{'inc':'artist-credits+genres+url-rels'}) if a.get('mbid') else group(a['artist'],a['title'])
+    if g:
+     if not a.get('mbid'):g=mb('release-group/'+g['id'],{'inc':'artist-credits+genres+url-rels'})
+     rich_enrich(a,g,mb,fetch,PROFILE_CACHE)
+    a['metadata_checked']=day.isoformat()
+   except Exception as e:print('Enrichment retry next run:',a['id'],e)
+ curated(catalog)
  write('catalog.json',catalog);write('agenda.json',agenda)
 if __name__=='__main__':main()
