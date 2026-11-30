@@ -15,7 +15,10 @@
     "khz": 44.1,
     "edition": "Download Bandcamp",
     "audio_source": "https://atlas-sound.bandcamp.com/album/thanatos",
-    "color": "#6e6a58"
+    "color": "#6e6a58",
+    "mbid": "9a0deac2-de8d-42cf-a220-ca24d7d4aa19",
+    "type": "Estúdio",
+    "metadata_source": "https://musicbrainz.org/release-group/9a0deac2-de8d-42cf-a220-ca24d7d4aa19"
   },
   {
     "id": "armand-snakes",
@@ -30,7 +33,11 @@
     "label": "Backwoodz Studioz",
     "credit_source": "https://armandhammer.bandcamp.com/album/snakes-ladders",
     "color": "#bc773b",
-    "cover": "https://media.pitchfork.com/photos/6af5f3f605ae8a8ec42748c2/1%3A1/w_1600%2Cc_limit/Armand%2520Hammer%2520-%2520Snakes%2520%26%2520Ladders%2520album%2520art.jpg"
+    "cover": "https://media.pitchfork.com/photos/6af5f3f605ae8a8ec42748c2/1%3A1/w_1600%2Cc_limit/Armand%2520Hammer%2520-%2520Snakes%2520%26%2520Ladders%2520album%2520art.jpg",
+    "mbid": "12044282-3892-4bba-bc7e-084af841fc10",
+    "type": "Estúdio",
+    "metadata_source": "https://musicbrainz.org/release-group/12044282-3892-4bba-bc7e-084af841fc10",
+    "tidal": "https://tidal.com/album/572594448"
   },
   {
     "id": "fine-jazz",
@@ -51,7 +58,10 @@
     "edition": "Edição digital Qobuz",
     "format": "Stereo",
     "audio_source": "https://www.qobuz.com/no-en/album/jazz-dreams-fine/zdyk2vfi3zdef",
-    "cover": "https://media.pitchfork.com/photos/6ab1771595d5696b67afdb2c/1%3A1/w_1600%2Cc_limit/a0271857415_10.jpg"
+    "cover": "https://media.pitchfork.com/photos/6ab1771595d5696b67afdb2c/1%3A1/w_1600%2Cc_limit/a0271857415_10.jpg",
+    "mbid": "a240c522-0cb8-4a81-b099-4f32849eb6f4",
+    "type": "Estúdio",
+    "metadata_source": "https://musicbrainz.org/release-group/a240c522-0cb8-4a81-b099-4f32849eb6f4"
   },
   {
     "id": "alchemical",
@@ -84,7 +94,10 @@
     "color": "#ac6b65",
     "cover": "https://coverartarchive.org/release/92a85371-40cd-41da-b511-685ea0e2d7ff/front-500",
     "tidal": "https://tidal.com/album/561506488",
-    "label": "Big Girl Records"
+    "label": "Big Girl Records",
+    "mbid": "be19463d-3b24-4697-a05b-3e637dc28b61",
+    "type": "Estúdio",
+    "metadata_source": "https://musicbrainz.org/release-group/be19463d-3b24-4697-a05b-3e637dc28b61"
   },
   {
     "id": "sofie-biva",
@@ -106,7 +119,10 @@
     "edition": "Edição digital Qobuz",
     "format": "Stereo",
     "audio_source": "https://www.qobuz.com/us-en/album/bivabippabualukka-sofie-birch/z9yw3mtmib07k",
-    "mastering": "Mathieu Savenay"
+    "mastering": "Mathieu Savenay",
+    "mbid": "4e3fa06e-cf08-486a-8300-72e4e3dfd4a1",
+    "type": "Estúdio",
+    "metadata_source": "https://musicbrainz.org/release-group/4e3fa06e-cf08-486a-8300-72e4e3dfd4a1"
   },
   {
     "id": "akusmi-terra",
@@ -122,12 +138,16 @@
     "cover": "https://coverartarchive.org/release/18027fc1-afb9-4356-99da-3dcfe39d5f76/front-500",
     "credit_source": "https://akusmi.bandcamp.com/album/terra-incognita",
     "color": "#b17b42",
-    "tidal": "https://tidal.com/album/508562260/u",
+    "tidal": "https://tidal.com/album/508562260",
     "bits": 24,
     "khz": 96,
     "edition": "Edição digital Qobuz",
     "format": "Stereo",
-    "audio_source": "https://www.qobuz.com/dk-en/album/terra-incognita-akusmi/nsdiyrzmudugg"
+    "audio_source": "https://www.qobuz.com/dk-en/album/terra-incognita-akusmi/nsdiyrzmudugg",
+    "mbid": "2887c475-3320-4666-8374-54d8b6376909",
+    "type": "Estúdio",
+    "metadata_source": "https://musicbrainz.org/release-group/2887c475-3320-4666-8374-54d8b6376909",
+    "enriched": true
   },
   {
     "id": "miles-kind",
@@ -259,13 +279,14 @@
     "comment": "O encontro entre rap, canto e arranjos de soul recompensa a escuta integral, especialmente nas mudanças de perspetiva.",
     "source": "Acclaimed Music · Referência histórica",
     "source_url": "https://www.acclaimedmusic.net/history_albums.htm",
-    "mbid": "",
+    "mbid": "8691d12c-abd8-385c-b1eb-d841190124f7",
     "cover": "https://coverartarchive.org/release/9c45ee64-c068-4813-86cb-52d395ab7730/front-500",
     "label": "Ruffhouse / Columbia",
     "producers": "Lauryn Hill",
     "studio": "",
     "color": "#b78f56",
     "type": "Estúdio",
-    "credit_source": ""
+    "credit_source": "",
+    "metadata_source": "https://musicbrainz.org/release-group/8691d12c-abd8-385c-b1eb-d841190124f7"
   }
 ]
