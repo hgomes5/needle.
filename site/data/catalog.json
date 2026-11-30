@@ -43,15 +43,17 @@
         "wikidata": "https://www.wikidata.org/wiki/Q2552873",
         "photo": {
           "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Deerhunter%28by_Scott_Dudelson%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Deerhunter%28by_Scott_Dudelson%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
           "source": "https://commons.wikimedia.org/wiki/File:Deerhunter(by_Scott_Dudelson).jpg",
           "author": "Scott Dudelson [1]",
           "license": "CC BY-SA 3.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
         },
-        "bio": "Bradford James Cox (born May 15, 1982) is an American singer-songwriter and musician, best known as the lead singer and guitarist of the indie rock band Deerhunter. Cox formed Deerhunter with Paul Harper and Dan Walton in 2001, and, to date, the band has released eight studio albums, along with several singles and EPs.\nCox also pursues a solo career under the moniker Atlas Sound, a name he has used since he was ten to refer to his own music.",
+        "bio": "Bradford James Cox (born May 15, 1982) is an American singer-songwriter and musician, best known as the lead singer and guitarist of the indie rock band Deerhunter. Cox formed Deerhunter with Paul Harper and Dan Walton in 2001, and, to date, the band has released eight studio albums, along with several singles and EPs.\nCox also pursues a solo career under the moniker Atlas Sound, a name he has used since he was ten to refer to his own music. Cox has released four studio albums to date under this name: Let the Blind Lead Those Who Can See but Cannot Feel (2008), Logos (2009), Parallax (2011), and Thanatos (2026).",
         "bio_source": "https://en.wikipedia.org/wiki/Bradford_Cox",
         "wiki": "https://en.wikipedia.org/wiki/Bradford_Cox",
-        "bio_license": "Excerto da Wikipédia (en), CC BY-SA 4.0; consultar artigo e histórico de autores."
+        "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.",
+        "instagram": "https://www.instagram.com/bradfordcox/"
       }
     ],
     "audio_links": [
@@ -73,7 +75,9 @@
       "Octoberland",
       "Kora"
     ],
-    "spotify_checked": "2026-11-30"
+    "spotify_checked": "2026-11-30",
+    "profile_v3": true,
+    "spotify_v3_checked": "2026-11-30"
   },
   {
     "id": "armand-snakes",
@@ -125,10 +129,11 @@
         "end": null,
         "genres": "hip hop, abstract hip hop, drumless hip hop, east coast hip hop",
         "wikidata": "https://www.wikidata.org/wiki/Q19872529",
-        "bio": "Armand Hammer is an American hip hop duo from New York City consisting of Billy Woods and Elucid. Since forming around 2013 the two have released a mixtape, an EP, two compilations and seven studio albums, among them Paraffin (2018), Shrines (2020), We Buy Diabetic Test Strips (2023) as well as two collaborative albums with record producer the Alchemist, Haram (2021) and Mercy (2025), all of which have garnered them a cult following as well as critical success.\nArmand Hammer has released all their projects through Woods' label Backwoodz Studioz which he founded in 2002 and has run ever since together with Anton Schlesinger.",
+        "bio": "Armand Hammer is an American hip hop duo from New York City consisting of Billy Woods and Elucid. Since forming around 2013 the two have released a mixtape, an EP, two compilations and seven studio albums, among them Paraffin (2018), Shrines (2020), We Buy Diabetic Test Strips (2023) as well as two collaborative albums with record producer the Alchemist, Haram (2021) and Mercy (2025), all of which have garnered them a cult following as well as critical success.\nArmand Hammer has released all their projects through Woods' label Backwoodz Studioz which he founded in 2002 and has run ever since together with Anton Schlesinger. Their music oftentimes revolves around political and psychosocial themes.",
         "bio_source": "https://en.wikipedia.org/wiki/Armand_Hammer_(group)",
         "wiki": "https://en.wikipedia.org/wiki/Armand_Hammer_(group)",
-        "bio_license": "Excerto da Wikipédia (en), CC BY-SA 4.0; consultar artigo e histórico de autores."
+        "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.",
+        "facebook": "https://www.facebook.com/hammerandarm"
       }
     ],
     "audio_links": [
@@ -139,7 +144,9 @@
     ],
     "release_formats": "Digital Media",
     "duration": "43 min 28 s",
-    "metadata_checked": "2026-11-30"
+    "metadata_checked": "2026-11-30",
+    "profile_v2": true,
+    "profile_v3": true
   },
   {
     "id": "fine-jazz",
@@ -212,7 +219,14 @@
       "The thing",
       "Much to say"
     ],
-    "spotify_checked": "2026-11-30"
+    "spotify_checked": "2026-11-30",
+    "artist_verified": {
+      "name": "Fine (Fine Glindvad Jensen)",
+      "bio": "Cantora, compositora e produtora sediada em Copenhaga. Antes do percurso a solo integrou os Chinah. O seu álbum de estreia, Rocky Top Ballads (2024), aproxima a folk e a country da eletrónica e de uma produção baseada em samples.",
+      "area": "Copenhaga, Dinamarca",
+      "bio_source": "https://www.inreal.life/fine",
+      "instagram": "https://www.instagram.com/finefinefineofficial/"
+    }
   },
   {
     "id": "alchemical",
@@ -379,7 +393,15 @@
     "release_formats": "Digital Media",
     "track_count": 13,
     "duration": "33 min 35 s",
-    "metadata_checked": "2026-11-30"
+    "metadata_checked": "2026-11-30",
+    "artist_verified": {
+      "name": "Sofie Birch",
+      "bio": "Compositora e artista sonora dinamarquesa sediada em Copenhaga. Trabalha com música ambient, performance, instalações e experiências imersivas, explorando a escuta e a perceção.",
+      "area": "Copenhaga, Dinamarca",
+      "bio_source": "https://sofiebirch.dk/about",
+      "website": "https://sofiebirch.dk/",
+      "instagram": "https://www.instagram.com/sofiebirchxix/"
+    }
   },
   {
     "id": "akusmi-terra",
@@ -436,7 +458,8 @@
         "end": null,
         "genres": "electronic, jazz, minimalism, ambient",
         "bio": "Artista individual · London · electronic, jazz, minimalism, ambient",
-        "bio_source": "https://musicbrainz.org/artist/d47ed907-7067-450e-b2ac-03aaed7076a2"
+        "bio_source": "https://musicbrainz.org/artist/d47ed907-7067-450e-b2ac-03aaed7076a2",
+        "facebook": "https://www.facebook.com/akusmimusic"
       }
     ],
     "audio_links": [
@@ -454,7 +477,17 @@
       "Dawning Dusk"
     ],
     "duration": "47 min 47 s",
-    "spotify_checked": "2026-11-30"
+    "spotify_checked": "2026-11-30",
+    "spotify": "https://open.spotify.com/album/0uNaDvqUwpRcuE0kEyUrAx",
+    "artist_verified": {
+      "name": "Akusmi (Pascal Bideau)",
+      "bio": "Projeto do compositor e multi-instrumentista francês Pascal Bideau, sediado em Londres. Formado em música no Goldsmiths College, cruza jazz, minimalismo e texturas eletrónicas e trabalha também na composição para cinema e publicidade. Estreou-se com Fleeting Future (2022), na Tonal Union.",
+      "area": "Londres, Reino Unido",
+      "bio_source": "https://www.erasedtapesmusic.com/composers/akusmi",
+      "website": "https://akusmi.bandcamp.com/"
+    },
+    "profile_v3": true,
+    "spotify_v3_checked": "2026-11-30"
   },
   {
     "id": "miles-kind",
@@ -892,7 +925,8 @@
     ],
     "profile_v2": true,
     "album_context": "What's Going On é um álbum de soul do cantor norte-americano Marvin Gaye, lançado em  21 de maio de 1971. O LP refletiu o início de uma nova tendência na soul music norte-americana. Com letras introspectivas sobre o abuso nas drogas, a pobreza e a Guerra do Vietnã, ele  tornou-se imediatamente uma sensação e é considerado, pela crítica, não só um marco da música pop, como também um dos maiores álbuns de todos os tempos.",
-    "context_source": "https://pt.wikipedia.org/wiki/What%27s_Going_On"
+    "context_source": "https://pt.wikipedia.org/wiki/What%27s_Going_On",
+    "spotify": "https://open.spotify.com/album/2v6ANhWhZBUKkg6pJJBs3B"
   },
   {
     "id": "james-apollo",
@@ -982,7 +1016,8 @@
     "metadata_checked": "2026-11-30",
     "profile_v2": true,
     "album_context": "Live at the Apollo é um álbum ao vivo de James Brown e os The Famous Flames, gravado no Apollo Theater no Harlem e lançado em 1963 pela King Records. Em 2003, o álbum foi classificado como número 25 (24 em 2012) pela revista Rolling Stone em sua lista dos 500 melhores álbuns de todos os tempos. Em 2004, foi uma das 50 gravações escolhidas naquele ano pela Biblioteca do Congresso para ser adicionada ao Registro Nacional de Gravações.",
-    "context_source": "https://pt.wikipedia.org/wiki/Live_at_the_Apollo_(%C3%A1lbum_de_1963)"
+    "context_source": "https://pt.wikipedia.org/wiki/Live_at_the_Apollo_(%C3%A1lbum_de_1963)",
+    "spotify": "https://open.spotify.com/album/2cBfHBgA6ask1jpMz2XASH"
   },
   {
     "id": "lauryn-miseducation",
@@ -1066,6 +1101,7 @@
         "bio_license": "Excerto da Wikipédia (pt), CC BY-SA 4.0; consultar artigo e histórico de autores."
       }
     ],
-    "profile_v2": true
+    "profile_v2": true,
+    "spotify": "https://open.spotify.com/album/1BZoqf8Zje5nGdwZhOjAtD"
   }
 ]
