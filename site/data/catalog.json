@@ -395,7 +395,11 @@
         "begin": null,
         "end": null,
         "genres": "ambient, drone, free folk, progressive electronic",
-        "website": "https://www.sofiebirch.dk/"
+        "website": "https://www.sofiebirch.dk/",
+        "facebook": "https://www.facebook.com/sofiebirchxix",
+        "instagram": "https://www.instagram.com/sofiebirchxix/",
+        "bio": "Artista individual · Copenhagen · ambient, drone, free folk, progressive electronic",
+        "bio_source": "https://musicbrainz.org/artist/f08301ca-7025-4835-9823-b88bab059ae4"
       }
     ],
     "audio_links": [
@@ -415,7 +419,10 @@
       "bio_source": "https://sofiebirch.dk/about",
       "website": "https://sofiebirch.dk/",
       "instagram": "https://www.instagram.com/sofiebirchxix/"
-    }
+    },
+    "profile_v2": true,
+    "profile_v3": true,
+    "profile_v4": true
   },
   {
     "id": "akusmi-terra",
@@ -580,10 +587,27 @@
         "genres": "jazz, jazz fusion, modal jazz, cool jazz",
         "website": "https://www.milesdavis.com/",
         "wikidata": "https://www.wikidata.org/wiki/Q93341",
-        "bio": "Miles Dewey Davis III (em inglês: Miles Dewey Davis Third; nascido em Alton, Illinois, em 26 de maio de 1926 – Santa Mônica, 28 de setembro de 1991) foi um trompetista, líder de banda e compositor americano. Ele está entre as figuras mais influentes e aclamadas da história do jazz e da música do século XX. Davis adotou uma variedade de direções musicais em uma carreira de aproximadamente cinco décadas que o manteve na vanguarda de muitos dos principais desenvolvimentos estilísticos do jazz. \nConsiderado um dos mais influentes músicos do século XX, Davis esteve na vanguarda de quase todos os desenvolvimentos do jazz desde a Segunda Guerra Mundial até a década de 1990.",
+        "bio": "Miles Dewey Davis III (em inglês: Miles Dewey Davis Third; nascido em Alton, Illinois, em 26 de maio de 1926 – Santa Mônica, 28 de setembro de 1991) foi um trompetista, líder de banda e compositor americano. Ele está entre as figuras mais influentes e aclamadas da história do jazz e da música do século XX. Davis adotou uma variedade de direções musicais em uma carreira de aproximadamente cinco décadas que o manteve na vanguarda de muitos dos principais desenvolvimentos estilísticos do jazz. \nConsiderado um dos mais influentes músicos do século XX, Davis esteve na vanguarda de quase todos os desenvolvimentos do jazz desde a Segunda Guerra Mundial até a década de 1990. Ele participou de várias gravações do bebop e das primeiras gravações do cool jazz.",
         "bio_source": "https://pt.wikipedia.org/wiki/Miles_Davis",
         "wiki": "https://pt.wikipedia.org/wiki/Miles_Davis",
-        "bio_license": "Excerto da Wikipédia (pt), CC BY-SA 4.0; consultar artigo e histórico de autores."
+        "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.",
+        "photo_alternatives": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Miles_Davis_by_Palumbo.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Miles_Davis_by_Palumbo.jpg",
+            "license": "Direitos reservados · imagem externa"
+          }
+        ],
+        "twitter": "https://twitter.com/milesdavis",
+        "facebook": "https://www.facebook.com/MilesDavis",
+        "instagram": "https://www.instagram.com/milesdavis/",
+        "tiktok": "https://www.tiktok.com/@milesdavis",
+        "youtube": "https://www.youtube.com/channel/UC1ZS17c0DlqUjsXZK3K_bgA",
+        "photo": {
+          "url": "https://cdn-p.smehost.net/sites/c5d2b1a28fd246bfafed3b8dbafc1352/wp-content/uploads/2022/04/milesdavis-1.jpg",
+          "source": "https://www.milesdavis.com/",
+          "license": "Direitos reservados · imagem externa"
+        }
       }
     ],
     "cd_source": "https://musicbrainz.org/release/46c3472f-1cb0-481b-9dc9-da67b62bb89b",
@@ -598,7 +622,10 @@
       "So What",
       "All Blues"
     ],
-    "spotify_checked": "2026-11-30"
+    "spotify_checked": "2026-11-30",
+    "profile_v2": true,
+    "profile_v3": true,
+    "profile_v4": true
   },
   {
     "id": "joni-blue",
@@ -662,10 +689,26 @@
         "genres": "contemporary folk, folk, folk pop, jazz pop",
         "website": "https://jonimitchell.com/",
         "wikidata": "https://www.wikidata.org/wiki/Q205721",
-        "bio": "Roberta Joan \"Joni\" Mitchell, nascida Roberta Joan Anderson, CC (Fort Macleod, 7 de novembro de 1943), é uma cantora, compositora, vocalista solo, artista plástica e poetisa canadense naturalizada estadunidense. Foi considerada a 9.ª melhor guitarrista de todos os tempos pela revista norte-americana Rolling Stone, que também a citou como \"uma das melhores compositoras da história\". De acordo com uma declaração da AllMusic, \"Quando a poeira baixar, Joni Mitchell pode vir a ser a artista musical feminina mais importante e influente do século XX\".",
+        "bio": "Roberta Joan \"Joni\" Mitchell, nascida Roberta Joan Anderson, CC (Fort Macleod, 7 de novembro de 1943), é uma cantora, compositora, vocalista solo, artista plástica e poetisa canadense naturalizada estadunidense. Foi considerada a 9.ª melhor guitarrista de todos os tempos pela revista norte-americana Rolling Stone, que também a citou como \"uma das melhores compositoras da história\". De acordo com uma declaração da AllMusic, \"Quando a poeira baixar, Joni Mitchell pode vir a ser a artista musical feminina mais importante e influente do século XX\".\nAlcançou o sucesso na década de 1970, fazendo uma música influenciada pelo jazz e pelo folk rock.",
         "bio_source": "https://pt.wikipedia.org/wiki/Joni_Mitchell",
         "wiki": "https://pt.wikipedia.org/wiki/Joni_Mitchell",
-        "bio_license": "Excerto da Wikipédia (pt), CC BY-SA 4.0; consultar artigo e histórico de autores."
+        "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.",
+        "photo_alternatives": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Joni_Mitchell_1983.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Joni_Mitchell_1983.jpg",
+            "license": "Direitos reservados · imagem externa"
+          }
+        ],
+        "twitter": "https://twitter.com/jonimitchell",
+        "facebook": "https://www.facebook.com/jonimitchell",
+        "instagram": "https://www.instagram.com/jonimitchell/",
+        "youtube": "https://www.youtube.com/@JoniMitchell",
+        "photo": {
+          "url": "https://jonimitchell.com/img/jmcoppersig.png",
+          "source": "https://jonimitchell.com/",
+          "license": "Direitos reservados · imagem externa"
+        }
       }
     ],
     "cd_source": "https://musicbrainz.org/release/9795c506-80af-4839-ac4d-c437008c9199",
@@ -689,7 +732,9 @@
       "All I Want",
       "The Last Time I Saw Richard"
     ],
-    "spotify_checked": "2026-11-30"
+    "spotify_checked": "2026-11-30",
+    "profile_v3": true,
+    "profile_v4": true
   },
   {
     "id": "beatles-abbey",
