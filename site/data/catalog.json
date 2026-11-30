@@ -61,7 +61,9 @@
     "cover": "https://media.pitchfork.com/photos/6ab1771595d5696b67afdb2c/1%3A1/w_1600%2Cc_limit/a0271857415_10.jpg",
     "mbid": "a240c522-0cb8-4a81-b099-4f32849eb6f4",
     "type": "Estúdio",
-    "metadata_source": "https://musicbrainz.org/release-group/a240c522-0cb8-4a81-b099-4f32849eb6f4"
+    "metadata_source": "https://musicbrainz.org/release-group/a240c522-0cb8-4a81-b099-4f32849eb6f4",
+    "tidal": "https://tidal.com/album/554842960",
+    "enriched": true
   },
   {
     "id": "alchemical",
@@ -78,7 +80,11 @@
     "producers": "Eris Drew e Octo Octa",
     "credit_source": "https://www.interdimensionaltransmissions.com/artists/alchemical-sisters",
     "color": "#caa63a",
-    "cover": "https://media.pitchfork.com/photos/6a885e2c3ebe66b3901a13cd/1%3A1/w_1600%2Cc_limit/Eris-Drew-Octo-Octa-Alchemical-Sisters.jpeg"
+    "cover": "https://media.pitchfork.com/photos/6a885e2c3ebe66b3901a13cd/1%3A1/w_1600%2Cc_limit/Eris-Drew-Octo-Octa-Alchemical-Sisters.jpeg",
+    "mbid": "65a9e1ab-63dc-45e0-8813-7eccd9ef39ce",
+    "type": "Estúdio",
+    "metadata_source": "https://musicbrainz.org/release-group/65a9e1ab-63dc-45e0-8813-7eccd9ef39ce",
+    "enriched": true
   },
   {
     "id": "worldpeace-tea",
