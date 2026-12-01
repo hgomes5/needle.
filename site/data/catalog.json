@@ -53,7 +53,8 @@
         "bio_source": "https://en.wikipedia.org/wiki/Bradford_Cox",
         "wiki": "https://en.wikipedia.org/wiki/Bradford_Cox",
         "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.",
-        "instagram": "https://www.instagram.com/bradfordcox/"
+        "instagram": "https://www.instagram.com/bradfordcox/",
+        "twitter": "https://twitter.com/bradfordcox"
       }
     ],
     "audio_links": [
@@ -68,16 +69,17 @@
     ],
     "tidal": "https://tidal.com/album/576706838",
     "release_formats": "Digital Media",
-    "metadata_checked": "2026-11-30",
+    "metadata_checked": "2026-12-01",
     "profile_v2": true,
     "spotify": "https://open.spotify.com/album/2RjS6PSex8ZKmCnWHr9bTh",
     "sample_tracks": [
       "Octoberland",
       "Kora"
     ],
-    "spotify_checked": "2026-11-30",
+    "spotify_checked": "2026-12-01",
     "profile_v3": true,
-    "spotify_v3_checked": "2026-11-30"
+    "spotify_v3_checked": "2026-12-01",
+    "profile_v4": true
   },
   {
     "id": "armand-snakes",
@@ -286,7 +288,13 @@
         "end": null,
         "genres": "",
         "bio": "Grupo",
-        "bio_source": "https://musicbrainz.org/artist/b0bad557-ec87-4e74-b690-1fbae06fc3ee"
+        "bio_source": "https://musicbrainz.org/artist/b0bad557-ec87-4e74-b690-1fbae06fc3ee",
+        "bandcamp": "https://alchemicalsisters.bandcamp.com/",
+        "photo": {
+          "url": "https://f4.bcbits.com/img/0047579445_21.jpg",
+          "source": "https://alchemicalsisters.bandcamp.com/",
+          "license": "Direitos reservados · imagem externa"
+        }
       }
     ],
     "credit_links": [
@@ -305,7 +313,9 @@
       "Why Not Dream"
     ],
     "spotify_checked": "2026-11-30",
-    "spotify_v3_checked": "2026-11-30"
+    "spotify_v3_checked": "2026-11-30",
+    "profile_v3": true,
+    "profile_v4": true
   },
   {
     "id": "worldpeace-tea",
@@ -505,7 +515,16 @@
         "genres": "electronic, jazz, minimalism, ambient",
         "bio": "Artista individual · London · electronic, jazz, minimalism, ambient",
         "bio_source": "https://musicbrainz.org/artist/d47ed907-7067-450e-b2ac-03aaed7076a2",
-        "facebook": "https://www.facebook.com/akusmimusic"
+        "facebook": "https://www.facebook.com/akusmimusic",
+        "twitter": "https://twitter.com/akusmi",
+        "bandcamp": "https://akusmi.bandcamp.com/",
+        "instagram": "https://www.instagram.com/akusmi/",
+        "social_source": "https://akusmi.bandcamp.com/",
+        "photo": {
+          "url": "https://f4.bcbits.com/img/0044769026_21.jpg",
+          "source": "https://akusmi.bandcamp.com/",
+          "license": "Direitos reservados · imagem externa"
+        }
       }
     ],
     "audio_links": [
@@ -547,7 +566,8 @@
       }
     },
     "profile_v3": true,
-    "spotify_v3_checked": "2026-11-30"
+    "spotify_v3_checked": "2026-11-30",
+    "profile_v4": true
   },
   {
     "id": "miles-kind",
@@ -748,7 +768,7 @@
     "track_count": 10,
     "duration": "36 min 14 s",
     "engineer": "Henry Lewy",
-    "metadata_checked": "2026-11-30",
+    "metadata_checked": "2026-12-01",
     "spotify": "https://open.spotify.com/album/1vz94WpXDVYIEGja8cjFNa",
     "profile_v2": true,
     "album_context": "Blue é o quarto álbum de estúdio da cantora e compositora canadense Joni Mitchell e é creditado tanto pela critica especializada, quanto por fãs da artista, como o seu melhor disco, tendo grandiosa influência e prestigio no mundo da música desde o seu lançamento. O álbum é também comumente citado como um dos melhores já feitos, ocupando sempre lugar de destaque nas listas de “melhores álbuns de todos os tempos”. Foi certificado de ouro e chegou a atingir o #15 lugar nas paradas da Billboard daquele mesmo ano.",
@@ -757,9 +777,10 @@
       "All I Want",
       "The Last Time I Saw Richard"
     ],
-    "spotify_checked": "2026-11-30",
+    "spotify_checked": "2026-12-01",
     "profile_v3": true,
-    "profile_v4": true
+    "profile_v4": true,
+    "spotify_v3_checked": "2026-12-01"
   },
   {
     "id": "beatles-abbey",
@@ -954,10 +975,35 @@
         "genres": "jazz, free jazz, hard bop, avant-garde jazz",
         "website": "https://www.johncoltrane.com/",
         "wikidata": "https://www.wikidata.org/wiki/Q7346",
-        "bio": "John William Coltrane (23 de setembro de 1926 — 17 de julho de 1967) foi um saxofonista e compositor de jazz norte-americano, habitualmente considerado pela crítica especializada como o maior sax tenor do jazz e um dos mais importantes jazzistas e compositores deste gênero de todos os tempos. Sua influência no mundo da música ultrapassa os limites do jazz, indo desde o rock até a música erudita.\nAtuou principalmente durante as décadas de 1950 e 1960.",
+        "bio": "John William Coltrane (23 de setembro de 1926 — 17 de julho de 1967) foi um saxofonista e compositor de jazz norte-americano, habitualmente considerado pela crítica especializada como o maior sax tenor do jazz e um dos mais importantes jazzistas e compositores deste gênero de todos os tempos. Sua influência no mundo da música ultrapassa os limites do jazz, indo desde o rock até a música erudita.\nAtuou principalmente durante as décadas de 1950 e 1960. Embora tocasse antes de 1955, seus principais anos foram entre 1955 e 1967, durante os quais reformulou o jazz e influenciou gerações de outros músicos.",
         "bio_source": "https://pt.wikipedia.org/wiki/John_Coltrane",
         "wiki": "https://pt.wikipedia.org/wiki/John_Coltrane",
-        "bio_license": "Excerto da Wikipédia (pt), CC BY-SA 4.0; consultar artigo e histórico de autores."
+        "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.",
+        "photo_alternatives": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:John_Coltrane_1963a.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:John_Coltrane_1963a.jpg",
+            "license": "Direitos reservados · imagem externa"
+          },
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/5911f44b9de4bb1465b0417a/d7111d52-ab5c-4431-a535-486c32b9ffb7/Coltrane+100+B+Vertical.png?format=1500w",
+            "source": "https://www.johncoltrane.com/",
+            "license": "Direitos reservados · imagem externa"
+          }
+        ],
+        "twitter": "https://twitter.com/JohnColtrane",
+        "facebook": "https://www.facebook.com/johncoltrane",
+        "youtube": "https://www.youtube.com/channel/UCH4T2kv7rr9qnuP0DOXLxMA",
+        "instagram": "https://www.instagram.com/johncoltrane/",
+        "soundcloud": "https://soundcloud.com/johncoltraneofficial",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/John_Coltrane_1963a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/John_Coltrane_1963a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "source": "https://commons.wikimedia.org/wiki/File:John_Coltrane_1963a.jpg",
+          "author": "Gelderen, Hugo van / Anefo",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
       }
     ],
     "cd_source": "https://musicbrainz.org/release/77701877-36ef-4b07-b24e-bc9f75673a0e",
@@ -986,7 +1032,9 @@
       "A Love Supreme, Part 3: Pursuance / A Love Supreme, Part 4: Psalm"
     ],
     "spotify_checked": "2026-11-30",
-    "spotify_v3_checked": "2026-11-30"
+    "spotify_v3_checked": "2026-11-30",
+    "profile_v3": true,
+    "profile_v4": true
   },
   {
     "id": "marvin-going",
@@ -1165,16 +1213,19 @@
         "genres": "soul, funk, disco, blues",
         "wikidata": "https://www.wikidata.org/wiki/Q5950",
         "photo": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Jamesbrown4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "url": "https://commons.wikimedia.org/wiki/File:Jamesbrown4.jpg",
           "source": "https://commons.wikimedia.org/wiki/File:Jamesbrown4.jpg",
-          "author": "Dbking @ Flickr",
-          "license": "CC BY 2.0",
-          "license_url": "https://creativecommons.org/licenses/by/2.0"
+          "license": "Direitos reservados · imagem externa"
         },
-        "bio": "James Joseph Brown Jr. (Barnwell, 3 de maio de 1933 — Atlanta, 25 de dezembro de 2006) foi um cantor, dançarino, compositor, produtor musical e multi-instrumentista norte-americano, reconhecido como um dos cantores mais influentes do século XX na música mundial. Em vida, vendeu mais de 100 milhões de álbuns e é reconhecido como um dos maiores artistas de todos os tempos.",
+        "bio": "James Joseph Brown Jr. (Barnwell, 3 de maio de 1933 — Atlanta, 25 de dezembro de 2006) foi um cantor, dançarino, compositor, produtor musical e multi-instrumentista norte-americano, reconhecido como um dos cantores mais influentes do século XX na música mundial. Em vida, vendeu mais de 100 milhões de álbuns e é reconhecido como um dos maiores artistas de todos os tempos.\nComo um prolífico cantor, compositor, dançarino e bandleader, Brown foi uma força fundamental na indústria da música.",
         "bio_source": "https://pt.wikipedia.org/wiki/James_Brown",
         "wiki": "https://pt.wikipedia.org/wiki/James_Brown",
-        "bio_license": "Excerto da Wikipédia (pt), CC BY-SA 4.0; consultar artigo e histórico de autores."
+        "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.",
+        "twitter": "https://twitter.com/JamesBrownMusic",
+        "facebook": "https://www.facebook.com/JamesBrown",
+        "instagram": "https://www.instagram.com/jamesbrown/",
+        "tiktok": "https://www.tiktok.com/@jamesbrown",
+        "youtube": "https://www.youtube.com/user/JamesBrownOfficial"
       }
     ],
     "cd_source": "https://musicbrainz.org/release/6ecd66e8-08d7-4807-b1e6-7f7f3d57c6c2",
@@ -1188,7 +1239,7 @@
     "release_formats": "12\" Vinyl, CD, Digital Media",
     "track_count": 15,
     "duration": "31 min 27 s",
-    "metadata_checked": "2026-11-30",
+    "metadata_checked": "2026-12-01",
     "profile_v2": true,
     "album_context": "Live at the Apollo é um álbum ao vivo de James Brown e os The Famous Flames, gravado no Apollo Theater no Harlem e lançado em 1963 pela King Records. Em 2003, o álbum foi classificado como número 25 (24 em 2012) pela revista Rolling Stone em sua lista dos 500 melhores álbuns de todos os tempos. Em 2004, foi uma das 50 gravações escolhidas naquele ano pela Biblioteca do Congresso para ser adicionada ao Registro Nacional de Gravações.",
     "context_source": "https://pt.wikipedia.org/wiki/Live_at_the_Apollo_(%C3%A1lbum_de_1963)",
@@ -1197,8 +1248,10 @@
       "I’ll Go Crazy",
       "Night Train, Closing"
     ],
-    "spotify_checked": "2026-11-30",
-    "spotify_v3_checked": "2026-11-30"
+    "spotify_checked": "2026-12-01",
+    "spotify_v3_checked": "2026-12-01",
+    "profile_v3": true,
+    "profile_v4": true
   },
   {
     "id": "lauryn-miseducation",
