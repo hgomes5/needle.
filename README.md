@@ -1,10 +1,15 @@
-# needle. — v0.2.6
+# needle. — v0.2.7 | Genre Discovery
 
-Atualização incremental sobre a v0.2.5. Substituir os quatro ficheiros da pasta `site` no repositório, mantendo todos os outros ficheiros. Executar o workflow de publicação habitual.
+Atualização incremental sobre a v0.2.6. Substituir os cinco ficheiros de `site/` no repositório, mantendo os restantes ficheiros e dados. Opcionalmente adicionar `scripts/test_genres.cjs` para testes locais (`node --test scripts/test_genres.cjs`). Executar o workflow de publicação habitual.
 
-- Ícone de informação ao lado do nome do artista, ambos no mesmo botão que abre a ficha existente.
-- Ícone com cor adaptativa, feedback hover/toque, tooltip e nome acessível; área de toque de pelo menos 44 px em dispositivos com ponteiro coarse.
-- Layout adaptativo da v0.2.5 preservado. Versão e cache PWA atualizadas.
-- Sem alterações ao catálogo, agenda, dados pessoais ou integrações.
+## Alterações
+- Famílias de géneros expansíveis com contagem de álbuns elegíveis e subgéneros por ordem alfabética.
+- Seleção de uma ou várias famílias/subgéneros; a correspondência é OR. A seleção de uma família inclui todos os seus subgéneros disponíveis. Limpar seleção repõe o modo universal.
+- A classificação usa os géneros existentes no catálogo, com uma tabela explícita de aliases e famílias, normalização de acentos, capitalização e hífens. Géneros híbridos podem pertencer a várias famílias; cada álbum é contado uma vez por família. Géneros ainda não classificados ficam em Outros, sem inventar uma classificação. Apenas são apresentadas opções com candidatos elegíveis.
+- O sorteio personalizado continua a privilegiar o tipo de álbum da agenda (recente/clássico) quando há candidatos compatíveis. O modo sem filtros, o bloqueio local diário, os dados pessoais e a agenda pública não foram alterados.
+- A lista tem altura limitada com scroll próprio, sem compactar a ficha do álbum. A cache PWA passa para v0.2.7.
 
-Validação: sintaxe JavaScript e Chromium com dados locais do Akusmi: 1920×1080, 1366×768 e 1183×1303 sem scroll vertical; 390×844 com alvo de toque de 44 px. Abertura da ficha pelo ícone e pelo teclado verificada nas quatro dimensões. Publicação e atualização efetiva da cache PWA ainda por confirmar no GitHub Pages.
+## Validação
+13 testes Node passaram: quatro novos testes de géneros e nove regressões de sorteio, partilha e Wrapped. Verificações sintáticas JS passaram. A abertura da página em Chromium local foi bloqueada pelo ambiente (ERR_BLOCKED_BY_ADMINISTRATOR), pelo que a apresentação visual, o funcionamento dos controlos no navegador e a atualização PWA continuam por confirmar em publicação real. A taxonomia é curada localmente, não é uma classificação oficial universal; pode ser ampliada conforme o catálogo evolui.
+
+Se já revelaste o álbum de hoje, o seletor só ficará visível na próxima edição diária. Não limpes o armazenamento pessoal para testar.
