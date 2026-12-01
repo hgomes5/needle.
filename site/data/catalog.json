@@ -446,7 +446,7 @@
     "release_formats": "Digital Media",
     "track_count": 13,
     "duration": "33 min 35 s",
-    "metadata_checked": "2026-11-30",
+    "metadata_checked": "2026-12-01",
     "artist_verified": {
       "name": "Sofie Birch",
       "bio": "Compositora e artista sonora dinamarquesa sediada em Copenhaga. Trabalha com música ambient, performance, instalações e experiências imersivas, explorando a escuta e a perceção.",
@@ -457,7 +457,14 @@
     },
     "profile_v2": true,
     "profile_v3": true,
-    "profile_v4": true
+    "profile_v4": true,
+    "spotify": "https://open.spotify.com/album/1mgxS3noI2nBHvEyMG1ute",
+    "sample_tracks": [
+      "Juaduddanya",
+      "Spirit Cartography"
+    ],
+    "spotify_checked": "2026-12-01",
+    "spotify_v3_checked": "2026-12-01"
   },
   {
     "id": "akusmi-terra",
@@ -908,10 +915,11 @@
     ],
     "duration": "47 min 25 s",
     "engineer": "Geoff Emerick, Phil McDonald, Jeff Jarratt, Glyn Johns, Barry Sheffield",
-    "metadata_checked": "2026-11-30",
-    "spotify_checked": "2026-11-30",
+    "metadata_checked": "2026-12-01",
+    "spotify_checked": "2026-12-01",
     "profile_v3": true,
-    "profile_v4": true
+    "profile_v4": true,
+    "spotify_v3_checked": "2026-12-01"
   },
   {
     "id": "coltrane-love",
@@ -1317,7 +1325,7 @@
     "duration": "77 min 46 s",
     "mixing": "Commissioner Gordon, Warren Riker, Greg Thompson, Jamie Siegel, Storm Jefferson, Devon Kirkpatrick",
     "engineer": "Commissioner Gordon, Brian Vibberts, Tony Prendatt",
-    "metadata_checked": "2026-11-30",
+    "metadata_checked": "2026-12-01",
     "artist_profiles": [
       {
         "name": "Ms. Lauryn Hill",
@@ -1329,15 +1337,40 @@
         "genres": "hip hop, neo soul, alternative hip hop, contemporary r&b",
         "website": "https://www.mslaurynhill.com/",
         "wikidata": "https://www.wikidata.org/wiki/Q214226",
-        "bio": "Lauryn Noel Hill (East Orange, 26 de Maio de 1975) é uma rapper, cantora, compositora e produtora musical estadunidense. Ela é reconhecida pela crítica musical como uma das artistas musicais mais influentes de sua geração. Hill é reconhecida por quebrar barreiras para rappers femininas, contribuindo para o sucesso mainstream do hip-hop e do neo soul, e combinando rap com vocais melódicos.",
+        "bio": "Lauryn Noel Hill (East Orange, 26 de Maio de 1975) é uma rapper, cantora, compositora e produtora musical estadunidense. Ela é reconhecida pela crítica musical como uma das artistas musicais mais influentes de sua geração. Hill é reconhecida por quebrar barreiras para rappers femininas, contribuindo para o sucesso mainstream do hip-hop e do neo soul, e combinando rap com vocais melódicos. Ela foi homenageada como uma das 50 Grandes Vozes pela NPR e incluída na lista dos 200 Maiores Cantores de Todos os Tempos da revista Rolling Stone.",
         "bio_source": "https://pt.wikipedia.org/wiki/Lauryn_Hill",
         "wiki": "https://pt.wikipedia.org/wiki/Lauryn_Hill",
-        "bio_license": "Excerto da Wikipédia (pt), CC BY-SA 4.0; consultar artigo e histórico de autores."
+        "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.",
+        "photo_alternatives": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Lauryn_Hill_2012.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Lauryn_Hill_2012.jpg",
+            "license": "Direitos reservados · imagem externa"
+          }
+        ],
+        "twitter": "https://twitter.com/MsLaurynHill",
+        "facebook": "https://www.facebook.com/mslaurynhill",
+        "instagram": "https://www.instagram.com/mslaurynhill/",
+        "youtube": "https://www.youtube.com/channel/UCxISpPHkXV4RmeqOO4Z04Lg",
+        "soundcloud": "https://soundcloud.com/mslaurynhill",
+        "photo": {
+          "url": "https://mslaurynhill.com/cdn/shop/files/mshill_logo.png?v=1712106526&width=600",
+          "source": "https://www.mslaurynhill.com/",
+          "license": "Direitos reservados · imagem externa"
+        }
       }
     ],
     "profile_v2": true,
     "spotify": "https://open.spotify.com/album/1BZoqf8Zje5nGdwZhOjAtD",
     "album_context": "The Miseducation of Lauryn Hil é o álbum de estreia da artista musical estadunidense Lauryn Hill. O seu lançamento ocorreu em 19 de agosto de 1998, através das gravadoras Ruffhouse Records e Columbia Records. Enquanto estava na turnê The Score Tour com o grupo The Fugees, Hill conheceu Rohan Marley, filho do músico Bob Marley.",
-    "context_source": "https://pt.wikipedia.org/wiki/The_Miseducation_of_Lauryn_Hill"
+    "context_source": "https://pt.wikipedia.org/wiki/The_Miseducation_of_Lauryn_Hill",
+    "profile_v3": true,
+    "profile_v4": true,
+    "sample_tracks": [
+      "Intro",
+      "Tell Him"
+    ],
+    "spotify_checked": "2026-12-01",
+    "spotify_v3_checked": "2026-12-01"
   }
 ]
