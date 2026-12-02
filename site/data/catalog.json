@@ -666,7 +666,7 @@
     "release_formats": "Reel-to-reel, 12\" Vinyl, Cassette, CD, DVD-Video, SACD (2 channels), SACD (multichannel), Hybrid SACD",
     "track_count": 5,
     "duration": "45 min 08 s",
-    "metadata_checked": "2026-11-30",
+    "metadata_checked": "2026-12-02",
     "spotify": "https://open.spotify.com/album/1weenld61qoidwYuZ1GESA",
     "album_context": "Kind of Blue é um álbum de estúdio do músico estadunidense de jazz Miles Davis, lançado em 17 de agosto de 1959 pela Columbia Records, tanto em mono como em estéreo. As sessões de gravação para o disco foram realizadas no 30th Street Studio, na cidade de Nova Iorque, em 2 de março e 22 de abril daquele ano. Os encontros contaram com o conjunto sexteto de Davis, constituído pelo pianista Bill Evans, o baterista Jimmy Cobb, o baixista Paul Chambers e os saxofonistas John Coltrane e Julian \"Cannonball\" Adderley.",
     "context_source": "https://pt.wikipedia.org/wiki/Kind_of_Blue",
@@ -674,10 +674,11 @@
       "So What",
       "All Blues"
     ],
-    "spotify_checked": "2026-11-30",
+    "spotify_checked": "2026-12-02",
     "profile_v2": true,
     "profile_v3": true,
-    "profile_v4": true
+    "profile_v4": true,
+    "spotify_v3_checked": "2026-12-02"
   },
   {
     "id": "joni-blue",
