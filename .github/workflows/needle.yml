@@ -8,6 +8,7 @@ on:
       timezone: 'Europe/Lisbon'
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -16,7 +17,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -42,8 +43,42 @@ jobs:
         continue-on-error: true
         run: python scripts/share_art.py
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Validar ficheiros da página
+        run: |
+          test -s site/index.html
+          test -s site/data/catalog.json
+          test -s site/data/agenda.json
+      - name: Carregar pacote do GitHub Pages
+        id: pages_artifact
+        uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: site
-      - uses: actions/deploy-pages@v4
+          retention-days: 3
+      - name: Confirmar disponibilidade do pacote
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.pages_artifact.outputs.artifact_id }}
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        shell: bash
+        run: |
+          if [[ ! "$ARTIFACT_ID" =~ ^[0-9]+$ ]]; then
+            echo "::error::O upload não devolveu um ID de artefacto válido."
+            exit 1
+          fi
+          for attempt in {1..18}; do
+            if gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=${ARTIFACT_NAME}" > "$RUNNER_TEMP/needle-artifacts.json" &&
+               jq -e --arg id "$ARTIFACT_ID" --arg name "$ARTIFACT_NAME" 'any(.artifacts[]; (.id | tostring) == $id and .name == $name and .expired == false and .size_in_bytes > 0)' "$RUNNER_TEMP/needle-artifacts.json" > /dev/null; then
+              echo "Artefacto confirmado: $ARTIFACT_NAME ($ARTIFACT_ID)"
+              exit 0
+            fi
+            echo "Artefacto ainda indisponível (tentativa $attempt/18)."
+            if [ "$attempt" -lt 18 ]; then sleep 10; fi
+          done
+          echo "::error::O artefacto carregado não está disponível na API do GitHub Actions. Inicie uma nova execução do workflow."
+          exit 1
+      - name: Publicar no GitHub Pages
+        uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
