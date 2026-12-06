@@ -73,3 +73,24 @@ dialog{overscroll-behavior:contain;touch-action:pan-y;max-height:85dvh}
 @media (pointer:coarse){.hero .artist-link{min-height:44px}}
 /* v0.2.7 — expandable, data-driven genre families (unrevealed edition only). */
 .genre-tree{margin:16px 0}.genre-tree-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px;margin-bottom:5px;font-size:12px;color:var(--muted)}.genre-reset{background:none;border:0;padding:4px 5px;color:var(--accent);font-size:12px;text-decoration:underline;text-underline-offset:3px}.genre-tree .genre-groups{display:block;max-height:clamp(150px,27vh,280px);overflow:auto;overscroll-behavior:contain;padding:2px 6px 2px 2px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;border-block:1px solid var(--line)}.genre-group+.genre-group{border-top:1px solid var(--line)}.genre-group-row{display:flex;align-items:center;min-height:40px;gap:4px}.genre-check{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:40px;padding:5px 8px;cursor:pointer;font-size:13px;color:var(--ink)}.genre-check input{flex:none;appearance:auto;width:17px;height:17px;accent-color:var(--accent);margin:0;cursor:pointer}.genre-check span{overflow-wrap:anywhere;flex:1}.genre-check small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.genre-check:has(input:checked) span{color:var(--accent);font-weight:650}.genre-check input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.genre-expand{display:grid;place-items:center;flex:none;width:40px;height:40px;border:0;background:transparent;color:var(--muted);border-radius:8px}.genre-expand[aria-expanded=true] svg{transform:rotate(180deg)}.genre-expand svg{transition:transform .18s ease}.genre-children{padding:0 6px 6px 23px}.genre-children .genre-check{min-height:36px;font-size:12px;color:var(--muted)}.genre-tree>.note{margin:7px 0}.genre-tree #genre-status:empty{display:none}@media(hover:hover){.genre-check:hover,.genre-expand:hover{background:#ffffff08}}@media(pointer:coarse){.genre-check,.genre-expand,.genre-children .genre-check{min-height:44px}.genre-expand{width:44px}.genre-reset{min-height:44px}.genre-tree .genre-groups{max-height:min(320px,40vh)}}
+
+/* v0.2.8 — handwritten artist identity and restrained live covers */
+.hero .artist-link{align-items:center;gap:.45em;line-height:1.35;letter-spacing:0}
+.artist-link .artist-name{font-family:var(--signature-font), 'Segoe Script','Bradley Hand',cursive,system-ui; font-weight:var(--signature-weight,400);font-size:var(--signature-size,1.12em);line-height:1.35;letter-spacing:0;overflow-wrap:anywhere}
+.signature-caveat{--signature-font:'Caveat';--signature-weight:600;--signature-size:1.23em}
+.signature-dancing{--signature-font:'Dancing Script';--signature-weight:600}
+.signature-sacramento{--signature-font:'Sacramento';--signature-size:1.3em}
+.signature-marker{--signature-font:'Permanent Marker';--signature-size:.93em}
+.signature-salt{--signature-font:'Rock Salt';--signature-size:.77em}
+.artist-link .artist-info-icon{align-self:center;flex-shrink:0}
+.live-cover.cover-ready img{animation:needle-drift 19s ease-in-out infinite alternate;transform-origin:50% 50%}
+.live-cover.cover-ready::after{content:'';position:absolute;inset:-15%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 30% 25%,rgba(var(--glow),.38),transparent 58%);mix-blend-mode:screen;animation:needle-light 15s ease-in-out infinite alternate}
+.live-cover.mood-dark.cover-ready img{animation-duration:26s}.live-cover.mood-dark.cover-ready::after{background:radial-gradient(ellipse at 65% 25%,#b5b7d526,transparent 58%);animation-duration:24s}
+.live-cover.mood-warm.cover-ready::after{background:linear-gradient(115deg,transparent 25%,#ffe8b82b 48%,transparent 70%);animation:needle-sweep 20s ease-in-out infinite}
+.live-cover.mood-pulse.cover-ready::after{animation-duration:8s;background:radial-gradient(ellipse at 65% 50%,rgba(var(--glow),.52),transparent 66%)}
+.live-cover.mood-ether.cover-ready img{animation-duration:31s}.live-cover.mood-ether.cover-ready::after{background:radial-gradient(ellipse at 25% 35%,#fff5,transparent 60%);animation-duration:28s}
+@keyframes needle-drift{from{transform:scale(1)}to{transform:scale(1.045) translate(-.5%,.5%)}}
+@keyframes needle-light{0%,100%{opacity:.08;transform:translate(-3%,-2%)}50%{opacity:.55;transform:translate(6%,4%)}}
+@keyframes needle-sweep{0%,100%{opacity:0;transform:translateX(-22%)}50%{opacity:.55;transform:translateX(22%)}}
+@media(prefers-reduced-motion:reduce){.live-cover.cover-ready img,.live-cover.cover-ready::after{animation:none;transform:none}.live-cover.cover-ready::after{display:none}}
+.page-hidden .live-cover.cover-ready img,.page-hidden .live-cover.cover-ready::after{animation-play-state:paused}
