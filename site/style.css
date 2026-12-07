@@ -83,14 +83,9 @@ dialog{overscroll-behavior:contain;touch-action:pan-y;max-height:85dvh}
 .signature-marker{--signature-font:'Permanent Marker';--signature-size:.93em}
 .signature-salt{--signature-font:'Rock Salt';--signature-size:.77em}
 .artist-link .artist-info-icon{align-self:center;flex-shrink:0}
-.live-cover.cover-ready img{animation:needle-drift 19s ease-in-out infinite alternate;transform-origin:50% 50%}
-.live-cover.cover-ready::after{content:'';position:absolute;inset:-15%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 30% 25%,rgba(var(--glow),.38),transparent 58%);mix-blend-mode:screen;animation:needle-light 15s ease-in-out infinite alternate}
-.live-cover.mood-dark.cover-ready img{animation-duration:26s}.live-cover.mood-dark.cover-ready::after{background:radial-gradient(ellipse at 65% 25%,#b5b7d526,transparent 58%);animation-duration:24s}
-.live-cover.mood-warm.cover-ready::after{background:linear-gradient(115deg,transparent 25%,#ffe8b82b 48%,transparent 70%);animation:needle-sweep 20s ease-in-out infinite}
-.live-cover.mood-pulse.cover-ready::after{animation-duration:8s;background:radial-gradient(ellipse at 65% 50%,rgba(var(--glow),.52),transparent 66%)}
-.live-cover.mood-ether.cover-ready img{animation-duration:31s}.live-cover.mood-ether.cover-ready::after{background:radial-gradient(ellipse at 25% 35%,#fff5,transparent 60%);animation-duration:28s}
-@keyframes needle-drift{from{transform:scale(1)}to{transform:scale(1.045) translate(-.5%,.5%)}}
-@keyframes needle-light{0%,100%{opacity:.08;transform:translate(-3%,-2%)}50%{opacity:.55;transform:translate(6%,4%)}}
-@keyframes needle-sweep{0%,100%{opacity:0;transform:translateX(-22%)}50%{opacity:.55;transform:translateX(22%)}}
-@media(prefers-reduced-motion:reduce){.live-cover.cover-ready img,.live-cover.cover-ready::after{animation:none;transform:none}.live-cover.cover-ready::after{display:none}}
-.page-hidden .live-cover.cover-ready img,.page-hidden .live-cover.cover-ready::after{animation-play-state:paused}
+/* v0.2.9 — actual geometric motion; original artwork colours are untouched. */
+.live-cover{isolation:isolate;overflow:hidden;touch-action:pan-y}
+.live-cover.cover-ready>img,.live-cover .cover-motion-canvas{transform:perspective(900px) translate3d(var(--motion-x,0%),var(--motion-y,0%),0) rotateX(var(--motion-rx,0deg)) rotateY(var(--motion-ry,0deg)) scale(var(--motion-scale,1));transform-origin:50% 50%;will-change:transform;filter:none;mix-blend-mode:normal;animation:none}
+.live-cover .cover-motion-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:block}
+.cover-tilt-permission{position:absolute;top:14px;right:14px;z-index:3;display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff50;border-radius:8px;background:#131411cf;color:white;backdrop-filter:blur(8px)}
+@media(prefers-reduced-motion:reduce){.live-cover.cover-ready>img,.live-cover .cover-motion-canvas{transform:none;will-change:auto}.live-cover .cover-motion-canvas,.cover-tilt-permission{display:none}}
