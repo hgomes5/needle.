@@ -89,3 +89,6 @@ dialog{overscroll-behavior:contain;touch-action:pan-y;max-height:85dvh}
 .live-cover .cover-motion-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:block}
 .cover-tilt-permission{position:absolute;top:14px;right:14px;z-index:3;display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff50;border-radius:8px;background:#131411cf;color:white;backdrop-filter:blur(8px)}
 @media(prefers-reduced-motion:reduce){.live-cover.cover-ready>img,.live-cover .cover-motion-canvas{transform:none;will-change:auto}.live-cover .cover-motion-canvas,.cover-tilt-permission{display:none}}
+
+/* Shown only after a desktop native-app launch attempt. */
+.stream-web-fallback a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
