@@ -90,5 +90,53 @@ dialog{overscroll-behavior:contain;touch-action:pan-y;max-height:85dvh}
 .cover-tilt-permission{position:absolute;top:14px;right:14px;z-index:3;display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff50;border-radius:8px;background:#131411cf;color:white;backdrop-filter:blur(8px)}
 @media(prefers-reduced-motion:reduce){.live-cover.cover-ready>img,.live-cover .cover-motion-canvas{transform:none;will-change:auto}.live-cover .cover-motion-canvas,.cover-tilt-permission{display:none}}
 
-/* Shown only after a desktop native-app launch attempt. */
-.stream-web-fallback a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+
+/* 0.2.11 — one-line titles, fixed artwork, actual-content desktop fit. */
+.album-layout{width:100%;min-width:0}
+.hero-info{min-width:0}
+.hero .album-title{white-space:nowrap;overflow:visible;overflow-wrap:normal;min-width:0;max-width:100%;line-height:1.08}
+.album-title>span{display:inline-block;white-space:nowrap}
+.personal-controls{display:flex;align-items:center;gap:8px}
+.personal-controls .iconbtn{width:42px;height:42px;font-size:23px;display:grid;place-items:center;line-height:1;padding:0}
+.personal-controls .iconbtn.on{color:var(--accent);border-color:var(--accent);background:#ffffff08}
+.context-trigger{display:inline-flex;align-items:center;gap:8px;padding:4px 0;margin:0 0 6px;border:0;background:none;color:var(--accent);font-size:13px;font-weight:600;text-align:left}
+.context-trigger:hover{text-decoration:underline;text-underline-offset:3px}
+.datebar>span:last-child{text-align:right}
+@media (max-width:720px){.datebar{flex-wrap:wrap;gap:5px}.datebar>span:last-child{text-align:left}.personal-controls .iconbtn{width:44px;height:44px}}
+@media (min-width:1000px){
+ html:has(main .album-layout){overflow:hidden;scrollbar-gutter:auto}
+ body:has(main .album-layout){height:100dvh;min-height:0;overflow:hidden}
+ body:has(main .album-layout)>.top,body:has(main .album-layout)>footer{flex:none}
+ main:has(.album-layout){min-height:0;flex:1 1 0;margin:0 auto;overflow:hidden;align-items:center;justify-content:center}
+ main:has(.album-layout).album-overflow{overflow:auto;justify-content:flex-start;overscroll-behavior:contain}
+ .album-layout{flex:none;zoom:var(--album-zoom,1);width:100%;margin-inline:auto}
+ .album-layout .back{padding-bottom:10px}
+}
+/* The short first-reveal sequence is decorative and never changes the saved daily choice. */
+.daily-reveal-stage{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(var(--glow),.42),var(--bg) 72%);animation:daily-stage 1.8s both;overflow:hidden}
+.daily-reveal-inner{width:min(54vw,340px,45dvh);aspect-ratio:1;position:relative;display:grid;place-items:center}
+.reveal-record,.reveal-sleeve{position:absolute;inset:0;display:grid;place-items:center}
+.reveal-record{animation:daily-record 1.25s cubic-bezier(.2,.8,.2,1) both}
+.reveal-record .vinyl{width:95%;transform:none}
+.reveal-sleeve{animation:daily-sleeve 1.1s .3s cubic-bezier(.18,.8,.23,1) both}
+.reveal-sleeve .art{box-shadow:0 14px 65px #0006}
+.reveal-wordmark{position:absolute;bottom:calc(100% + 24px);font-size:30px;font-weight:800;letter-spacing:-.095em;animation:daily-type .55s both}
+.reveal-wordmark span,.reveal-caption span{color:var(--accent)}
+.reveal-caption,.reveal-name{position:absolute;top:calc(100% + 19px);text-align:center;animation:daily-type .55s .65s both}
+.reveal-caption{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.reveal-name{top:calc(100% + 43px);width:min(84vw,620px);font-size:clamp(18px,4vw,32px);font-weight:750;line-height:1.15;animation-delay:.75s;overflow-wrap:anywhere}
+@keyframes daily-stage{0%,77%{opacity:1}100%{opacity:0}}
+@keyframes daily-record{0%{opacity:0;transform:scale(.72) rotate(-75deg)}25%{opacity:1}70%{transform:translateX(19%) rotate(35deg) scale(1)}100%{opacity:0;transform:translateX(43%) rotate(95deg) scale(.91)}}
+@keyframes daily-sleeve{0%{opacity:0;clip-path:inset(0 100% 0 0 round 12px);transform:translateX(-10%) scale(.91)}100%{opacity:1;clip-path:inset(0 0 0 0 round 12px);transform:none}}
+@keyframes daily-type{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.daily-reveal-stage{display:none}}
+/* Only when the full layout cannot fit at a readable scale: open unusually long text in a dialog. */
+.more-description,.more-details{display:none}
+@media (min-width:1000px){
+ .album-compact-description .hero-info .description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-bottom:4px}
+ .album-compact-description .more-description{display:inline-flex}
+ .album-compact-details .album-layout>.details{display:none}
+ .album-compact-details .more-details{display:flex;width:100%;margin-top:14px}
+}
+#context-dialog .full-details{display:grid;grid-template-columns:1fr;gap:20px;margin-top:12px;padding-top:12px}
+#context-dialog .full-details h2{margin-bottom:10px;font-size:18px}
