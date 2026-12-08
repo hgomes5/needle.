@@ -1829,7 +1829,8 @@
     "duration": "40 min 41 s",
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
-    "spotify_v3_checked": "2026-12-08"
+    "spotify_v3_checked": "2026-12-08",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "e21fb67e-f3dc-4c02-b060-1e3d70e00504",
@@ -1953,7 +1954,8 @@
     "duration": "22 min 24 s",
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
-    "spotify_v3_checked": "2026-12-08"
+    "spotify_v3_checked": "2026-12-08",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "57abbb77-2308-4813-8367-e17f34d99238",
@@ -1972,7 +1974,13 @@
     "comment": "«Pugnello», de Gilla Band, integra a seleção Pitchfork · Best New Album.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "genre_source": "MusicBrainz · géneros do artista (aproximação)"
+    "genre_source": "MusicBrainz · géneros do artista (aproximação)",
+    "cover_alt": "https://coverartarchive.org/release/3c833a75-73bd-4193-acc5-7bd16a676932/front-500",
+    "label": "Rough Trade",
+    "spotify": "https://open.spotify.com/album/5pTvVhdMVV24CQep4GA38F",
+    "tidal": "https://tidal.com/album/558054325",
+    "track_count": 10,
+    "duration": "42 min 21 s"
   },
   {
     "mbid": "9ee2c3f0-cc27-40ed-bb62-40c23732adc0",
@@ -2172,7 +2180,8 @@
     "producers": "prblm, Trauma., Zephrxd, thr6x",
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
-    "spotify_v3_checked": "2026-12-08"
+    "spotify_v3_checked": "2026-12-08",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "aca9719d-c640-41fc-a3a2-f3c52101e0ff",
@@ -2280,7 +2289,8 @@
     "duration": "32 min 44 s",
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
-    "spotify_v3_checked": "2026-12-08"
+    "spotify_v3_checked": "2026-12-08",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "580b7c85-e72c-4e2e-accb-286c18c60de2",
@@ -2393,7 +2403,8 @@
     "metadata_source": "https://musicbrainz.org/release-group/d3cb7d8b-580e-42de-959b-ffa46b662c6a",
     "comment": "«Girlfriend», de Grace Ives, integra a seleção Pitchfork · Best New Album.",
     "comment_auto": true,
-    "comment_mode": "Seleção editorial · guia de escuta em preparação"
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "9148e1c7-ce65-434d-9f89-78167a2c3216",
@@ -2459,7 +2470,8 @@
     ],
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
-    "spotify_v3_checked": "2026-12-08"
+    "spotify_v3_checked": "2026-12-08",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "833a7cf9-e2dd-400d-892d-7deb80139f2b",
@@ -2496,7 +2508,8 @@
     "metadata_source": "https://musicbrainz.org/release-group/ba79ea64-4835-46d9-845d-78314b8d9cf2",
     "comment": "«As of Now», de Lord Jah‐Monte Ogbon, integra a seleção Pitchfork · Best New Album.",
     "comment_auto": true,
-    "comment_mode": "Seleção editorial · guia de escuta em preparação"
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "362e059b-f4d8-4031-87d6-9118fdb5867f",
@@ -2617,7 +2630,8 @@
     "duration": "38 min 48 s",
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
-    "spotify_v3_checked": "2026-12-08"
+    "spotify_v3_checked": "2026-12-08",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "984468b3-da52-4a3d-9a71-9de743f8a19b",
@@ -3150,7 +3164,8 @@
     "duration": "32 min 42 s",
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
-    "spotify_v3_checked": "2026-12-08"
+    "spotify_v3_checked": "2026-12-08",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "ae371a9b-95de-4c92-b0ff-cac39ea05c7a",
@@ -3342,7 +3357,8 @@
     "producers": "J Colleran, Henry Earnest, Diego Herrera, Brendan Jenkinson, Finn Carraher McDonald, Maria Somerville",
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
-    "spotify_v3_checked": "2026-12-08"
+    "spotify_v3_checked": "2026-12-08",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "19f3bd91-e5df-4b72-a61d-045a4a995d2a",
@@ -3620,7 +3636,8 @@
     "duration": "46 min 09 s",
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
-    "spotify_v3_checked": "2026-12-08"
+    "spotify_v3_checked": "2026-12-08",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "05c8e133-ba85-48cc-82c3-afcf0cc9e9ff",
@@ -3768,7 +3785,8 @@
     "duration": "26 min 17 s",
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
-    "spotify_v3_checked": "2026-12-08"
+    "spotify_v3_checked": "2026-12-08",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "eb75fe35-d1fe-4b45-ab4f-c262947eccdc",
@@ -3978,7 +3996,8 @@
     "duration": "28 min 16 s",
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
-    "spotify_v3_checked": "2026-12-08"
+    "spotify_v3_checked": "2026-12-08",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "46d87083-4608-471b-b169-563208231ac2",
@@ -4300,7 +4319,8 @@
     "metadata_source": "https://musicbrainz.org/release-group/d4c72732-fc15-4a36-ad8f-49b78d7da603",
     "comment": "«Ten Total», de 1010benja, integra a seleção Pitchfork · Best New Album.",
     "comment_auto": true,
-    "comment_mode": "Seleção editorial · guia de escuta em preparação"
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "1d0c63e3-cbd0-443a-8f64-0b0b100078ff",
@@ -4603,7 +4623,8 @@
     "metadata_source": "https://musicbrainz.org/release-group/f2d14b6c-f804-4402-975a-1f2c6d08d779",
     "comment": "«Vidrio», de Titanic, integra a seleção Pitchfork · Best New Album.",
     "comment_auto": true,
-    "comment_mode": "Seleção editorial · guia de escuta em preparação"
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "ddc2afd1-6bc1-4732-80b2-56fbd98bafde",
@@ -5362,7 +5383,8 @@
     "metadata_source": "https://musicbrainz.org/release-group/f584b1bd-0978-45c6-b1ce-b1369869f298",
     "comment": "«I Don't Give a Fuck About This Rap Shit, Imma Just Drop Until I Don't Feel Like It Anymore», de $ilkMoney, integra a seleção Pitchfork · Best New Album.",
     "comment_auto": true,
-    "comment_mode": "Seleção editorial · guia de escuta em preparação"
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "a392a1a8-8d91-4a79-82a4-0f7e894eb435",
@@ -5445,7 +5467,8 @@
     "duration": "51 min 29 s",
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
-    "spotify_v3_checked": "2026-12-08"
+    "spotify_v3_checked": "2026-12-08",
+    "wikidata_genre_attempt": "2026-12-08"
   },
   {
     "mbid": "c942e0ab-e950-4f3c-b8c2-6f601f4bc237",
@@ -9835,5 +9858,198 @@
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
     "genre_source": "MusicBrainz · géneros do álbum"
+  },
+  {
+    "mbid": "d5bb1a21-115c-4b6a-aa86-5a5fea8f5836",
+    "artist": "Scotch Rolex",
+    "title": "崩れた記録 Kuzureta Kiroku",
+    "date": "2026-12-03",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "",
+    "source": "Bandcamp Daily · Album of the Day",
+    "source_url": "https://daily.bandcamp.com/album-of-the-day/scotch-rolex-kuzureta-kiroku-review",
+    "id": "d5bb1a21-115c-4b6a-aa86-5a5fea8f5836",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/d5bb1a21-115c-4b6a-aa86-5a5fea8f5836/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/d5bb1a21-115c-4b6a-aa86-5a5fea8f5836",
+    "comment": "«崩れた記録 Kuzureta Kiroku», de Scotch Rolex, integra a seleção Bandcamp Daily · Album of the Day.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-08"
+  },
+  {
+    "mbid": "3122dd7c-570b-4f48-b07c-9dd7585080c6",
+    "artist": "Roc Marciano",
+    "title": "Mount Marci II",
+    "date": "2026-12-05",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "",
+    "source": "Stereogum · Album of the Week",
+    "source_url": "https://stereogum.com/2530073/album-of-the-week-roc-marciano-mount-marci-ii/reviews/album-of-the-week/",
+    "id": "3122dd7c-570b-4f48-b07c-9dd7585080c6",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/3122dd7c-570b-4f48-b07c-9dd7585080c6/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/3122dd7c-570b-4f48-b07c-9dd7585080c6",
+    "comment": "«Mount Marci II», de Roc Marciano, integra a seleção Stereogum · Album of the Week.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-08"
+  },
+  {
+    "mbid": "408a0912-a005-454b-a2a8-fb16fff5b195",
+    "artist": "Beth Taylor & Hamish Brown",
+    "title": "The Deeps Have Music",
+    "date": "2026-10-02",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "Classical",
+    "source": "NPR Music · Melhores álbuns de 2026",
+    "source_url": "https://www.kclu.org/national-and-global/2026-12-07/npr-musics-26-best-albums-of-2026",
+    "id": "408a0912-a005-454b-a2a8-fb16fff5b195",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/408a0912-a005-454b-a2a8-fb16fff5b195/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/408a0912-a005-454b-a2a8-fb16fff5b195",
+    "comment": "«The Deeps Have Music», de Beth Taylor & Hamish Brown, integra a seleção NPR Music · Melhores álbuns de 2026.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "genre_source": "NPR Music · Melhores álbuns de 2026 · classificação editorial",
+    "genre_source_url": "https://www.kclu.org/national-and-global/2026-12-07/npr-musics-26-best-albums-of-2026"
+  },
+  {
+    "mbid": "71376977-e4e5-487d-9c1d-2cb6b5f95a7d",
+    "artist": "Rincon Sapiência",
+    "title": "Um Corpo Preto",
+    "date": "2026-06-30",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "Hip-hop, Samba, Soul",
+    "source": "NPR Music · Melhores álbuns de 2026",
+    "source_url": "https://www.kclu.org/national-and-global/2026-12-07/npr-musics-26-best-albums-of-2026",
+    "id": "71376977-e4e5-487d-9c1d-2cb6b5f95a7d",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/71376977-e4e5-487d-9c1d-2cb6b5f95a7d/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/71376977-e4e5-487d-9c1d-2cb6b5f95a7d",
+    "comment": "«Um Corpo Preto», de Rincon Sapiência, integra a seleção NPR Music · Melhores álbuns de 2026.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "genre_source": "NPR Music · Melhores álbuns de 2026 · classificação editorial",
+    "genre_source_url": "https://www.kclu.org/national-and-global/2026-12-07/npr-musics-26-best-albums-of-2026"
+  },
+  {
+    "mbid": "7707891c-54fd-4855-955d-c7b0bc33e111",
+    "artist": "Willi Carlisle",
+    "title": "The Universal Bubba",
+    "date": "2026-11-06",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "Folk, Country, Bluegrass",
+    "source": "NPR Music · Melhores álbuns de 2026",
+    "source_url": "https://www.kclu.org/national-and-global/2026-12-07/npr-musics-26-best-albums-of-2026",
+    "id": "7707891c-54fd-4855-955d-c7b0bc33e111",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/7707891c-54fd-4855-955d-c7b0bc33e111/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/7707891c-54fd-4855-955d-c7b0bc33e111",
+    "comment": "«The Universal Bubba», de Willi Carlisle, integra a seleção NPR Music · Melhores álbuns de 2026.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "genre_source": "NPR Music · Melhores álbuns de 2026 · classificação editorial",
+    "genre_source_url": "https://www.kclu.org/national-and-global/2026-12-07/npr-musics-26-best-albums-of-2026"
+  },
+  {
+    "mbid": "ccce195d-6f6b-4a3c-a3f5-38f8d7ec657d",
+    "artist": "Morphine",
+    "title": "Cocoon",
+    "date": "2026-12-04",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "",
+    "source": "Bandcamp Daily · Album of the Day",
+    "source_url": "https://daily.bandcamp.com/album-of-the-day/morphine-cocoon-review",
+    "id": "ccce195d-6f6b-4a3c-a3f5-38f8d7ec657d",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/ccce195d-6f6b-4a3c-a3f5-38f8d7ec657d/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/ccce195d-6f6b-4a3c-a3f5-38f8d7ec657d",
+    "comment": "«Cocoon», de Morphine, integra a seleção Bandcamp Daily · Album of the Day.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-08"
+  },
+  {
+    "mbid": "c98dc608-ab15-4628-bce2-46d4776a9f8c",
+    "artist": "Damon Locks & D-Composed",
+    "title": "Dawning",
+    "date": "2026-12-04",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "",
+    "source": "Bandcamp Daily · Album of the Day",
+    "source_url": "https://daily.bandcamp.com/album-of-the-day/damon-locks-d-composed-dawning-review",
+    "id": "c98dc608-ab15-4628-bce2-46d4776a9f8c",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/c98dc608-ab15-4628-bce2-46d4776a9f8c/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/c98dc608-ab15-4628-bce2-46d4776a9f8c",
+    "comment": "«Dawning», de Damon Locks & D-Composed, integra a seleção Bandcamp Daily · Album of the Day.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-08"
+  },
+  {
+    "mbid": "5239ece6-5174-415a-ab2f-3b146645f977",
+    "artist": "Anton Anishchanka",
+    "title": "IMŠARA",
+    "date": "2026-11-27",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "",
+    "source": "Bandcamp Daily · Album of the Day",
+    "source_url": "https://daily.bandcamp.com/album-of-the-day/anton-anishchanka-imsara-review",
+    "id": "5239ece6-5174-415a-ab2f-3b146645f977",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/5239ece6-5174-415a-ab2f-3b146645f977/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/5239ece6-5174-415a-ab2f-3b146645f977",
+    "comment": "«IMŠARA», de Anton Anishchanka, integra a seleção Bandcamp Daily · Album of the Day.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-08"
+  },
+  {
+    "mbid": "12364938-45c0-47a9-a9b9-cfd3f4ae63b0",
+    "artist": "King Gizzard & the Lizard Wizard",
+    "title": "Entropy",
+    "date": "2026-12-04",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "",
+    "source": "Stereogum · Album of the Week",
+    "source_url": "https://stereogum.com/2523424/album-of-the-week-king-gizzard-the-lizard-wizard-entropy/reviews/album-of-the-week/",
+    "id": "12364938-45c0-47a9-a9b9-cfd3f4ae63b0",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/12364938-45c0-47a9-a9b9-cfd3f4ae63b0/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/12364938-45c0-47a9-a9b9-cfd3f4ae63b0",
+    "comment": "«Entropy», de King Gizzard & the Lizard Wizard, integra a seleção Stereogum · Album of the Week.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-08"
+  },
+  {
+    "mbid": "bdb2b277-e53e-4e47-9f9a-d3b09a36d49d",
+    "artist": "Saba Lou",
+    "title": "Nothing But Love",
+    "date": "2026-11-20",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "",
+    "source": "Bandcamp Daily · Album of the Day",
+    "source_url": "https://daily.bandcamp.com/album-of-the-day/saba-lou-nothing-but-love",
+    "id": "bdb2b277-e53e-4e47-9f9a-d3b09a36d49d",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/bdb2b277-e53e-4e47-9f9a-d3b09a36d49d/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/bdb2b277-e53e-4e47-9f9a-d3b09a36d49d",
+    "comment": "«Nothing But Love», de Saba Lou, integra a seleção Bandcamp Daily · Album of the Day.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-08"
   }
 ]

@@ -11440,6 +11440,7 @@
     "0fcbf1b0-1740-40cd-9a63-6e9f6def5dd2",
     "11957107-c141-4a0f-ab1e-651b4af6da8f",
     "11a8e523-e4b0-4c7b-a425-54b5e10c5569",
+    "12364938-45c0-47a9-a9b9-cfd3f4ae63b0",
     "12b75a79-4d96-477d-b770-cabdce0ee7c1",
     "12c6d51b-a823-49b0-984c-628a3333a596",
     "1339f18d-220a-4405-8ae9-e52993b1ef70",
@@ -11487,6 +11488,7 @@
     "300b8e12-f4cc-4e4e-ac52-c13efffb002e",
     "300e6509-b05b-40f1-ab06-d9096ebf294e",
     "3105cdad-9f5d-4c9b-a7c1-cf26f2d7e502",
+    "3122dd7c-570b-4f48-b07c-9dd7585080c6",
     "31cf497b-5cf6-4663-8497-54a21fceb236",
     "34ef3688-9601-41ed-8ade-7fa557d42581",
     "362e059b-f4d8-4031-87d6-9118fdb5867f",
@@ -11501,6 +11503,7 @@
     "3e8f18f1-3058-4db4-8776-7ee749204f78",
     "3ec17787-1d35-4d05-ac06-5294c99a8d4e",
     "3fd9b616-15ec-4a3d-81df-866bd9942202",
+    "408a0912-a005-454b-a2a8-fb16fff5b195",
     "40a80120-1f5e-4fea-b0bc-2c2b6fb169d0",
     "4174773e-5dee-4287-a71a-e355409320c6",
     "4262c677-2646-461a-93f2-80526ae2bb1a",
@@ -11532,6 +11535,7 @@
     "50b9771f-40fd-4511-bc8e-408cd3358b12",
     "51904819-4c1a-422a-b375-45039de171c1",
     "52089578-57af-48be-8ee8-594db56a91ed",
+    "5239ece6-5174-415a-ab2f-3b146645f977",
     "52ba3a7f-680b-499f-921c-1c7e69d0fd60",
     "53fd5f1b-ac75-49fb-a87d-6fdb153d0543",
     "53febe24-8da5-4fd6-8cb0-8c844f49802b",
@@ -11593,6 +11597,7 @@
     "6fb334a7-c230-4cab-8b64-92e21c2a284e",
     "6ff1710b-20ac-4923-983c-fce06c3dabce",
     "70a7a8bb-73b7-456d-828f-7bf3d162802b",
+    "71376977-e4e5-487d-9c1d-2cb6b5f95a7d",
     "722e378e-a922-436a-b3ad-2419b27f971b",
     "72ff5e97-05c4-493a-8aea-3bad435a6fd0",
     "73b8f504-93e5-483d-918d-1006ca3a315c",
@@ -11601,6 +11606,7 @@
     "74de6035-9b90-4db0-95b3-df73a7945a1b",
     "75cf3936-f661-4dc5-8796-d768949457b8",
     "76182837-24ae-4057-8a30-49d5d24fd275",
+    "7707891c-54fd-4855-955d-c7b0bc33e111",
     "777553e9-0372-4c6a-8cb3-a3ded21c56c1",
     "78ccbb45-a0d2-47f0-b43e-0716831c7864",
     "79e6dd45-7f90-47c3-9920-ca6e5bba7bf7",
@@ -11716,6 +11722,7 @@
     "bb3ec118-57df-4eb9-a8fe-a26a70a7dbe0",
     "bb525db3-81e4-4c05-b529-23fa05f35c12",
     "bc8868e9-dda3-477d-ab89-b62d82cd7ea7",
+    "bdb2b277-e53e-4e47-9f9a-d3b09a36d49d",
     "be0be4fa-52d4-4cb8-b22e-6acbe0b60990",
     "bfedb7ca-9067-4cdb-8921-1f0cd920f2e9",
     "c0fe261d-d690-463b-9a07-e42568a6987b",
@@ -11732,10 +11739,12 @@
     "c7ecbe20-3924-4462-996a-bdfbefe4ae2e",
     "c87a52c3-c88f-4b4b-92d1-e2455224bfe5",
     "c942e0ab-e950-4f3c-b8c2-6f601f4bc237",
+    "c98dc608-ab15-4628-bce2-46d4776a9f8c",
     "c9d19c58-ddab-4e35-86ed-f974e5618d92",
     "ca8b7625-02cd-4719-931b-d1fd505fa0b0",
     "cbf252c7-bb3f-484f-825e-fc2a42b55849",
     "cbffadcf-a1e6-4fee-b38d-a5f0c0c5a337",
+    "ccce195d-6f6b-4a3c-a3f5-38f8d7ec657d",
     "cd3e5dfb-acca-4856-80f6-2e095ac3270d",
     "cebbae42-8612-4c33-9d1c-ac1319794ec4",
     "cec81633-5419-4f92-b0ac-6e9c508a042f",
@@ -11754,6 +11763,7 @@
     "d4cf93c7-5f0f-4e1c-a949-ce683e5e0970",
     "d4f0da2e-2c29-4364-af7b-500eec2270dc",
     "d553d736-107c-4216-9e54-16c2e0251356",
+    "d5bb1a21-115c-4b6a-aa86-5a5fea8f5836",
     "d622ed70-ccc3-4658-8a0a-b7a2d577c28d",
     "d6429337-ab62-44d0-a57d-df816141f5a9",
     "d705a3ed-be7a-459c-ac74-58cddaf98576",
@@ -11832,7 +11842,730 @@
     "ff8c90c1-8480-477c-ba55-22e3c36ae508",
     "ffe90330-8efd-49ec-b3dd-5edf11348eea"
   ],
-  "pending_feed": {},
+  "pending_feed": {
+    "joshjohnson|animative": {
+      "artist": "Josh Johnson",
+      "title": "Animative",
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/category/reviews/album-of-the-week"
+    },
+    "url:https://pitchfork.com/reviews/albums/atlas-sound-thanatos": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/atlas-sound-thanatos/",
+      "headline": "Thanatos",
+      "host": "pitchfork.com",
+      "title": "Thanatos",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-11-23"
+    },
+    "url:https://pitchfork.com/reviews/albums/armand-hammer-snakes-and-ladders": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/armand-hammer-snakes-and-ladders/",
+      "headline": "Snakes & Ladders",
+      "host": "pitchfork.com",
+      "title": "Snakes & Ladders",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-11-13"
+    },
+    "url:https://pitchfork.com/reviews/albums/baby-osamaa-on-tha-run": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/baby-osamaa-on-tha-run/",
+      "headline": "On Tha Run",
+      "host": "pitchfork.com",
+      "title": "On Tha Run",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-11-04"
+    },
+    "url:https://pitchfork.com/reviews/albums/heavensouls-cantu-of-the-sower-ep": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/heavensouls-cantu-of-the-sower-ep/",
+      "headline": "cantu of the sower EP",
+      "host": "pitchfork.com",
+      "title": "cantu of the sower EP",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-26"
+    },
+    "url:https://pitchfork.com/reviews/albums/fine-jazz-dreams": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/fine-jazz-dreams/",
+      "headline": "Jazz dreams",
+      "host": "pitchfork.com",
+      "title": "Jazz dreams",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-23"
+    },
+    "url:https://pitchfork.com/reviews/albums/alchemical-sisters-alchemical-sisters": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/alchemical-sisters-alchemical-sisters/",
+      "headline": "Alchemical Sisters",
+      "host": "pitchfork.com",
+      "title": "Alchemical Sisters",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-22"
+    },
+    "url:https://pitchfork.com/reviews/albums/worldpeace-dmt-stick-around-for-tea": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/worldpeace-dmt-stick-around-for-tea/",
+      "headline": "Stick Around for Tea",
+      "host": "pitchfork.com",
+      "title": "Stick Around for Tea",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-19"
+    },
+    "url:https://pitchfork.com/reviews/albums/djrum-dj-kicks": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/djrum-dj-kicks/",
+      "headline": "DJ-Kicks",
+      "host": "pitchfork.com",
+      "title": "DJ-Kicks",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-17"
+    },
+    "url:https://pitchfork.com/reviews/albums/at-sign-autosmile": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/at-sign-autosmile/",
+      "headline": "Autosmile",
+      "host": "pitchfork.com",
+      "title": "Autosmile",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-16"
+    },
+    "url:https://pitchfork.com/reviews/albums/jess-williamson-a-mile-south-of-heaven": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/jess-williamson-a-mile-south-of-heaven/",
+      "headline": "A Mile South of Heaven",
+      "host": "pitchfork.com",
+      "title": "A Mile South of Heaven",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-13"
+    },
+    "url:https://pitchfork.com/reviews/albums/marina-herlop-dja-dja": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/marina-herlop-dja-dja/",
+      "headline": "Dja Dja",
+      "host": "pitchfork.com",
+      "title": "Dja Dja",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-12"
+    },
+    "url:https://pitchfork.com/reviews/albums/cameron-winter-live-at-carnegie-hall": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/cameron-winter-live-at-carnegie-hall/",
+      "headline": "Live at Carnegie Hall",
+      "host": "pitchfork.com",
+      "title": "Live at Carnegie Hall",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-09"
+    },
+    "url:https://pitchfork.com/reviews/albums/300skullsandcounting-jenny-sparks-this-is-spa-town": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/300skullsandcounting-jenny-sparks-this-is-spa-town/",
+      "headline": "THIS IS SPA TOWN!",
+      "host": "pitchfork.com",
+      "title": "THIS IS SPA TOWN!",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-01"
+    },
+    "url:https://pitchfork.com/reviews/albums/tinashe-popstar": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/tinashe-popstar/",
+      "headline": "Popstar",
+      "host": "pitchfork.com",
+      "title": "Popstar",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-09-30"
+    },
+    "url:https://pitchfork.com/reviews/albums/gilla-band-pugnello": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/gilla-band-pugnello/",
+      "headline": "Pugnello",
+      "host": "pitchfork.com",
+      "title": "Pugnello",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-09-25"
+    },
+    "url:https://pitchfork.com/reviews/albums/lex-walton-ultimate-love-forever": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/lex-walton-ultimate-love-forever/",
+      "headline": "Ultimate Love Forever",
+      "host": "pitchfork.com",
+      "title": "Ultimate Love Forever",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-09-03"
+    },
+    "url:https://pitchfork.com/reviews/albums/lambchop-punching-the-clown": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/lambchop-punching-the-clown/",
+      "headline": "Punching the Clown",
+      "host": "pitchfork.com",
+      "title": "Punching the Clown",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-08-25"
+    },
+    "url:https://pitchfork.com/reviews/albums/lrain-fata-morgana": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/lrain-fata-morgana/",
+      "headline": "fata morgana",
+      "host": "pitchfork.com",
+      "title": "fata morgana",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-08-14"
+    },
+    "url:https://pitchfork.com/reviews/albums/phoebe-bridgers-lost-weekend": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/phoebe-bridgers-lost-weekend/",
+      "headline": "Lost Weekend",
+      "host": "pitchfork.com",
+      "title": "Lost Weekend",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-08-13"
+    },
+    "url:https://pitchfork.com/reviews/albums/nino-paid-somewhere-over-the-rainbow": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/nino-paid-somewhere-over-the-rainbow/",
+      "headline": "Somewhere Over the Rainbow",
+      "host": "pitchfork.com",
+      "title": "Somewhere Over the Rainbow",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-08-12"
+    },
+    "url:https://pitchfork.com/reviews/albums/picture-uuuuuuuu": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/picture-uuuuuuuu/",
+      "headline": "Uuuuuuuu",
+      "host": "pitchfork.com",
+      "title": "Uuuuuuuu",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-07-27"
+    },
+    "url:https://pitchfork.com/reviews/albums/charli-xcx-music-fashion-film": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/charli-xcx-music-fashion-film/",
+      "headline": "Music, Fashion, Film",
+      "host": "pitchfork.com",
+      "title": "Music, Fashion, Film",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-07-24"
+    },
+    "url:https://pitchfork.com/reviews/albums/nirosta-steel-my-skyscraper": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/nirosta-steel-my-skyscraper/",
+      "headline": "My Skyscraper",
+      "host": "pitchfork.com",
+      "title": "My Skyscraper",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-07-09"
+    },
+    "url:https://pitchfork.com/reviews/albums/sml-spontaneous-music-live": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/sml-spontaneous-music-live/",
+      "headline": "Spontaneous Music Live",
+      "host": "pitchfork.com",
+      "title": "Spontaneous Music Live",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-06-30"
+    },
+    "url:https://pitchfork.com/reviews/albums/olivia-rodrigo-you-seem-pretty-sad-for-a-girl-so-in-love": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/olivia-rodrigo-you-seem-pretty-sad-for-a-girl-so-in-love/",
+      "headline": "you seem pretty sad for a girl so in love",
+      "host": "pitchfork.com",
+      "title": "you seem pretty sad for a girl so in love",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-06-12"
+    },
+    "url:https://pitchfork.com/reviews/albums/b0yg1rl-novagang-exit-2b": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/b0yg1rl-novagang-exit-2b/",
+      "headline": "EXIT 2B",
+      "host": "pitchfork.com",
+      "title": "EXIT 2B",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-06-09"
+    },
+    "url:https://pitchfork.com/reviews/albums/boards-of-canada-inferno": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/boards-of-canada-inferno/",
+      "headline": "Inferno",
+      "host": "pitchfork.com",
+      "title": "Inferno",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-05-29"
+    },
+    "url:https://pitchfork.com/reviews/albums/aldous-harding-train-on-the-island": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/aldous-harding-train-on-the-island/",
+      "headline": "Train on the Island",
+      "host": "pitchfork.com",
+      "title": "Train on the Island",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-05-08"
+    },
+    "url:https://pitchfork.com/reviews/albums/ana-roxanne-poem-1": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/ana-roxanne-poem-1/",
+      "headline": "Poem 1",
+      "host": "pitchfork.com",
+      "title": "Poem 1",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-05-05"
+    },
+    "url:https://pitchfork.com/reviews/albums/starker-living-type-dangerous-vol-1": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/starker-living-type-dangerous-vol-1/",
+      "headline": "LIVING TYPE DANGEROUS Vol. 1",
+      "host": "pitchfork.com",
+      "title": "LIVING TYPE DANGEROUS Vol. 1",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-04-23"
+    },
+    "url:https://stereogum.com/2520760/album-of-the-week-stars-revenge-stars-revenge-ii/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2520760/album-of-the-week-stars-revenge-stars-revenge-ii/reviews/album-of-the-week/",
+      "headline": "Star’s Revenge Star’s Revenge II",
+      "host": "stereogum.com",
+      "title": "Star’s Revenge Star’s Revenge II",
+      "artist": "",
+      "published": "2026-11-24"
+    },
+    "url:https://stereogum.com/2518002/album-of-the-week-danz-cm-the-interdimensional-extraterrestrial-time-travelers-society/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2518002/album-of-the-week-danz-cm-the-interdimensional-extraterrestrial-time-travelers-society/reviews/album-of-the-week/",
+      "headline": "Danz CM The Interdimensional Extraterrestrial Time Travelers Society",
+      "host": "stereogum.com",
+      "title": "Danz CM The Interdimensional Extraterrestrial Time Travelers Society",
+      "artist": "",
+      "published": "2026-11-17"
+    },
+    "url:https://stereogum.com/2517187/album-of-the-week-krill-secret-language/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2517187/album-of-the-week-krill-secret-language/reviews/album-of-the-week/",
+      "headline": "Krill Secret Language",
+      "host": "stereogum.com",
+      "title": "Krill Secret Language",
+      "artist": "",
+      "published": "2026-11-10"
+    },
+    "url:https://stereogum.com/2516368/album-of-the-week-willi-carlisle-the-universal-bubba/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2516368/album-of-the-week-willi-carlisle-the-universal-bubba/reviews/album-of-the-week/",
+      "headline": "Willi Carlisle The Universal Bubba",
+      "host": "stereogum.com",
+      "title": "Willi Carlisle The Universal Bubba",
+      "artist": "",
+      "published": "2026-11-03"
+    },
+    "url:https://stereogum.com/2515261/album-of-the-week-diiv-zirp/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2515261/album-of-the-week-diiv-zirp/reviews/album-of-the-week/",
+      "headline": "DIIV ZIRP!",
+      "host": "stereogum.com",
+      "title": "DIIV ZIRP!",
+      "artist": "",
+      "published": "2026-10-27"
+    },
+    "url:https://stereogum.com/2515021/album-of-the-week-josh-johnson-animative/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2515021/album-of-the-week-josh-johnson-animative/reviews/album-of-the-week/",
+      "headline": "Josh Johnson Animative",
+      "host": "stereogum.com",
+      "title": "Josh Johnson Animative",
+      "artist": "",
+      "published": "2026-10-20"
+    },
+    "url:https://stereogum.com/2514364/album-of-the-week-sophia-stel-the-greatest-album-of-all-time/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2514364/album-of-the-week-sophia-stel-the-greatest-album-of-all-time/reviews/album-of-the-week/",
+      "headline": "Sophia Stel the greatest album of all time",
+      "host": "stereogum.com",
+      "title": "Sophia Stel the greatest album of all time",
+      "artist": "",
+      "published": "2026-10-13"
+    },
+    "url:https://stereogum.com/2513341/album-of-the-week-cameron-winter-live-at-carnegie-hall/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2513341/album-of-the-week-cameron-winter-live-at-carnegie-hall/reviews/album-of-the-week/",
+      "headline": "Cameron Winter Live At Carnegie Hall",
+      "host": "stereogum.com",
+      "title": "Cameron Winter Live At Carnegie Hall",
+      "artist": "",
+      "published": "2026-10-06"
+    },
+    "url:https://stereogum.com/2512728/album-of-the-week-greg-freeman-all-set-the-bone/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2512728/album-of-the-week-greg-freeman-all-set-the-bone/reviews/album-of-the-week/",
+      "headline": "Greg Freeman All Set The Bone",
+      "host": "stereogum.com",
+      "title": "Greg Freeman All Set The Bone",
+      "artist": "",
+      "published": "2026-09-29"
+    },
+    "url:https://stereogum.com/2511953/album-of-the-week-gilla-band-pugnello/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2511953/album-of-the-week-gilla-band-pugnello/reviews/album-of-the-week/",
+      "headline": "Gilla Band Pugnello",
+      "host": "stereogum.com",
+      "title": "Gilla Band Pugnello",
+      "artist": "",
+      "published": "2026-09-22"
+    },
+    "url:https://stereogum.com/2511446/album-of-the-week-slow-pulp-melodie/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2511446/album-of-the-week-slow-pulp-melodie/reviews/album-of-the-week/",
+      "headline": "Slow Pulp Melodie",
+      "host": "stereogum.com",
+      "title": "Slow Pulp Melodie",
+      "artist": "",
+      "published": "2026-09-15"
+    },
+    "url:https://stereogum.com/2510281/album-of-the-week-this-is-lorelei-the-singer-in-my-band/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2510281/album-of-the-week-this-is-lorelei-the-singer-in-my-band/reviews/album-of-the-week/",
+      "headline": "This Is Lorelei The Singer In My Band",
+      "host": "stereogum.com",
+      "title": "This Is Lorelei The Singer In My Band",
+      "artist": "",
+      "published": "2026-09-08"
+    },
+    "url:https://stereogum.com/2509424/album-of-the-week-lily-seabird-lightspheres-on-their-way/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2509424/album-of-the-week-lily-seabird-lightspheres-on-their-way/reviews/album-of-the-week/",
+      "headline": "Lily Seabird Lightspheres On Their Way",
+      "host": "stereogum.com",
+      "title": "Lily Seabird Lightspheres On Their Way",
+      "artist": "",
+      "published": "2026-09-01"
+    },
+    "url:https://stereogum.com/2509250/album-of-the-week-maripool-rotten-luck/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2509250/album-of-the-week-maripool-rotten-luck/reviews/album-of-the-week/",
+      "headline": "Maripool Rotten Luck",
+      "host": "stereogum.com",
+      "title": "Maripool Rotten Luck",
+      "artist": "",
+      "published": "2026-08-25"
+    },
+    "url:https://stereogum.com/2508517/album-of-the-week-westside-cowboy-it-goes-on/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2508517/album-of-the-week-westside-cowboy-it-goes-on/reviews/album-of-the-week/",
+      "headline": "Westside Cowboy It Goes On",
+      "host": "stereogum.com",
+      "title": "Westside Cowboy It Goes On",
+      "artist": "",
+      "published": "2026-08-18"
+    },
+    "url:https://stereogum.com/2507540/album-of-the-week-lrain-fata-morgana/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2507540/album-of-the-week-lrain-fata-morgana/reviews/album-of-the-week/",
+      "headline": "L’Rain fata morgana",
+      "host": "stereogum.com",
+      "title": "L’Rain fata morgana",
+      "artist": "",
+      "published": "2026-08-11"
+    },
+    "url:https://stereogum.com/2506867/album-of-the-week-ceremony-tell-me-your-dream/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2506867/album-of-the-week-ceremony-tell-me-your-dream/reviews/album-of-the-week/",
+      "headline": "Ceremony Tell Me Your Dream",
+      "host": "stereogum.com",
+      "title": "Ceremony Tell Me Your Dream",
+      "artist": "",
+      "published": "2026-08-04"
+    },
+    "url:https://stereogum.com/2506443/album-of-the-week-mallory-hawk-chinook/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2506443/album-of-the-week-mallory-hawk-chinook/reviews/album-of-the-week/",
+      "headline": "Mallory Hawk Chinook",
+      "host": "stereogum.com",
+      "title": "Mallory Hawk Chinook",
+      "artist": "",
+      "published": "2026-07-28"
+    },
+    "url:https://stereogum.com/2505329/album-of-the-week-nick-hakim-i-can-see/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2505329/album-of-the-week-nick-hakim-i-can-see/reviews/album-of-the-week/",
+      "headline": "Nick Hakim I Can See",
+      "host": "stereogum.com",
+      "title": "Nick Hakim I Can See",
+      "artist": "",
+      "published": "2026-07-21"
+    },
+    "url:https://stereogum.com/2504902/album-of-the-week-quicksand-bring-on-the-psychics/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2504902/album-of-the-week-quicksand-bring-on-the-psychics/reviews/album-of-the-week/",
+      "headline": "Quicksand Bring On The Psychics",
+      "host": "stereogum.com",
+      "title": "Quicksand Bring On The Psychics",
+      "artist": "",
+      "published": "2026-07-14"
+    },
+    "url:https://stereogum.com/2504380/album-of-the-week-kelela-new-avatar/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2504380/album-of-the-week-kelela-new-avatar/reviews/album-of-the-week/",
+      "headline": "Kelela new avatar",
+      "host": "stereogum.com",
+      "title": "Kelela new avatar",
+      "artist": "",
+      "published": "2026-07-07"
+    },
+    "url:https://stereogum.com/2503205/album-of-the-week-nixon-boyd-every-time-we-turn-a-corner/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2503205/album-of-the-week-nixon-boyd-every-time-we-turn-a-corner/reviews/album-of-the-week/",
+      "headline": "Nixon Boyd Every Time We Turn A Corner",
+      "host": "stereogum.com",
+      "title": "Nixon Boyd Every Time We Turn A Corner",
+      "artist": "",
+      "published": "2026-06-30"
+    },
+    "url:https://stereogum.com/2502949/album-of-the-week-tasha-you-are-spring/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2502949/album-of-the-week-tasha-you-are-spring/reviews/album-of-the-week/",
+      "headline": "Tasha You Are Spring!",
+      "host": "stereogum.com",
+      "title": "Tasha You Are Spring!",
+      "artist": "",
+      "published": "2026-06-23"
+    },
+    "url:https://stereogum.com/2502000/album-of-the-week-styrofoam-winos-any-river/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2502000/album-of-the-week-styrofoam-winos-any-river/reviews/album-of-the-week/",
+      "headline": "Styrofoam Winos Any River",
+      "host": "stereogum.com",
+      "title": "Styrofoam Winos Any River",
+      "artist": "",
+      "published": "2026-06-16"
+    },
+    "url:https://stereogum.com/2501203/album-of-the-week-wiki-ancient-history/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2501203/album-of-the-week-wiki-ancient-history/reviews/album-of-the-week/",
+      "headline": "Wiki Ancient History",
+      "host": "stereogum.com",
+      "title": "Wiki Ancient History",
+      "artist": "",
+      "published": "2026-06-09"
+    },
+    "url:https://stereogum.com/2500983/album-of-the-week-slippers-slippers-08/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2500983/album-of-the-week-slippers-slippers-08/reviews/album-of-the-week/",
+      "headline": "Slippers Slippers 08",
+      "host": "stereogum.com",
+      "title": "Slippers Slippers 08",
+      "artist": "",
+      "published": "2026-06-02"
+    },
+    "url:https://stereogum.com/2500138/album-of-the-week-ear-rumspringa/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2500138/album-of-the-week-ear-rumspringa/reviews/album-of-the-week/",
+      "headline": "ear Rumspringa",
+      "host": "stereogum.com",
+      "title": "ear Rumspringa",
+      "artist": "",
+      "published": "2026-05-26"
+    },
+    "url:https://stereogum.com/2499260/album-of-the-week-lowertown-ugly-duckling-union/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2499260/album-of-the-week-lowertown-ugly-duckling-union/reviews/album-of-the-week/",
+      "headline": "Lowertown Ugly Duckling Union",
+      "host": "stereogum.com",
+      "title": "Lowertown Ugly Duckling Union",
+      "artist": "",
+      "published": "2026-05-19"
+    },
+    "url:https://stereogum.com/2498695/album-of-the-week-touch-girl-apple-blossom-graceful/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2498695/album-of-the-week-touch-girl-apple-blossom-graceful/reviews/album-of-the-week/",
+      "headline": "Touch Girl Apple Blossom Graceful",
+      "host": "stereogum.com",
+      "title": "Touch Girl Apple Blossom Graceful",
+      "artist": "",
+      "published": "2026-05-12"
+    },
+    "url:https://stereogum.com/2497851/album-of-the-week-aldous-harding-train-on-the-island/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2497851/album-of-the-week-aldous-harding-train-on-the-island/reviews/album-of-the-week/",
+      "headline": "Aldous Harding Train On The Island",
+      "host": "stereogum.com",
+      "title": "Aldous Harding Train On The Island",
+      "artist": "",
+      "published": "2026-05-05"
+    },
+    "url:https://stereogum.com/2497108/album-of-the-week-lip-critic-theft-world/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2497108/album-of-the-week-lip-critic-theft-world/reviews/album-of-the-week/",
+      "headline": "Lip Critic Theft World",
+      "host": "stereogum.com",
+      "title": "Lip Critic Theft World",
+      "artist": "",
+      "published": "2026-04-28"
+    },
+    "url:https://stereogum.com/2496478/album-of-the-week-carla-dal-forno-confession/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2496478/album-of-the-week-carla-dal-forno-confession/reviews/album-of-the-week/",
+      "headline": "Carla dal Forno Confession",
+      "host": "stereogum.com",
+      "title": "Carla dal Forno Confession",
+      "artist": "",
+      "published": "2026-04-21"
+    },
+    "url:https://stereogum.com/2495758/album-of-the-week-winston-hightower-100-acre-wood/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2495758/album-of-the-week-winston-hightower-100-acre-wood/reviews/album-of-the-week/",
+      "headline": "Winston Hightower 100 Acre Wood",
+      "host": "stereogum.com",
+      "title": "Winston Hightower 100 Acre Wood",
+      "artist": "",
+      "published": "2026-04-14"
+    },
+    "url:https://stereogum.com/2494947/album-of-the-week-wu-lyf-a-wave-that-will-never-break/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2494947/album-of-the-week-wu-lyf-a-wave-that-will-never-break/reviews/album-of-the-week/",
+      "headline": "WU LYF A Wave That Will Never Break",
+      "host": "stereogum.com",
+      "title": "WU LYF A Wave That Will Never Break",
+      "artist": "",
+      "published": "2026-04-07"
+    },
+    "url:https://stereogum.com/2494076/album-of-the-week-makthaverskan-glass-and-bones/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2494076/album-of-the-week-makthaverskan-glass-and-bones/reviews/album-of-the-week/",
+      "headline": "Makthaverskan Glass And Bones",
+      "host": "stereogum.com",
+      "title": "Makthaverskan Glass And Bones",
+      "artist": "",
+      "published": "2026-03-31"
+    },
+    "url:https://stereogum.com/2493187/album-of-the-week-stuck-optimizer/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2493187/album-of-the-week-stuck-optimizer/reviews/album-of-the-week/",
+      "headline": "Stuck Optimizer",
+      "host": "stereogum.com",
+      "title": "Stuck Optimizer",
+      "artist": "",
+      "published": "2026-03-24"
+    },
+    "url:https://stereogum.com/2492498/album-of-the-week-grace-ives-girlfriend/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2492498/album-of-the-week-grace-ives-girlfriend/reviews/album-of-the-week/",
+      "headline": "Grace Ives Girlfriend",
+      "host": "stereogum.com",
+      "title": "Grace Ives Girlfriend",
+      "artist": "",
+      "published": "2026-03-17"
+    },
+    "url:https://stereogum.com/2491669/album-of-the-week-kim-gordon-play-me/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2491669/album-of-the-week-kim-gordon-play-me/reviews/album-of-the-week/",
+      "headline": "Kim Gordon PLAY ME",
+      "host": "stereogum.com",
+      "title": "Kim Gordon PLAY ME",
+      "artist": "",
+      "published": "2026-03-10"
+    },
+    "variousartists|soundcityjoburgsouthafricastownshipsoul19691981": {
+      "source": "Bandcamp Daily · Album of the Day",
+      "source_url": "https://daily.bandcamp.com/album-of-the-day/various-artists-sound-city-joburg-south-africas-township-soul-1969-1981-review",
+      "headline": "Various Artists, “Sound City Joburg: South Africa’s Township Soul 1969-1981”",
+      "host": "daily.bandcamp.com",
+      "artist": "Various Artists",
+      "title": "Sound City Joburg: South Africa’s Township Soul 1969-1981",
+      "published": "2026-12-02",
+      "last_attempt": "2026-12-08"
+    },
+    "purplepilgrims|giventothenight": {
+      "source": "Bandcamp Daily · Album of the Day",
+      "source_url": "https://daily.bandcamp.com/album-of-the-day/purple-pilgrims-given-to-the-night-review",
+      "headline": "Purple Pilgrims, “Given To The Night”",
+      "host": "daily.bandcamp.com",
+      "artist": "Purple Pilgrims",
+      "title": "Given To The Night",
+      "published": "2026-11-25",
+      "last_attempt": "2026-12-08"
+    },
+    "rosetta|temporallapse": {
+      "source": "Bandcamp Daily · Album of the Day",
+      "source_url": "https://daily.bandcamp.com/album-of-the-day/rosetta-temporal-lapse-review",
+      "headline": "Rosetta, “Temporal Lapse”",
+      "host": "daily.bandcamp.com",
+      "artist": "Rosetta",
+      "title": "Temporal Lapse",
+      "published": "2026-11-24"
+    },
+    "bangonacanallstars|sakamoto1996": {
+      "source": "Bandcamp Daily · Album of the Day",
+      "source_url": "https://daily.bandcamp.com/album-of-the-day/bang-on-a-can-all-stars-sakamoto-1996-review",
+      "headline": "Bang on a Can All-Stars, “Sakamoto: 1996”",
+      "host": "daily.bandcamp.com",
+      "artist": "Bang on a Can All-Stars",
+      "title": "Sakamoto: 1996",
+      "published": "2026-11-23"
+    },
+    "rois|molean": {
+      "source": "Bandcamp Daily · Album of the Day",
+      "source_url": "https://daily.bandcamp.com/album-of-the-day/rois-mo-lean-review",
+      "headline": "RÓIS, “MO LÉAN”",
+      "host": "daily.bandcamp.com",
+      "artist": "RÓIS",
+      "title": "MO LÉAN",
+      "published": "2026-11-20"
+    },
+    "wayfarer|ridersofthesettingsun": {
+      "source": "Bandcamp Daily · Album of the Day",
+      "source_url": "https://daily.bandcamp.com/album-of-the-day/wayfarer-riders-of-the-setting-sun-review",
+      "headline": "Wayfarer, “Riders of the Setting Sun”",
+      "host": "daily.bandcamp.com",
+      "artist": "Wayfarer",
+      "title": "Riders of the Setting Sun",
+      "published": "2026-11-19"
+    },
+    "soupactivists|wheretherubbishgoes": {
+      "source": "Bandcamp Daily · Album of the Day",
+      "source_url": "https://daily.bandcamp.com/album-of-the-day/soup-activists-where-the-rubbish-goes-review",
+      "headline": "Soup Activists, “Where the Rubbish Goes”",
+      "host": "daily.bandcamp.com",
+      "artist": "Soup Activists",
+      "title": "Where the Rubbish Goes",
+      "published": "2026-11-18"
+    },
+    "pharaohoverlord|7": {
+      "source": "Bandcamp Daily · Album of the Day",
+      "source_url": "https://daily.bandcamp.com/album-of-the-day/pharaoh-overlord-7-review",
+      "headline": "Pharaoh Overlord, “7”",
+      "host": "daily.bandcamp.com",
+      "artist": "Pharaoh Overlord",
+      "title": "7",
+      "published": "2026-11-17"
+    }
+  },
   "rejected": {
     "76182837-24ae-4057-8a30-49d5d24fd275": "type",
     "d036f046-4bda-4663-b328-aa20cf75349e": "type",

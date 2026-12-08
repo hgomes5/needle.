@@ -1,39 +1,101 @@
 {
   "date": "2026-12-08",
   "added_seed": 0,
-  "added_online": 270,
+  "added_online": 10,
   "sources": [
     {
+      "source": "Reserva editorial · candidatos recentes",
+      "status": "ok",
+      "candidates": 4
+    },
+    {
       "source": "Pitchfork · Best New Albums",
-      "status": "empty_or_unparsed",
-      "candidates": 0
+      "status": "ok",
+      "candidates": 30,
+      "entries": 30,
+      "unparsed": 0,
+      "filtered": 0
     },
     {
       "source": "Stereogum · Album of the Week",
-      "status": "empty_or_unparsed",
-      "candidates": 0
+      "status": "ok",
+      "candidates": 40,
+      "entries": 40,
+      "unparsed": 0,
+      "filtered": 0
     },
     {
-      "source": "MusicBrainz · batch",
-      "status": "error",
+      "source": "Bandcamp Daily · Album of the Day",
+      "status": "ok",
+      "candidates": 13,
+      "entries": 38,
+      "unparsed": 0,
+      "filtered": 0
+    },
+    {
+      "source": "All About Jazz · Críticas ≥4,5/5",
+      "status": "empty_or_unparsed",
+      "candidates": 0,
+      "entries": 20,
+      "unparsed": 0,
+      "filtered": 20
+    },
+    {
+      "source": "Bandcamp Daily · Album of the Day",
+      "status": "unmatched",
+      "headline": "Various Artists, “Sound City Joburg: South Africa’s Township Soul 1969-1981”"
+    },
+    {
+      "source": "Bandcamp Daily · Album of the Day",
+      "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
+    },
+    {
+      "source": "Wikidata · genre repair",
+      "status": "ok",
+      "candidates": 0
     }
   ],
   "reclassified": 0,
+  "added_online_by_kind": {
+    "recent": 10
+  },
+  "genres_repaired": 0,
   "indexed": 3160,
   "pending_index": 2713,
-  "pending_feed": 0,
+  "pending_feed": 77,
+  "request_budgets": {
+    "recent_feeds": 16,
+    "recent_index": 8,
+    "genre_vocabulary": 2,
+    "recent_albums": 12,
+    "genre_repair": 10,
+    "classic_index": 12,
+    "classic_albums": 14
+  },
+  "requests_by_stage": {
+    "recent_feeds": 16
+  },
+  "http_failures": {
+    "musicbrainz.org": 5
+  },
+  "blocked_hosts": [
+    "musicbrainz.org"
+  ],
   "requests": {
     "pitchfork.com": 1,
     "stereogum.com": 1,
-    "musicbrainz.org": 43
+    "daily.bandcamp.com": 1,
+    "allaboutjazz.com": 1,
+    "musicbrainz.org": 16,
+    "query.wikidata.org": 1
   },
-  "total": 435,
+  "total": 445,
   "counts": {
-    "recent": 29,
+    "recent": 39,
     "classic": 406,
     "available_classic": 402,
-    "available_recent": 22
+    "available_recent": 32
   },
   "genres": {
     "Afrobeat": 1,
@@ -42,15 +104,19 @@
     "Americana": 1,
     "Art Pop": 2,
     "Baroque Pop": 1,
+    "Bluegrass": 1,
+    "Classical": 1,
+    "Country": 1,
     "Dream Pop": 1,
     "Drum and Bass": 1,
     "Eletrónica": 3,
     "Experimental": 1,
+    "Folk": 1,
     "Folk Rock": 1,
     "Free Jazz": 1,
     "Funk": 3,
     "Grunge": 1,
-    "Hip-hop": 1,
+    "Hip-hop": 2,
     "Hip-hop / soul": 1,
     "Indie Rock": 2,
     "Jazz": 1,
@@ -58,9 +124,10 @@
     "Pop Rock": 3,
     "Post-punk": 1,
     "Rock": 2,
+    "Samba": 1,
     "Singer-songwriter": 2,
     "Soft Rock": 1,
-    "Soul": 4,
+    "Soul": 5,
     "Soul ao vivo": 1,
     "Thrash Metal": 1,
     "abstract hip hop": 8,
@@ -244,13 +311,15 @@
   },
   "excluded": {
     "reserved_or_past": 11,
-    "missing_genre": 18
+    "missing_genre": 25
   },
-  "classified": 417,
+  "classified": 420,
   "missing_days": [],
   "targets": {
     "classic": 3000,
     "recent": 500
   },
-  "warnings": []
+  "warnings": [
+    "Low recent-album reserve (<42; about 60 days at 70%)."
+  ]
 }
