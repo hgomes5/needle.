@@ -53,7 +53,8 @@ def report_health(catalog,agenda,day,report):
  print('Discovery health:',json.dumps({k:v for k,v in report.items() if k not in ('sources','genres')},ensure_ascii=False),flush=True)
  warnings=[]
  if not report.get('added_online'):warnings.append('No online albums added this run (see source diagnostics).')
- if counts['available_recent']<14:warnings.append('Low recent-album reserve (<14).')
+ if counts['available_recent']<42:warnings.append('Low recent-album reserve (<42; about 60 days at 70%).')
+ if not report.get('added_online_by_kind',{}).get('recent'):warnings.append('No new recent albums collected this run.')
  if counts['available_classic']<14:warnings.append('Low historical reserve (<14).')
  if missing:warnings.append('Missing public agenda dates: '+', '.join(missing))
  report['warnings']=warnings
@@ -62,6 +63,7 @@ def report_health(catalog,agenda,day,report):
  if path:
   with open(path,'a') as f:
    f.write('## needle. — saúde do catálogo\n\n'+f'- Total: {len(catalog)}; novos da reserva: {report.get("added_seed",0)}; novos online: {report.get("added_online",0)}\n- Recentes disponíveis: {counts["available_recent"]}; históricos disponíveis: {counts["available_classic"]}\n- Classificados: {report["classified"]}/{len(catalog)}; géneros distintos disponíveis: {len(genres)}\n- Candidatos indexados: {report.get("indexed",0)}; pendentes: {report.get("pending_index",0)}\n')
+   f.write('- Novos online por tipo: '+str(report.get('added_online_by_kind',{}))+'\n- Géneros recuperados: '+str(report.get('genres_repaired',0))+'\n- Pedidos por fase: '+str(report.get('requests_by_stage',{}))+'\n- Hosts suspensos: '+str(report.get('blocked_hosts',[]))+'\n')
    for w in warnings:f.write('- ⚠ '+w+'\n')
    f.write('\n### Fontes\n\n| Fonte | Estado | Candidatos / erro |\n|---|---|---|\n')
    for r in report.get('sources',[])[:150]:f.write('| '+str(r['source']).replace('|','/')+' | '+r['status']+' | '+str(r.get('candidates',r.get('error',r.get('reason','')))).replace('|','/').replace('\n',' ')[:200]+' |\n')
@@ -74,15 +76,18 @@ def migrate(catalog,day):
   if k and k!=a.get('kind'):a['kind']=k;n+=1
  return n
 
-def enrich_queue(catalog,agenda,day,client,budget=6):
+def enrich_queue(catalog,agenda,day,client,budget=10):
+ client.stage_limit('enrichment',24)
+ completed=0;attempted=0
  priority={v['id']:d for d,v in sorted(agenda.items(),reverse=True)}
  def order(a):
   d=priority.get(a['id']);age=abs((dt.date.fromisoformat(d)-day).days) if d else 99999
-  return (0 if age<=3 else 1,0 if not a.get('genre') else 1,0 if not a.get('metadata_checked') else 1,a.get('metadata_checked',''),age,a['id'])
+  return (0 if age<=3 else 1,0 if kind_for(a,day)=='recent' else 1,0 if not a.get('genre') else 1,0 if not a.get('metadata_checked') else 1,a.get('enrichment_attempt',''),a.get('metadata_checked',''),age,a['id'])
  def needs(a):
   last=a.get('metadata_checked','');return not last or not a.get('genre') or not a.get('profile_v4') or (not a.get('spotify') and last<=(day-dt.timedelta(days=7)).isoformat()) or last<=(day-dt.timedelta(days=30)).isoformat()
  for a in sorted([a for a in catalog if needs(a) and a.get('enrichment_attempt')!=day.isoformat()],key=order)[:budget]:
-  if 'musicbrainz.org' in client.blocked:break
+  if 'musicbrainz.org' in client.blocked or client.stage_requests['enrichment']>=24:break
+  attempted+=1
   a['enrichment_attempt']=day.isoformat()
   try:
    gid=a.get('mbid')
@@ -91,10 +96,14 @@ def enrich_queue(catalog,agenda,day,client,budget=6):
    if not gid:raise ValueError('release group not yet matched')
    g=client.mb('release-group/'+gid,{'inc':'artist-credits+genres+url-rels'})
    rich_enrich(a,g,client.mb,client.fetch,PROFILE_CACHE)
-   listening_note(a);a['metadata_checked']=day.isoformat();a['spotify_checked']=day.isoformat();a['spotify_v3_checked']=day.isoformat()
+   listening_note(a)
+   if 'musicbrainz.org' in client.blocked or client.stage_requests['enrichment']>=24:raise RuntimeError('enrichment partially completed; will resume')
+   a['metadata_checked']=day.isoformat();a['spotify_checked']=day.isoformat();a['spotify_v3_checked']=day.isoformat();completed+=1
   except Exception as e:print('::warning::Enrichment retry:',a['id'],e,flush=True)
   write('catalog.json',catalog)
  curated(catalog);write('catalog.json',catalog)
+ report={'date':day.isoformat(),'attempted':attempted,'completed':completed,'classified':sum(bool(a.get('genre')) for a in catalog),'total':len(catalog),'requests':dict(client.requests),'blocked_hosts':sorted(client.blocked)}
+ write('enrichment-health.json',report);print('Enrichment health:',json.dumps(report,ensure_ascii=False),flush=True)
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--offline',action='store_true');p.add_argument('--day');p.add_argument('--phase',choices=['all','collect','enrich'],default='all');p.add_argument('--budget',type=int,default=180);args=p.parse_args();day=dt.date.fromisoformat(args.day) if args.day else dt.datetime.now(ZoneInfo('Europe/Lisbon')).date()
@@ -112,5 +121,10 @@ def main():
    except Exception as e:print('::warning::Discovery interrupted; retaining partial imports:',e);report['sources'].append({'source':'Discovery','status':'error','error':str(e)})
   agenda=schedule(catalog,agenda,day);write('catalog.json',catalog);write('agenda.json',agenda)
   report['requests']=dict(client.requests);write('discovery-health.json',report_health(catalog,agenda,day,report))
- if args.phase in ('all','enrich') and not args.offline:enrich_queue(catalog,agenda,day,client)
+ if args.phase in ('all','enrich') and not args.offline:
+  previous=read('discovery-health.json',{})
+  if previous.get('date')==day.isoformat() and 'musicbrainz.org' in previous.get('blocked_hosts',[]):
+   print('::warning::Enrichment deferred: MusicBrainz circuit opened during collection. Will retry next scheduled run.')
+   write('enrichment-health.json',{'date':day.isoformat(),'status':'deferred','reason':'MusicBrainz circuit open during collection'})
+  else:enrich_queue(catalog,agenda,day,client)
 if __name__=='__main__':main()

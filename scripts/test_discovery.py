@@ -23,7 +23,7 @@ class Fake:
   raise RuntimeError(path)
 class DiscoveryTest(unittest.TestCase):
  def test_seed_idempotent(self):
-  c=[];self.assertEqual(d.bootstrap(c,DAY),20);self.assertEqual(d.bootstrap(c,DAY),0);self.assertEqual(len({x['id'] for x in c}),20);self.assertTrue(all(x['genre'] for x in c))
+  c=[];self.assertEqual(d.bootstrap(c,DAY),21);self.assertEqual(d.bootstrap(c,DAY),0);self.assertEqual(len({x['id'] for x in c}),21);self.assertTrue(all(x['genre'] for x in c))
  def test_dates(self):
   self.assertEqual(d.kind_for({'date':'2026-06-08'},DAY),'recent');self.assertEqual(d.kind_for({'date':'2026-06-07'},DAY),'classic');self.assertEqual(d.kind_for({'date':'2026-06'},DAY),None);self.assertEqual(d.kind_for({'date':'2026-05'},DAY),'classic');self.assertEqual(d.kind_for({'date':'2026-12-09'},DAY),None)
  def test_type(self):
@@ -39,7 +39,7 @@ class DiscoveryTest(unittest.TestCase):
  def test_503_preserves_cached_index(self):
   c=[];d.bootstrap(c,DAY);state={'sources':{'9e28cd79-7a4c-4f19-ac8c-7818568c4c1f':{'ids':[GID],'checked':'2026-10-01'}}};r={'sources':[],'added_online':0}
   d.collect(c,DAY,Fake(True),state,r,lambda s:None,budget=10)
-  self.assertEqual(len(c),20);self.assertEqual(r['indexed'],1);self.assertEqual(r['pending_index'],1);self.assertEqual(r['added_online'],0);self.assertTrue(any(x['status']=='error' for x in r['sources']))
+  self.assertEqual(len(c),21);self.assertEqual(r['indexed'],1);self.assertEqual(r['pending_index'],1);self.assertEqual(r['added_online'],0);self.assertTrue(any(x['status']=='error' for x in r['sources']))
  def test_preserve_id(self):
   c=[{'id':'original','artist':'A','title':'B','date':'1970','kind':'classic','genre':'Jazz'}];self.assertFalse(d.add(c,{'id':GID,'mbid':GID,'artist':'A','title':'B','date':'1970','kind':'classic','genre':'Rock'}));self.assertEqual(c[0]['id'],'original');self.assertEqual(c[0]['genre'],'Jazz');self.assertEqual(c[0]['mbid'],GID)
  def test_genre_vocabulary(self):self.assertEqual(d.official_genres({'tags':[{'name':'Jazz','count':1},{'name':'favourites','count':5}]},{'jazz'}),[{'name':'Jazz','count':1}])
