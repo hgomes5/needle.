@@ -47,7 +47,7 @@ function mount(art,album){
       source=document.createElement('canvas');source.width=source.height=n;
       const sc=source.getContext('2d');const side=Math.min(img.naturalWidth,img.naturalHeight);
       sc.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,n,n);
-      overlay=document.createElement('canvas');overlay.className='cover-motion-canvas';overlay.width=overlay.height=n;overlay.setAttribute('aria-hidden','true');ctx=overlay.getContext('2d');
+      overlay=document.createElement('canvas');overlay.className='cover-motion-canvas';overlay.style.opacity='0';overlay.width=overlay.height=n;overlay.setAttribute('aria-hidden','true');ctx=overlay.getContext('2d');
       patches=regions.map(r=>{
         const l=Math.round(r.x*n),t=Math.round(r.y*n),w=Math.round(r.w*n),h=Math.round(r.h*n);
         const patch=document.createElement('canvas');patch.width=w;patch.height=h;
@@ -82,12 +82,12 @@ function mount(art,album){
     const tiltActive=orientation!==null;
     const tx=inside?px:tiltActive?orientation[0]:0,ty=inside?py:tiltActive?orientation[1]:0;
     const k=1-Math.exp(-dt/105);x+=(tx-x)*k;y+=(ty-y)*k;
-    const active=Math.min(1,Math.hypot(x,y));
-    set('--motion-x',`${(Math.sin(t*.9)*.26+x*1.55).toFixed(3)}%`);
-    set('--motion-y',`${(Math.cos(t*.75)*.26+y*1.55).toFixed(3)}%`);
-    set('--motion-rx',`${(-y*4.2).toFixed(3)}deg`);set('--motion-ry',`${(x*4.2).toFixed(3)}deg`);
-    set('--motion-scale',(1.022+.036*active).toFixed(4));
-    if(ctx&&now-lastPaint>=32){paint(t);lastPaint=now;}
+    const active=Math.min(1,Math.hypot(x,y)),ramp=Math.min(1,elapsed/.9),blend=ramp*ramp*(3-2*ramp);
+    set('--motion-x',`${((Math.sin(t*.9)*.26+x*1.55)*blend).toFixed(3)}%`);
+    set('--motion-y',`${((Math.cos(t*.75)*.26+y*1.55)*blend).toFixed(3)}%`);
+    set('--motion-rx',`${(-y*4.2*blend).toFixed(3)}deg`);set('--motion-ry',`${(x*4.2*blend).toFixed(3)}deg`);
+    set('--motion-scale',(1+(.022+.036*active)*blend).toFixed(4));
+    if(overlay)overlay.style.opacity=String(blend);if(ctx&&now-lastPaint>=32){paint(t);lastPaint=now;}
     raf=requestAnimationFrame(frame);
   }
   function running(){return ready&&visible&&!document.hidden&&!dialogOpen&&!reduced.matches&&art.isConnected;}
