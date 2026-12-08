@@ -1,0 +1,27 @@
+{
+  "historical_source": {"name":"Rolling Stone · 500 Greatest Albums (2023), índice MusicBrainz", "url":"https://musicbrainz.org/series/bb3d9d84-75b8-4e67-8ad7-dcc38f764bf3"},
+  "historical": [
+    ["fdd96703-7b21-365e-bdea-38029fbeb84e","The Beach Boys","Pet Sounds","1966","Baroque Pop, Pop Rock"],
+    ["ea88b09b-fd34-33cf-a3e5-25a3a2fb4c6f","Stevie Wonder","Songs in the Key of Life","1976","Soul, Funk"],
+    ["1b022e01-4da6-387b-8658-8678046e4cef","Nirvana","Nevermind","1991","Grunge, Alternative Rock"],
+    ["416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6","Fleetwood Mac","Rumours","1977","Pop Rock, Soft Rock"],
+    ["9c1b8072-eb1d-33d2-af8c-984d46e40902","Bob Dylan","Blood on the Tracks","1975","Folk Rock, Singer-songwriter"],
+    ["f32fab67-77dd-3937-addc-9062e28e4c37","Michael Jackson","Thriller","1982","Pop, Soul, Funk"],
+    ["7d8f07a7-4c64-3afb-8daf-8f1d4df89a78","Aretha Franklin","I Never Loved a Man the Way I Love You","1967","Soul"],
+    ["01921d99-9d15-3fce-8734-46e58327cfb7","Public Enemy","It Takes a Nation of Millions to Hold Us Back","1988","Hip-hop"],
+    ["3d00fb45-f8ab-3436-a8e1-b4bfc4d66913","Metallica","Master of Puppets","1986","Thrash Metal"],
+    ["b16d9280-f25e-3648-8a8e-1141efd55669","Fela Kuti","Expensive Shit","1975","Afrobeat, Funk"],
+    ["5879cfca-e1d0-3ef4-8014-3b284832ed18","Ornette Coleman","The Shape of Jazz to Come","1959","Free Jazz"],
+    ["b02f651e-32a1-30ae-bc23-070b59170278","Dire Straits","Brothers in Arms","1985","Rock, Pop Rock"]
+  ],
+  "recent": [
+    {"mbid":"706578f8-fb48-47f2-806d-a047dc408332","artist":"Phoebe Bridgers","title":"Lost Weekend","date":"2026-08-14","genre":"Indie Rock, Singer-songwriter","source":"NPR Music · Melhores álbuns de 2026","source_url":"https://www.kuow.org/npr-news/2026-12-07/npr-musics-26-best-albums-of-2026","label":"Dead Oceans"},
+    {"mbid":"27a54d93-207f-4ba6-b2bc-9053373ad342","artist":"Tinashe","title":"Popstar","date":"2026-09-25","genre":"Alternative R&B, Pop, Eletrónica","source":"NPR Music · Melhores álbuns de 2026","source_url":"https://www.kuow.org/npr-news/2026-12-07/npr-musics-26-best-albums-of-2026","label":"Atlantic / Nice Life"},
+    {"mbid":"6c06e277-ab82-41bf-9202-a5840e37c22","artist":"L’Rain","title":"fata morgana","date":"2026-08-14","genre":"Experimental, Soul, Dream Pop","source":"NPR Music · Melhores álbuns de 2026","source_url":"https://www.kuow.org/npr-news/2026-12-07/npr-musics-26-best-albums-of-2026","label":"Mexican Summer","spotify":"https://open.spotify.com/album/6jqiV5zozY66Gaw6YiFW2g","tidal":"https://tidal.com/album/524034707","cover_alt":"https://coverartarchive.org/release/cc9d8c3c-e439-45d9-a79a-f12c9a1e1550/front-500"},
+    {"mbid":"8897af6d-f344-4ad4-af70-83cb425d8397","artist":"Fontaines D.C.","title":"Dopamine Chamber","date":"2026-10-16","genre":"Alternative Rock, Post-punk","source":"NPR Music · Melhores álbuns de 2026","source_url":"https://www.kuow.org/npr-news/2026-12-07/npr-musics-26-best-albums-of-2026","label":"XL Recordings","spotify":"https://open.spotify.com/album/0JICUfSKOdGqzE9FJSrNci","tidal":"https://tidal.com/album/563963539","cover_alt":"https://coverartarchive.org/release/532d9b99-48a8-45af-8552-5f697fe5e8dd/front-500"},
+    {"mbid":"15010f36-5433-4a29-9b68-26c13fb4c7ec","artist":"Charli xcx","title":"Music, Fashion, Film","date":"2026-07-24","genre":"Art Pop, Rock","source":"Pitchfork · Best New Album","source_url":"https://pitchfork.com/reviews/charli-xcx-music-fashion-film/","label":"Atlantic"},
+    {"mbid":"02d21f9c-8cbe-4f7d-8194-b4b903ba23a9","artist":"Nia Archives","title":"Emotional Junglist","date":"2026-07-17","genre":"Drum and Bass, Eletrónica","source":"The Guardian · Melhores álbuns de 2026","source_url":"https://www.theguardian.com/music/ng-interactive/2026/dec/07/50-best-albums-of-2026","label":"HIJINXX / Island"},
+    {"id":"needle-westside-cowboy-it-goes-on","artist":"Westside Cowboy","title":"It Goes On","date":"2026-08-21","genre":"Indie Rock, Americana","source":"NPR Music · Melhores álbuns de 2026","source_url":"https://www.kuow.org/npr-news/2026-12-07/npr-musics-26-best-albums-of-2026","metadata_source":"https://shop.westsidecowboy.com/products/it-goes-on-cd","cover":"https://coverartarchive.org/release/8410ee0b-9b1a-4fc0-abb4-47e4604d527a/front-500","label":"Island","producers":"Loren Humphrey"},
+    {"mbid":"70f8bf0b-3d10-443a-9e80-7a34a2012dc2","artist":"Shygirl","title":"SWALLOW!","date":"2026-11-06","genre":"Eletrónica, Art Pop","source":"The Guardian · Melhores álbuns de 2026","source_url":"https://www.theguardian.com/music/ng-interactive/2026/dec/07/50-best-albums-of-2026","label":"Because Music"}
+  ]
+}

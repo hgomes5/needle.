@@ -1,4 +1,4 @@
-const CACHE='needle-v0.2.13',ART='needle-art-v1';const SHELL=['./','./index.html','./style.css?v=0.2.13','./app.js?v=0.2.13','./reveal-preview.js?v=0.2.13','./cover-motion.js?v=0.2.13','./wrapped-share.js?v=0.2.13','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon.svg'];
+const CACHE='needle-v0.3.0',ART='needle-art-v1';const SHELL=['./','./index.html','./style.css?v=0.3.0','./app.js?v=0.3.0','./reveal-preview.js?v=0.3.0','./cover-motion.js?v=0.3.0','./wrapped-share.js?v=0.3.0','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('needle-')&&k!==CACHE&&k!==ART).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET'||['audio','video'].includes(req.destination))return;const same=new URL(req.url).origin===self.location.origin;if(!same&&req.destination!=='image')return;

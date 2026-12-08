@@ -1,105 +1,116 @@
-"""Append-only public daily agenda; optional editorial RSS discovery; stdlib only."""
-import argparse,calendar,datetime as dt,hashlib,json,random,re,time,unicodedata,urllib.request,urllib.parse,xml.etree.ElementTree as ET
+"""Append-only public daily agenda, discovery and independent metadata enrichment."""
+import argparse, datetime as dt, json, os, random, time
+from collections import Counter
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from enrichment import curated, enrich as rich_enrich
-from classics import expand
-from nextgen import listening_note, plain
-PROFILE_CACHE={}
+from nextgen import listening_note
+from discovery import SourceClient, bootstrap, collect, cutoff, kind_for, key, norm, query_group, TARGET_CLASSIC, TARGET_RECENT
 ROOT=Path(__file__).resolve().parents[1]/'site/data'
-FEED='https://pitchfork.com/feed/reviews/best/albums/rss'
-UA='needle-daily/0.1 (public music discovery; GitHub Actions)'
+PROFILE_CACHE={}
+
 def read(name,default):
  p=ROOT/name;return json.loads(p.read_text()) if p.exists() else default
+
 def write(name,value):
- p=ROOT/name;tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n');tmp.replace(p)
-def fetch(url):
- with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':UA,'Accept':'application/json, application/xml, text/xml, */*'}),timeout=15) as r:return r.read()
-def mb(path,params):
- time.sleep(1.15);return json.loads(fetch('https://musicbrainz.org/ws/2/'+path+'?'+urllib.parse.urlencode(dict(params,fmt='json'))))
-def norm(s):return ''.join(c for c in unicodedata.normalize('NFKD',s.casefold()) if c.isalnum())
-def key(a):return norm(a['artist'])+'|'+norm(a['title'])
-def cutoff(day):
- m=day.month-6;y=day.year
- if m<=0:m+=12;y-=1
- return dt.date(y,m,min(day.day,calendar.monthrange(y,m)[1]))
+ ROOT.mkdir(parents=True,exist_ok=True);p=ROOT/name;tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n');tmp.replace(p)
+
 def eligible(a,day,kind):
- if a['kind']!=kind:return False
- if kind=='classic':return int(a['date'][:4])<day.year
- try:return cutoff(day)<=dt.date.fromisoformat(a['date'])<=day
- except ValueError:return False
-def group(artist,title):
- q='releasegroup:"'+title.replace('"','')+'" AND artist:"'+artist.replace('"','')+'"'
- for g in mb('release-group',{'query':q,'limit':8}).get('release-groups',[]):
-  credited=''.join(x.get('name',x.get('artist',{}).get('name',''))+x.get('joinphrase','') for x in g.get('artist-credit',[]))
-  if norm(g['title'])==norm(title) and norm(credited)==norm(artist) and g.get('primary-type')=='Album' and set(g.get('secondary-types',[]))<= {'Live'}:return g
- return None
-def enrich(a,g):
- # Cheap discovery first; deeper work is scheduled in a bounded queue.
- a['mbid']=g['id'];a.setdefault('type','Ao vivo' if 'Live' in g.get('secondary-types',[]) else 'Estúdio')
- a['cover']=a.get('cover') or f"https://coverartarchive.org/release-group/{g['id']}/front-500"
- a['metadata_source']=f"https://musicbrainz.org/release-group/{g['id']}"
-def discover(catalog,day):
- try:root=ET.fromstring(fetch(FEED))
- except Exception as e:print('RSS unavailable; preserving catalogue:',e);return
- known={key(a) for a in catalog};seen={a.get('mbid') for a in catalog if a.get('mbid')}
- for item in root.findall('.//item')[:25]:
-  title=(item.findtext('title') or '').strip();url=(item.findtext('link') or '').strip()
-  if not url.startswith('https://pitchfork.com/reviews/albums/') or ': ' not in title:continue
-  artist,name=title.split(': ',1);name=re.sub(r'\s+Album Review$','',name).strip()
-  if not artist or not name or norm(artist)+'|'+norm(name) in known:continue
-  try:
-   g=group(artist,name)
-   if not g or g['id'] in seen:continue
-   date=g.get('first-release-date','');a=dict(id=g['id'],artist=artist,title=name,date=date,kind='recent',genre='',source='Pitchfork · Best New Albums (RSS)',source_url=url,comment='Selecionado pela distinção editorial Best New Albums. Ouve o disco do início ao fim e repara na relação entre os arranjos e a sequência das faixas. Ainda sem comentário editorial individual.',comment_auto=True)
-   if not eligible(a,day,'recent'):continue
-   excerpt=' '.join(plain(item.findtext('description') or '').split()[:25])
-   if excerpt:a['review_excerpt']=excerpt
-   enrich(a,g);catalog.append(a);known.add(key(a));seen.add(g['id']);print('Added',artist,name)
-  except Exception as e:print('Skipped candidate:',title,e)
-def discover_classics(catalog,agenda,day):
- expand(catalog,day,mb,read,write,key,norm)
-def schedule(catalog,agenda,day,horizon=2):
- # A shuffled block of ten calendar days (7 recent, 3 classic), not a mutable browser draw.
+ # "kind" is recalculated from release date for new picks; existing agenda entries remain unchanged.
+ return kind_for(a,day)==kind
+
+def schedule(catalog,agenda,day,horizon=2,fallback=True):
  used={x['id'] for x in agenda.values()};start=dt.date(2026,11,30)
  for delta in range(horizon+1):
   d=day+dt.timedelta(days=delta);s=d.isoformat()
   if s in agenda:continue
   block,index=divmod((d-start).days,10);slots=['recent']*7+['classic']*3
-  random.Random('needle-slot-v1:'+str(block)).shuffle(slots);kind=slots[index]
-  pool=[a for a in catalog if a['id'] not in used and eligible(a,d,kind)]
-  if not pool: print('No unused',kind,'for',s);continue
+  random.Random('needle-slot-v1:'+str(block)).shuffle(slots);wanted=slots[index]
+  pool=[a for a in catalog if a['id'] not in used and eligible(a,d,wanted)]
+  actual=wanted
+  if not pool and fallback:
+   actual='classic' if wanted=='recent' else 'recent';pool=[a for a in catalog if a['id'] not in used and eligible(a,d,actual)]
+  if not pool:print('::warning::No unused album for',s,'requested',wanted);continue
+  # Never choose an album with unknown date/type; seed and import require original album or live type.
   pool.sort(key=lambda a:a['id']);pick=random.Random('needle-album-v1:'+s).choice(pool)
-  agenda[s]={'id':pick['id'],'kind':kind};used.add(pick['id'])
+  agenda[s]={'id':pick['id'],'kind':actual};used.add(pick['id'])
+  if actual!=wanted:
+   agenda[s]['requested_kind']=wanted;print('::warning::Quota fallback',s,wanted,'->',actual)
  return dict(sorted(agenda.items()))
-def main():
- p=argparse.ArgumentParser();p.add_argument('--offline',action='store_true');p.add_argument('--day');args=p.parse_args();day=dt.date.fromisoformat(args.day) if args.day else dt.datetime.now(ZoneInfo('Europe/Lisbon')).date()
- catalog=read('catalog.json',[]);agenda=read('agenda.json',{})
- curated(catalog)
- if not args.offline:
-  discover(catalog,day)
-  discover_classics(catalog,agenda,day)
- agenda=schedule(catalog,agenda,day)
- if not args.offline:
-  # Prioritize the revealed/scheduled albums, then progressively fill the rest.
-  priority={v['id']:d for d,v in sorted(agenda.items(),reverse=True)}
-  def order(a):
-   d=priority.get(a['id']); age=abs((dt.date.fromisoformat(d)-day).days) if d else 99999
-   return (0 if age<=3 else 1, 0 if not a.get('profile_v4') else 1, a.get('metadata_checked',''),age,a['id'])
-  queue=[a for a in catalog if not a.get('metadata_checked') or not a.get('spotify_v3_checked') or (not a.get('profile_v4') and a['metadata_checked']<day.isoformat()) or (not a.get('spotify') and a['metadata_checked']<= (day-dt.timedelta(days=7)).isoformat()) or a['metadata_checked']<= (day-dt.timedelta(days=30)).isoformat()]
-  for a in sorted(queue,key=order)[:6]:
-   try:
-    g=mb('release-group/'+a['mbid'],{'inc':'artist-credits+genres+url-rels'}) if a.get('mbid') else group(a['artist'],a['title'])
-    if g:
-     if not a.get('mbid'):g=mb('release-group/'+g['id'],{'inc':'artist-credits+genres+url-rels'})
-     rich_enrich(a,g,mb,fetch,PROFILE_CACHE)
-    listening_note(a)
-    a['metadata_checked']=day.isoformat();a['spotify_checked']=day.isoformat();a['spotify_v3_checked']=day.isoformat()
-   except Exception as e:print('Enrichment retry next run:',a['id'],e)
+
+def report_health(catalog,agenda,day,report):
+ available={a['id']:a for a in catalog};used={v['id'] for v in agenda.values()};counts=Counter();genres=Counter();excluded=Counter()
  for a in catalog:
-  if a.get('comment_mode')=='Nota editorial assistida por IA':
-   a['comment_auto']=True;a.pop('comment_source',None);listening_note(a)
-  elif a.get('comment_auto') and not a.get('comment_mode'):listening_note(a)
- curated(catalog)
- write('catalog.json',catalog);write('agenda.json',agenda)
+  kind=kind_for(a,day)
+  if kind:counts[kind]+=1
+  if a['id'] in used:excluded['reserved_or_past']+=1;continue
+  if not kind:excluded['uncertain_or_future_date']+=1;continue
+  counts['available_'+kind]+=1
+  if not a.get('genre'):excluded['missing_genre']+=1;continue
+  for g in set(x.strip() for x in a['genre'].split(',') if x.strip()):genres[g]+=1
+ missing=[(day+dt.timedelta(days=i)).isoformat() for i in range(3) if (day+dt.timedelta(days=i)).isoformat() not in agenda]
+ report.update(total=len(catalog),counts=dict(counts),genres=dict(sorted(genres.items())),excluded=dict(excluded),classified=sum(bool(a.get('genre')) for a in catalog),missing_days=missing,targets={'classic':TARGET_CLASSIC,'recent':TARGET_RECENT})
+ print('Discovery health:',json.dumps({k:v for k,v in report.items() if k not in ('sources','genres')},ensure_ascii=False),flush=True)
+ warnings=[]
+ if not report.get('added_online'):warnings.append('No online albums added this run (see source diagnostics).')
+ if counts['available_recent']<14:warnings.append('Low recent-album reserve (<14).')
+ if counts['available_classic']<14:warnings.append('Low historical reserve (<14).')
+ if missing:warnings.append('Missing public agenda dates: '+', '.join(missing))
+ report['warnings']=warnings
+ for w in warnings:print('::warning::'+w,flush=True)
+ path=os.getenv('GITHUB_STEP_SUMMARY')
+ if path:
+  with open(path,'a') as f:
+   f.write('## needle. — saúde do catálogo\n\n'+f'- Total: {len(catalog)}; novos da reserva: {report.get("added_seed",0)}; novos online: {report.get("added_online",0)}\n- Recentes disponíveis: {counts["available_recent"]}; históricos disponíveis: {counts["available_classic"]}\n- Classificados: {report["classified"]}/{len(catalog)}; géneros distintos disponíveis: {len(genres)}\n- Candidatos indexados: {report.get("indexed",0)}; pendentes: {report.get("pending_index",0)}\n')
+   for w in warnings:f.write('- ⚠ '+w+'\n')
+   f.write('\n### Fontes\n\n| Fonte | Estado | Candidatos / erro |\n|---|---|---|\n')
+   for r in report.get('sources',[])[:150]:f.write('| '+str(r['source']).replace('|','/')+' | '+r['status']+' | '+str(r.get('candidates',r.get('error',r.get('reason','')))).replace('|','/').replace('\n',' ')[:200]+' |\n')
+ return report
+
+def migrate(catalog,day):
+ n=0
+ for a in catalog:
+  k=kind_for(a,day)
+  if k and k!=a.get('kind'):a['kind']=k;n+=1
+ return n
+
+def enrich_queue(catalog,agenda,day,client,budget=6):
+ priority={v['id']:d for d,v in sorted(agenda.items(),reverse=True)}
+ def order(a):
+  d=priority.get(a['id']);age=abs((dt.date.fromisoformat(d)-day).days) if d else 99999
+  return (0 if age<=3 else 1,0 if not a.get('genre') else 1,0 if not a.get('metadata_checked') else 1,a.get('metadata_checked',''),age,a['id'])
+ def needs(a):
+  last=a.get('metadata_checked','');return not last or not a.get('genre') or not a.get('profile_v4') or (not a.get('spotify') and last<=(day-dt.timedelta(days=7)).isoformat()) or last<=(day-dt.timedelta(days=30)).isoformat()
+ for a in sorted([a for a in catalog if needs(a) and a.get('enrichment_attempt')!=day.isoformat()],key=order)[:budget]:
+  if 'musicbrainz.org' in client.blocked:break
+  a['enrichment_attempt']=day.isoformat()
+  try:
+   gid=a.get('mbid')
+   if not gid:
+    g=query_group(client,a);gid=g['id'] if g else None
+   if not gid:raise ValueError('release group not yet matched')
+   g=client.mb('release-group/'+gid,{'inc':'artist-credits+genres+url-rels'})
+   rich_enrich(a,g,client.mb,client.fetch,PROFILE_CACHE)
+   listening_note(a);a['metadata_checked']=day.isoformat();a['spotify_checked']=day.isoformat();a['spotify_v3_checked']=day.isoformat()
+  except Exception as e:print('::warning::Enrichment retry:',a['id'],e,flush=True)
+  write('catalog.json',catalog)
+ curated(catalog);write('catalog.json',catalog)
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--offline',action='store_true');p.add_argument('--day');p.add_argument('--phase',choices=['all','collect','enrich'],default='all');p.add_argument('--budget',type=int,default=180);args=p.parse_args();day=dt.date.fromisoformat(args.day) if args.day else dt.datetime.now(ZoneInfo('Europe/Lisbon')).date()
+ catalog=read('catalog.json',[]);agenda=read('agenda.json',{});client=SourceClient()
+ if args.phase in ('all','collect'):
+  curated(catalog);report={'date':day.isoformat(),'added_seed':bootstrap(catalog,day),'added_online':0,'sources':[]}
+  report['reclassified']=migrate(catalog,day)
+  # Persist immediately, even when every network source fails.
+  write('catalog.json',catalog)
+  if not args.offline:
+   state=read('classic-index.json',{'sources':{},'done':[]})
+   def checkpoint(s):
+    write('catalog.json',catalog);write('classic-index.json',s)
+   try:collect(catalog,day,client,state,report,checkpoint,budget=max(0,min(args.budget,350)))
+   except Exception as e:print('::warning::Discovery interrupted; retaining partial imports:',e);report['sources'].append({'source':'Discovery','status':'error','error':str(e)})
+  agenda=schedule(catalog,agenda,day);write('catalog.json',catalog);write('agenda.json',agenda)
+  report['requests']=dict(client.requests);write('discovery-health.json',report_health(catalog,agenda,day,report))
+ if args.phase in ('all','enrich') and not args.offline:enrich_queue(catalog,agenda,day,client)
 if __name__=='__main__':main()
