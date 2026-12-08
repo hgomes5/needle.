@@ -1,0 +1,360 @@
+{
+  "date": "2026-12-08",
+  "added_seed": 20,
+  "added_online": 131,
+  "sources": [
+    {
+      "source": "Pitchfork · Best New Albums",
+      "status": "empty_or_unparsed",
+      "candidates": 0
+    },
+    {
+      "source": "Stereogum · Album of the Week",
+      "status": "empty_or_unparsed",
+      "candidates": 0
+    },
+    {
+      "source": "Pitchfork · Best New Album",
+      "status": "ok",
+      "candidates": 1074,
+      "method": "json"
+    },
+    {
+      "source": "1001 Albums You Must Hear Before You Die (2021)",
+      "status": "ok",
+      "candidates": 10,
+      "method": "json"
+    },
+    {
+      "source": "Vice · 100 Best Albums of the 2010s",
+      "status": "ok",
+      "candidates": 102,
+      "method": "json"
+    },
+    {
+      "source": "Rolling Stone · Best Albums of 2025",
+      "status": "ok",
+      "candidates": 100,
+      "method": "json"
+    },
+    {
+      "source": "1001 Albums You Must Hear Before You Die (2005)",
+      "status": "ok",
+      "candidates": 1000,
+      "method": "json"
+    },
+    {
+      "source": "Pitchfork · 100 Best Rap Albums",
+      "status": "ok",
+      "candidates": 100,
+      "method": "json"
+    },
+    {
+      "source": "Pitchfork · 150 Best Albums of the 1990s",
+      "status": "ok",
+      "candidates": 150,
+      "method": "json"
+    },
+    {
+      "source": "Rolling Stone · Best Albums of the Eighties",
+      "status": "ok",
+      "candidates": 100,
+      "method": "json"
+    },
+    {
+      "source": "Rolling Stone · 500 Greatest Albums (2012)",
+      "status": "ok",
+      "candidates": 501,
+      "method": "json"
+    },
+    {
+      "source": "Pitchfork · 50 Best Albums of 2020",
+      "status": "ok",
+      "candidates": 50,
+      "method": "json"
+    },
+    {
+      "source": "FACT · 100 Best Albums of the 2000s",
+      "status": "ok",
+      "candidates": 100,
+      "method": "json"
+    },
+    {
+      "source": "NME · Greatest Albums of the 2010s",
+      "status": "ok",
+      "candidates": 100,
+      "method": "json"
+    },
+    {
+      "source": "Metal Hammer · Best Albums of 2022",
+      "status": "ok",
+      "candidates": 50,
+      "method": "json"
+    },
+    {
+      "source": "Pitchfork · 50 Best Albums of 2021",
+      "status": "ok",
+      "candidates": 51,
+      "method": "json"
+    },
+    {
+      "source": "Rolling Stone · 500 Greatest Albums (2023)",
+      "status": "ok",
+      "candidates": 500,
+      "method": "json"
+    },
+    {
+      "source": "Billboard · 100 Greatest Albums of the 2010s",
+      "status": "ok",
+      "candidates": 100,
+      "method": "json"
+    },
+    {
+      "source": "Uncut · 500 Greatest Albums of the 1990s",
+      "status": "ok",
+      "candidates": 80,
+      "method": "json"
+    },
+    {
+      "source": "Apple Music · 100 Best Albums",
+      "status": "ok",
+      "candidates": 100,
+      "method": "json"
+    },
+    {
+      "source": "Rolling Stone · 100 Best Albums of the 2000s",
+      "status": "ok",
+      "candidates": 100,
+      "method": "json"
+    },
+    {
+      "source": "Pitchfork · 100 Best Albums of the 2020s So Far",
+      "status": "ok",
+      "candidates": 100,
+      "method": "json"
+    },
+    {
+      "source": "Stereogum · 100 Best Albums of the 2010s",
+      "status": "ok",
+      "candidates": 100,
+      "method": "json"
+    },
+    {
+      "source": "Rolling Stone · 500 Greatest Albums (2003)",
+      "status": "ok",
+      "candidates": 501,
+      "method": "json"
+    },
+    {
+      "source": "Pitchfork · 200 Best Albums of the 2010s",
+      "status": "ok",
+      "candidates": 200,
+      "method": "json"
+    },
+    {
+      "source": "Pitchfork · 200 Best Albums of the 1960s",
+      "status": "ok",
+      "candidates": 200,
+      "method": "json"
+    },
+    {
+      "source": "Pitchfork · 100 Best Albums of the 1970s",
+      "status": "ok",
+      "candidates": 100,
+      "method": "json"
+    },
+    {
+      "source": "Metal Hammer · Best Albums of 2023",
+      "status": "ok",
+      "candidates": 50,
+      "method": "json"
+    },
+    {
+      "source": "MusicBrainz · batch",
+      "status": "error",
+      "error": "HTTP Error 503: Service Temporarily Unavailable"
+    }
+  ],
+  "reclassified": 0,
+  "indexed": 3160,
+  "pending_index": 2993,
+  "pending_feed": 0,
+  "requests": {
+    "pitchfork.com": 1,
+    "stereogum.com": 1,
+    "musicbrainz.org": 155
+  },
+  "total": 165,
+  "counts": {
+    "recent": 29,
+    "classic": 136,
+    "available_classic": 132,
+    "available_recent": 22
+  },
+  "genres": {
+    "Afrobeat": 1,
+    "Alternative R&B": 1,
+    "Alternative Rock": 2,
+    "Americana": 1,
+    "Art Pop": 2,
+    "Baroque Pop": 1,
+    "Dream Pop": 1,
+    "Drum and Bass": 1,
+    "Eletrónica": 3,
+    "Experimental": 1,
+    "Folk Rock": 1,
+    "Free Jazz": 1,
+    "Funk": 3,
+    "Grunge": 1,
+    "Hip-hop": 1,
+    "Hip-hop / soul": 1,
+    "Indie Rock": 2,
+    "Jazz": 1,
+    "Pop": 2,
+    "Pop Rock": 3,
+    "Post-punk": 1,
+    "Rock": 2,
+    "Singer-songwriter": 2,
+    "Soft Rock": 1,
+    "Soul": 4,
+    "Soul ao vivo": 1,
+    "Thrash Metal": 1,
+    "abstract hip hop": 5,
+    "alternative country": 3,
+    "alternative hip hop": 1,
+    "alternative pop": 1,
+    "alternative r&b": 3,
+    "alternative rock": 2,
+    "ambient": 8,
+    "ambient pop": 2,
+    "american primitive guitar": 1,
+    "americana": 4,
+    "art pop": 3,
+    "art punk": 2,
+    "art rock": 3,
+    "atmospheric black metal": 1,
+    "atmospheric sludge metal": 3,
+    "avant-folk": 2,
+    "avant-garde": 1,
+    "avant-garde jazz": 1,
+    "avant-garde metal": 1,
+    "baroque pop": 1,
+    "bedroom pop": 1,
+    "blues": 1,
+    "blues rock": 1,
+    "boom bap": 1,
+    "chamber folk": 3,
+    "chamber pop": 1,
+    "chicago drill": 1,
+    "choral symphony": 1,
+    "classical crossover": 1,
+    "cloud rap": 1,
+    "club": 1,
+    "contemporary folk": 2,
+    "contemporary r&b": 2,
+    "country": 5,
+    "country rock": 1,
+    "dance-pop": 5,
+    "dance-punk": 1,
+    "death metal": 1,
+    "deconstructed club": 1,
+    "deep house": 1,
+    "desert blues": 1,
+    "dirty south": 1,
+    "drone": 3,
+    "drone metal": 1,
+    "dub": 2,
+    "east coast hip hop": 1,
+    "ebm": 1,
+    "edm": 3,
+    "electro house": 1,
+    "electro-industrial": 1,
+    "electroacoustic": 1,
+    "electroclash": 1,
+    "electronic": 16,
+    "electropop": 4,
+    "emo": 1,
+    "experimental": 5,
+    "experimental hip hop": 1,
+    "experimental rock": 4,
+    "folk": 11,
+    "folk rock": 1,
+    "freak folk": 1,
+    "free improvisation": 1,
+    "funk rock": 1,
+    "gangsta rap": 2,
+    "garage rock": 1,
+    "ghazal": 1,
+    "glitch": 1,
+    "grime": 1,
+    "hardcore hip hop": 2,
+    "hauntology": 1,
+    "hip hop": 7,
+    "holy minimalism": 1,
+    "house": 3,
+    "hypnagogic pop": 3,
+    "idm": 2,
+    "indie folk": 5,
+    "indie pop": 3,
+    "indie rock": 14,
+    "industrial": 1,
+    "industrial rock": 1,
+    "instrumental": 2,
+    "jazz": 3,
+    "jazz fusion": 3,
+    "jerk": 1,
+    "latin pop": 1,
+    "metal": 3,
+    "midwest emo": 1,
+    "minimal drum and bass": 1,
+    "neo soul": 2,
+    "neo-psychedelia": 4,
+    "new age": 1,
+    "new wave": 1,
+    "no wave": 1,
+    "noise pop": 2,
+    "noise rock": 2,
+    "nu jazz": 1,
+    "plena": 1,
+    "pop": 5,
+    "pop rap": 3,
+    "pop rock": 1,
+    "post-punk": 3,
+    "post-rock": 3,
+    "progressive electronic": 1,
+    "progressive metal": 1,
+    "progressive soul": 1,
+    "psychedelic pop": 2,
+    "psychedelic rock": 1,
+    "punk": 1,
+    "r&b": 2,
+    "rage": 2,
+    "reggaeton": 1,
+    "rock": 11,
+    "salsa": 1,
+    "shoegaze": 2,
+    "singer-songwriter": 10,
+    "slacker rock": 2,
+    "sludge metal": 1,
+    "soft rock": 1,
+    "soul": 1,
+    "techno": 3,
+    "trap": 5,
+    "twee pop": 1,
+    "uk garage": 1,
+    "underground hip hop": 3,
+    "west coast hip hop": 1,
+    "world fusion": 1
+  },
+  "excluded": {
+    "reserved_or_past": 11,
+    "missing_genre": 16
+  },
+  "classified": 149,
+  "missing_days": [],
+  "targets": {
+    "classic": 3000,
+    "recent": 500
+  },
+  "warnings": []
+}
