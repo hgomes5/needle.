@@ -33,7 +33,9 @@ jobs:
       - name: Enriquecer créditos e capas dos álbuns prioritários
         continue-on-error: true
         timeout-minutes: 12
-        run: python -u scripts/update.py --phase enrich
+        run: |
+          sleep 3
+          python -u scripts/update.py --phase enrich
       - name: Guardar agenda e catálogo no repositório
         run: |
           git config user.name 'needle[bot]'
