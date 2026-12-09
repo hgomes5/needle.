@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "added_seed": 0,
-  "added_online": 2,
+  "added_online": 0,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -41,18 +41,8 @@
       "filtered": 20
     },
     {
-      "source": "Pitchfork · Best New Albums",
-      "status": "unmatched",
-      "headline": "On Tha Run"
-    },
-    {
-      "source": "Pitchfork · Best New Albums",
-      "status": "unmatched",
-      "headline": "cantu of the sower EP"
-    },
-    {
-      "source": "MusicBrainz · batch",
-      "status": "error",
+      "source": "Stereogum · Album of the Week",
+      "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
     {
@@ -62,13 +52,11 @@
     }
   ],
   "reclassified": 0,
-  "added_online_by_kind": {
-    "recent": 2
-  },
+  "added_online_by_kind": {},
   "genres_repaired": 0,
   "indexed": 3160,
   "pending_index": 2663,
-  "pending_feed": 63,
+  "pending_feed": 72,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -79,11 +67,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 16,
-    "recent_albums": 1
+    "recent_feeds": 5
   },
   "http_failures": {
-    "musicbrainz.org": 5
+    "musicbrainz.org": 4
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -93,8 +80,7 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 17,
-    "query.wikidata.org": 1
+    "musicbrainz.org": 5
   },
   "total": 499,
   "counts": {
@@ -333,6 +319,8 @@
     "recent": 500
   },
   "warnings": [
-    "Low recent-album reserve (<42; about 60 days at 70%)."
+    "No online albums added this run (see source diagnostics).",
+    "Low recent-album reserve (<42; about 60 days at 70%).",
+    "No new recent albums collected this run."
   ]
 }
