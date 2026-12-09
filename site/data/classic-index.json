@@ -12502,16 +12502,6 @@
       "published": "2026-11-25",
       "last_attempt": "2026-12-08"
     },
-    "url:https://pitchfork.com/reviews/albums/atlas-sound-thanatos": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/atlas-sound-thanatos/",
-      "headline": "Thanatos",
-      "host": "pitchfork.com",
-      "title": "Thanatos",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-11-23"
-    },
     "url:https://pitchfork.com/reviews/albums/fine-jazz-dreams": {
       "source": "Pitchfork · Best New Albums",
       "source_url": "https://pitchfork.com/reviews/albums/fine-jazz-dreams/",
@@ -12542,24 +12532,6 @@
       "published": "2026-12-01",
       "last_attempt": "2026-12-09"
     },
-    "url:https://stereogum.com/2520760/album-of-the-week-stars-revenge-stars-revenge-ii/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2520760/album-of-the-week-stars-revenge-stars-revenge-ii/reviews/album-of-the-week/",
-      "headline": "Star’s Revenge Star’s Revenge II",
-      "host": "stereogum.com",
-      "title": "Star’s Revenge Star’s Revenge II",
-      "artist": "",
-      "published": "2026-11-24"
-    },
-    "url:https://stereogum.com/2518002/album-of-the-week-danz-cm-the-interdimensional-extraterrestrial-time-travelers-society/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2518002/album-of-the-week-danz-cm-the-interdimensional-extraterrestrial-time-travelers-society/reviews/album-of-the-week/",
-      "headline": "Danz CM The Interdimensional Extraterrestrial Time Travelers Society",
-      "host": "stereogum.com",
-      "title": "Danz CM The Interdimensional Extraterrestrial Time Travelers Society",
-      "artist": "",
-      "published": "2026-11-17"
-    },
     "url:https://stereogum.com/2517187/album-of-the-week-krill-secret-language/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2517187/album-of-the-week-krill-secret-language/reviews/album-of-the-week/",
@@ -12567,7 +12539,8 @@
       "host": "stereogum.com",
       "title": "Krill Secret Language",
       "artist": "",
-      "published": "2026-11-10"
+      "published": "2026-11-10",
+      "last_attempt": "2026-12-09"
     },
     "url:https://stereogum.com/2516368/album-of-the-week-willi-carlisle-the-universal-bubba/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
@@ -12586,6 +12559,16 @@
       "title": "DIIV ZIRP!",
       "artist": "",
       "published": "2026-10-27"
+    },
+    "penpals|penp4ls": {
+      "source": "Bandcamp Daily · Album of the Day",
+      "source_url": "https://daily.bandcamp.com/album-of-the-day/penpals-penp4ls-review",
+      "headline": "PENPALS, “PENP4LS”",
+      "host": "daily.bandcamp.com",
+      "artist": "PENPALS",
+      "title": "PENP4LS",
+      "published": "2026-12-09",
+      "last_attempt": "2026-12-09"
     }
   },
   "rejected": {

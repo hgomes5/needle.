@@ -27,7 +27,7 @@
     {
       "source": "Bandcamp Daily · Album of the Day",
       "status": "ok",
-      "candidates": 13,
+      "candidates": 14,
       "entries": 38,
       "unparsed": 0,
       "filtered": 0
@@ -39,6 +39,11 @@
       "entries": 20,
       "unparsed": 0,
       "filtered": 20
+    },
+    {
+      "source": "Bandcamp Daily · Album of the Day",
+      "status": "unmatched",
+      "headline": "PENPALS, “PENP4LS”"
     },
     {
       "source": "Stereogum · Album of the Week",
@@ -56,7 +61,7 @@
   "genres_repaired": 0,
   "indexed": 3160,
   "pending_index": 2663,
-  "pending_feed": 72,
+  "pending_feed": 70,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,7 +72,7 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 5
+    "recent_feeds": 9
   },
   "http_failures": {
     "musicbrainz.org": 4
@@ -80,7 +85,7 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 5
+    "musicbrainz.org": 9
   },
   "total": 499,
   "counts": {
