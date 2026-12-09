@@ -11412,6 +11412,7 @@
   },
   "done": [
     "00456e95-4609-47a4-b5c8-772ee0728433",
+    "0053519b-1604-42b6-b744-37ea4923a553",
     "02926e8c-e861-4c8a-9060-0d5dd401d568",
     "02c033c9-f660-48cb-9927-531a02a6bd9a",
     "03961b3f-23aa-4331-91dc-5598a3f3b0e6",
@@ -11587,6 +11588,7 @@
     "62cc7255-7e38-4214-badc-ce418a805414",
     "636bc236-13ec-4c2f-b9f7-54a64a2a3414",
     "63bb47be-dcfb-4db1-b28a-a4d819044491",
+    "65a9e1ab-63dc-45e0-8813-7eccd9ef39ce",
     "65c2b18c-453b-4251-9899-3ee88176eeea",
     "66155ffb-b5ee-4320-9a4f-8d8659163460",
     "668db76f-6d20-40fd-a719-f9e7d2d95192",
@@ -11610,6 +11612,7 @@
     "6c2b5cf7-8897-4cf2-be53-b9301932dd27",
     "6dad7139-7cd5-41bc-b7fc-6bf20fc1155a",
     "6dcdf820-c5c5-4f30-97fb-f4eee66a74f4",
+    "6dfe5e50-9339-44f7-b147-3f9f6f8cace2",
     "6ee668b0-8d9b-490b-bdf2-1c68cf197891",
     "6f46d5e4-1e46-4480-b120-d04b37145f7f",
     "6f6b2682-b458-4560-9fa9-73a6b6302e32",
@@ -11708,6 +11711,7 @@
     "a133c1a6-3d47-4aaa-aab6-63314e5fa048",
     "a17be10e-9a70-4f77-b264-5b68486c26aa",
     "a23791fe-603b-48ae-aebb-3991886a2b6e",
+    "a240c522-0cb8-4a81-b099-4f32849eb6f4",
     "a281b8b4-24d8-4746-81fd-6214b1eb8704",
     "a2d10e26-9e34-45b7-a47d-3f439dcb6291",
     "a32980ce-a8cd-4472-9e3c-0101236f21a1",
@@ -11927,7 +11931,8 @@
       "title": "On Tha Run",
       "artist": "",
       "title_only": true,
-      "published": "2026-11-04"
+      "published": "2026-11-04",
+      "last_attempt": "2026-12-09"
     },
     "url:https://pitchfork.com/reviews/albums/heavensouls-cantu-of-the-sower-ep": {
       "source": "Pitchfork · Best New Albums",
@@ -11937,27 +11942,8 @@
       "title": "cantu of the sower EP",
       "artist": "",
       "title_only": true,
-      "published": "2026-10-26"
-    },
-    "url:https://pitchfork.com/reviews/albums/fine-jazz-dreams": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/fine-jazz-dreams/",
-      "headline": "Jazz dreams",
-      "host": "pitchfork.com",
-      "title": "Jazz dreams",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-10-23"
-    },
-    "url:https://pitchfork.com/reviews/albums/alchemical-sisters-alchemical-sisters": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/alchemical-sisters-alchemical-sisters/",
-      "headline": "Alchemical Sisters",
-      "host": "pitchfork.com",
-      "title": "Alchemical Sisters",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-10-22"
+      "published": "2026-10-26",
+      "last_attempt": "2026-12-09"
     },
     "url:https://pitchfork.com/reviews/albums/worldpeace-dmt-stick-around-for-tea": {
       "source": "Pitchfork · Best New Albums",
@@ -12198,33 +12184,6 @@
       "artist": "",
       "title_only": true,
       "published": "2026-04-23"
-    },
-    "url:https://stereogum.com/2517187/album-of-the-week-krill-secret-language/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2517187/album-of-the-week-krill-secret-language/reviews/album-of-the-week/",
-      "headline": "Krill Secret Language",
-      "host": "stereogum.com",
-      "title": "Krill Secret Language",
-      "artist": "",
-      "published": "2026-11-10"
-    },
-    "url:https://stereogum.com/2516368/album-of-the-week-willi-carlisle-the-universal-bubba/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2516368/album-of-the-week-willi-carlisle-the-universal-bubba/reviews/album-of-the-week/",
-      "headline": "Willi Carlisle The Universal Bubba",
-      "host": "stereogum.com",
-      "title": "Willi Carlisle The Universal Bubba",
-      "artist": "",
-      "published": "2026-11-03"
-    },
-    "url:https://stereogum.com/2515261/album-of-the-week-diiv-zirp/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2515261/album-of-the-week-diiv-zirp/reviews/album-of-the-week/",
-      "headline": "DIIV ZIRP!",
-      "host": "stereogum.com",
-      "title": "DIIV ZIRP!",
-      "artist": "",
-      "published": "2026-10-27"
     },
     "url:https://stereogum.com/2515021/album-of-the-week-josh-johnson-animative/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
