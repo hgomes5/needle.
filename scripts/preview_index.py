@@ -1,80 +1,98 @@
-"""Resolve promotional first-track URLs, never download or cache audio.
-The static index stores only track metadata and HTTPS links, for user-gesture playback.
+"""Index explicitly authorized first-track reveal audio; no audio downloads.
+Optional Jamendo matching (requires app-specific approved client ID and CC BY/CC0).
 """
-import argparse, datetime as dt, json, re, time, unicodedata, urllib.request, urllib.parse
+import argparse, datetime as dt, json, os, re, time, unicodedata, urllib.request, urllib.parse, urllib.error
 from pathlib import Path
 from zoneinfo import ZoneInfo
-
 BASE=Path(__file__).resolve().parents[1]/'site'/'data'
 
 def norm(value):
     return ''.join(c for c in unicodedata.normalize('NFKD',str(value or '')).lower() if c.isalnum())
-def same(x,y): return bool(norm(x)) and norm(x)==norm(y)
-def valid_url(value,store=False):
+def same(a,b): return bool(norm(a)) and norm(a)==norm(b)
+def url(value):
     try:
-        u=urllib.parse.urlsplit(value or '');h=u.hostname or ''
-        if u.scheme!='https' or u.username or u.password or u.port: return False
-        if store: return h in ('music.apple.com','itunes.apple.com') and '/album/' in u.path
-        return any(h==s or h.endswith('.'+s) for s in ('itunes.apple.com','mzstatic.com'))
-    except (ValueError,TypeError): return False
+        u=urllib.parse.urlsplit(value or '')
+        return value if u.scheme=='https' and u.hostname and not (u.username or u.password or u.port) else None
+    except (ValueError,TypeError):return None
+def license_url(value):
+    if not isinstance(value,str):return None
+    value=value.replace('http://creativecommons.org/','https://creativecommons.org/',1)
+    return value if re.fullmatch(r'https://creativecommons\.org/(?:licenses/by/[1-4]\.0|publicdomain/zero/1\.0)/?',value) else None
 
-def candidates(a,rows):
-    y=str(a.get('date',''))[:4];count=str(a.get('track_count',''))
-    return sorted((r for r in rows if r.get('wrapperType')=='collection' and r.get('collectionType')=='Album' and same(r.get('collectionName'),a['title']) and same(r.get('artistName'),a['artist']) and type(r.get('collectionId')) is int and r['collectionId']>0),key=lambda r:4*(str(r.get('releaseDate',''))[:4]==y)+2*(bool(count) and str(r.get('trackCount',''))==count),reverse=True)
-
-def first_track(a,c,rows):
+def valid(a,r):
+    if not isinstance(r,dict) or not same(a.get('title'),r.get('album')) or not same(a.get('artist'),r.get('artist')):return None
+    if r.get('disc')!=1 or r.get('track')!=1 or r.get('starts_at')!=0 or not all(r.get(k) for k in ('title','credit','provider')):return None
+    if not same(str(a.get('date',''))[:4],str(r.get('release_year',''))):return None
     sample=(a.get('sample_tracks') or [None])[0]
-    for r in rows:
-        if r.get('wrapperType')!='track' or r.get('kind')!='song' or r.get('collectionId')!=c['collectionId'] or r.get('discNumber')!=1 or r.get('trackNumber')!=1 or not same(r.get('collectionName'),a['title']) or (sample and not same(r.get('trackName'),sample)): continue
-        url=r.get('previewUrl');store=r.get('trackViewUrl')
-        if not valid_url(store,True): store=c.get('collectionViewUrl')
-        if valid_url(url) and valid_url(store,True): return {'url':url,'store':store,'title':r.get('trackName') or 'Faixa 1','album':a['title'],'artist':a['artist']}
-    return None
+    if sample and not same(sample,r.get('title')):return None
+    if not url(r.get('url')) or not url(r.get('source')):return None
+    lic=license_url(r.get('license_url'))
+    if not lic and not (r.get('permission')=='audiovisual' and url(r.get('permission_url'))):return None
+    if r.get('provider')=='Jamendo':
+        if not lic or not (urllib.parse.urlsplit(r['url']).hostname or '').endswith('.jamendo.com') or not r['source'].startswith('https://www.jamendo.com/track/'):return None
+    return dict(r,license_url=lic or r.get('permission_url'))
 
-class Client:
-    def __init__(self): self.last=0;self.requests=0
-    def get(self,path,**params):
-        if self.requests>=35: raise RuntimeError('limite de pedidos desta execução')
-        time.sleep(max(0,3.3-(time.monotonic()-self.last)))
-        self.last=time.monotonic();self.requests+=1
-        url='https://itunes.apple.com/'+path+'?'+urllib.parse.urlencode(dict(params,country='PT'))
-        req=urllib.request.Request(url,headers={'User-Agent':'needle/0.3.2 (album discovery; promotional metadata)','Accept':'application/json'})
-        with urllib.request.urlopen(req,timeout=8) as response: data=json.load(response)
-        if not isinstance(data.get('results'),list): raise ValueError('resposta sem resultados válidos')
-        return data['results']
+def jamendo_match(a,rows,today):
+    # Match exact album/artist/year and confirmed first-track name. Never substitute a similar song.
+    sample=(a.get('sample_tracks') or [None])[0]
+    if not sample:return None
+    matches=[]
+    for album in rows:
+        if not same(album.get('name'),a.get('title')) or not same(album.get('artist_name'),a.get('artist')) or str(album.get('releasedate',''))[:4]!=str(a.get('date',''))[:4]:continue
+        tracks=album.get('tracks') or []
+        if str(a.get('track_count','')).isdigit() and len(tracks)!=int(a['track_count']):continue
+        first=[t for t in tracks if str(t.get('position'))=='1']
+        if len(first)!=1:continue
+        t=first[0];tid=str(t.get('id',''))
+        if not tid.isdigit() or not same(t.get('name'),sample):continue
+        r=valid(a,{'album':a['title'],'artist':a['artist'],'release_year':str(a['date'])[:4],'title':t['name'],'track':1,'disc':1,'starts_at':0,'credit':a['artist'],'provider':'Jamendo','url':t.get('audio'),'source':'https://www.jamendo.com/track/'+tid,'license_url':t.get('license_ccurl'),'checked':today})
+        if r:matches.append(r)
+    # A duplicate/ambiguous edition is not a verified match.
+    return matches[0] if len(matches)==1 else None
 
-def resolve(a,client):
-    for c in candidates(a,client.get('search',term=a['artist']+' '+a['title'],media='music',entity='album',limit=50))[:3]:
-        result=first_track(a,c,client.get('lookup',id=c['collectionId'],entity='song',limit=200))
-        if result:return result
-    return None
+def jamendo(a,client_id):
+    query=urllib.parse.urlencode({'client_id':client_id,'format':'json','artist_name':a['artist'],'limit':50,'type':'album','audioformat':'mp31'})
+    req=urllib.request.Request('https://api.jamendo.com/v3.0/albums/tracks/?'+query,headers={'User-Agent':'needle/0.3.3 (music discovery)'} )
+    with urllib.request.urlopen(req,timeout=12) as res: result=json.load(res)
+    if result.get('headers',{}).get('status')!='success':raise ValueError('Jamendo: resposta sem sucesso')
+    return result.get('results') or []
+
+def read_json(path,default):
+    try:return json.loads(path.read_text())
+    except (OSError,ValueError):return default
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--budget',type=int,default=10);args=p.parse_args()
-    today=dt.datetime.now(ZoneInfo('Europe/Lisbon')).date();catalog=json.loads((BASE/'catalog.json').read_text());agenda=json.loads((BASE/'agenda.json').read_text());path=BASE/'preview-index.json'
-    try:index=json.loads(path.read_text())
-    except (OSError,ValueError):index={}
-    if not isinstance(index,dict):index={}
-    by_id={a['id']:a for a in catalog};priority=[v['id'] for d,v in sorted(agenda.items()) if d>=today.isoformat()][:7]
-    # Upcoming universal editions first, then eligible genre candidates, oldest checked first.
-    remaining=sorted((a['id'] for a in catalog if a.get('genre') and a['id'] not in priority),key=lambda i:(index.get(i,{}).get('checked',''),by_id[i].get('kind')!='recent',i))
-    index={i:v for i,v in index.items() if i in by_id and isinstance(v,dict)};client=Client();processed=added=0
-    for i in dict.fromkeys(priority+remaining):
-        if processed>=max(0,args.budget):break
-        a=by_id.get(i)
-        if not a:continue
-        old=index.get(i,{})
-        try:age=(today-dt.date.fromisoformat(old.get('checked',''))).days
-        except (ValueError,TypeError):age=999
-        if same(old.get('album'),a['title']) and same(old.get('artist'),a['artist']) and 0<=age<(7 if old.get('url') else 2):continue
-        processed+=1
-        try:
-            r=resolve(a,client)
-            if r: index[i]=dict(r,checked=today.isoformat());added+=1
-            elif not old.get('url'):index[i]={'album':a['title'],'artist':a['artist'],'checked':today.isoformat()}
-            # Keep previous successful links in case a transient empty result occurs.
-            tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n');tmp.replace(path)
-        except Exception as e:
-            print('Preview index: pedido indisponível; dados existentes preservados:',str(e),flush=True);break
-    print(f'Preview index: {added} pré-escutas confirmadas; {processed} álbuns verificados; {client.requests} pedidos; {sum(bool(v.get("url")) for v in index.values())} links disponíveis.',flush=True)
+    today=dt.datetime.now(ZoneInfo('Europe/Lisbon')).date();now=today.isoformat();catalog=read_json(BASE/'catalog.json',[]);agenda=read_json(BASE/'agenda.json',{});path=BASE/'reveal-audio-index.json';state_path=BASE/'reveal-audio-state.json'
+    old=read_json(path,{});old=old if isinstance(old,dict) else {};state=read_json(state_path,{});state=state if isinstance(state,dict) else {};curated=read_json(BASE/'licensed-previews.json',{});curated=curated if isinstance(curated,dict) else {};by_id={a['id']:a for a in catalog};index={};client=os.getenv('JAMENDO_CLIENT_ID','').strip();added=0;attempts=0;errors=0;no_match=0
+    for i,a in by_id.items():
+        r=valid(a,a.get('reveal_preview')) or valid(a,curated.get(i));previous=valid(a,old.get(i))
+        if r:index[i]=r;continue
+        if previous and previous.get('provider')=='Jamendo' and client:
+            try:age=(today-dt.date.fromisoformat(previous.get('checked',''))).days
+            except (ValueError,TypeError):age=999
+            if 0<=age<7:index[i]=previous
+        # Old promotional URLs are deliberately not eligible for audiovisual reveal.
+    if client:
+        priority=[v['id'] for d,v in sorted(agenda.items()) if d>=now][:7]
+        order=list(dict.fromkeys(priority+sorted(by_id,key=lambda i:(by_id[i].get('kind')!='recent',state.get(i,''),i))))
+        for i in order:
+            if attempts>=max(0,args.budget) or errors>=2:break
+            a=by_id.get(i)
+            if not a or i in index or not (a.get('sample_tracks') or [None])[0]:continue
+            try:recent_check=(today-dt.date.fromisoformat(state.get(i,''))).days<7
+            except (TypeError,ValueError):recent_check=False
+            if recent_check:continue
+            attempts+=1
+            try:
+                r=jamendo_match(a,jamendo(a,client),now);state[i]=now
+                if r:index[i]=r;added+=1
+                else:no_match+=1
+            except (OSError,ValueError,TimeoutError) as e:
+                # Do not log request URLs (may contain the client ID).
+                errors+=1;print('Preview Jamendo: pedido indisponível:',type(e).__name__,flush=True)
+            time.sleep(2)
+    for dest,values in ((path,index),(state_path,{i:v for i,v in state.items() if i in by_id})):
+        tmp=dest.with_suffix('.tmp');tmp.write_text(json.dumps(values,ensure_ascii=False,indent=2)+'\n');tmp.replace(dest)
+    print(f'Preview index: {len(index)} primeiras faixas autorizadas; Jamendo={"ativo" if client else "não configurado"}; {added} novas; {attempts} pedidos; {no_match} sem correspondência; {errors} falhas.',flush=True)
 if __name__=='__main__':main()
