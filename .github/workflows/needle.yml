@@ -36,6 +36,10 @@ jobs:
         run: |
           sleep 3
           python -u scripts/update.py --phase enrich
+      - name: Preparar pré-escutas da primeira faixa (apenas ligações)
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python -u scripts/preview_index.py --budget 10
       - name: Guardar agenda e catálogo no repositório
         run: |
           git config user.name 'needle[bot]'
