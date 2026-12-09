@@ -24,20 +24,25 @@
     }
     return '';
   }
-  function bind(anchor,service,fallback,nav=globalThis.navigator,launch=uri=>globalThis.location.assign(uri)){
-    if(!anchor||!fallback||!isDesktop(nav))return false;
+  // The OS does not report whether an external protocol succeeded. A focus/visibility
+  // change cancels the heuristic web fallback rather than opening both players.
+  let pending=null;
+  function bind(anchor,service,nav=globalThis.navigator,env=globalThis){
+    if(!anchor||!isDesktop(nav))return false;
     const uri=nativeURI(service,anchor.href);
-    if(!uri)return false; // Leave the original web/search link in place.
+    if(!uri)return false;
+    const web=anchor.href;
     anchor.addEventListener('click',event=>{
       if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-      event.preventDefault();
-      // Do not guess whether the app opened from blur, timeout or visibility.
-      // The fallback is a real HTTPS anchor and requires an explicit click.
-      const web=fallback.querySelector('a');
-      web.href=anchor.href;
-      web.textContent='Abrir '+(service==='spotify'?'Spotify':'TIDAL')+' no navegador';
-      fallback.hidden=false;
-      try{launch(uri)}catch{ /* The web alternative remains available. */ }
+      event.preventDefault();pending?.();
+      const doc=env.document;let timer,active=true;
+      const cleanup=()=>{if(!active)return;active=false;env.clearTimeout(timer);env.removeEventListener('blur',cleanup);env.removeEventListener('pagehide',cleanup);doc.removeEventListener('visibilitychange',visibility);if(pending===cleanup)pending=null};
+      const visibility=()=>{if(doc.hidden)cleanup()};
+      const fallback=()=>{const should=active&&!doc.hidden&&doc.hasFocus();cleanup();if(should)env.location.assign(web)};
+      pending=cleanup;env.addEventListener('blur',cleanup);env.addEventListener('pagehide',cleanup);doc.addEventListener('visibilitychange',visibility);
+      // Stay on the current document so the external-protocol prompt originates from the user's click.
+      timer=env.setTimeout(fallback,4500);
+      try{env.location.assign(uri)}catch{fallback()}
     });
     return true;
   }

@@ -1,0 +1,13 @@
+# needle. v0.3.2 — Preview & Native Links Hotfix
+
+Atualização incremental sobre a v0.3.1. Substituir os ficheiros correspondentes, incluindo `.github/workflows/needle.yml`. Não substituir nem eliminar `site/data`.
+
+- Recupera o carregamento de `native-links.js` (retirado na v0.2.11). Spotify: `spotify:album:<id>`; TIDAL: `tidal://album/<id>` (experimental). O clique parte da página atual para permitir o pedido do browser. Se não houver mudança de foco, tenta o endereço web após 4,5 segundos; se houver mudança de foco, cancela essa tentativa. O navegador não comunica a instalação ou o sucesso da abertura, portanto este retorno é heurístico. Ctrl+clique (ou Cmd+clique) usa a ligação HTTPS normal. Os links móveis, incluindo a tentativa Mochy no Android, ficam intactos. Se não existe ID de álbum conhecido, mantém a pesquisa web.
+- Pré-escuta: o índice `site/data/preview-index.json` é gerado pelo GitHub Actions, com ligações e metadados (nunca ficheiros áudio). Prioridade às próximas edições universais; até 10 álbuns por execução, até 35 pedidos, respeitando o intervalo mínimo de 3,3 s. A etapa pode falhar sem impedir a publicação; resultados antigos são preservados. Álbuns fora do índice continuam a usar pesquisa no navegador (fetch e alternativa JSONP). O algoritmo privilegia data e número de faixas, mas não rejeita reedições por essas diferenças; exige artista e título iguais e disco 1/faixa 1, e verifica a primeira faixa conhecida no catálogo quando disponível. A pré-escuta é promocional (iTunes, Portugal), não necessariamente os primeiros 30 segundos reais da música. O áudio é reproduzido por streaming, com fade e limite de 30 segundos, quando disponível. Se o browser bloquear a reprodução depois de uma pesquisa assíncrona, fica disponível o pequeno botão de reprodução. Em iOS, o controlo programático do volume pode estar limitado.
+- Cache PWA renovada para 0.3.2. Não alterar sorteios, catálogo, histórico, favoritos, animações ou motor de descoberta 0.3.1.
+
+## Instalação
+Substituir os ficheiros do ZIP, executar uma vez o workflow habitual e confirmar a etapa `Preparar pré-escutas da primeira faixa (apenas ligações)`. O log indica quantas pré-escutas foram identificadas. Atualizar a página após publicação; se necessário, fechar e reabrir a PWA. A reprodução automática ocorre apenas numa nova revelação, sem repetir o sorteio.
+
+## Validação
+Testes unitários Node e Python com respostas simuladas, sintaxe JS/Python e estrutura YAML. A API Apple não pôde ser consultada a partir deste ambiente (falha DNS); abertura real das apps no Windows e reprodução de áudio externa ainda por validar. Não garante que todos os álbuns tenham pré-escuta ou ligação direta. Não existem novas chaves de API.
