@@ -387,7 +387,9 @@
     "profile_v3": true,
     "profile_v4": true,
     "youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_ntlLlyfvIp2pbEOPJ-RSZi3jKlZvWhMTs",
-    "spotify_v3_checked": "2026-11-30"
+    "spotify_v3_checked": "2026-11-30",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação"
   },
   {
     "id": "sofie-biva",
@@ -1836,7 +1838,7 @@
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
     "spotify_v3_checked": "2026-12-08",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "e21fb67e-f3dc-4c02-b060-1e3d70e00504",
@@ -1961,7 +1963,7 @@
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
     "spotify_v3_checked": "2026-12-08",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "57abbb77-2308-4813-8367-e17f34d99238",
@@ -2187,7 +2189,7 @@
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
     "spotify_v3_checked": "2026-12-08",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "aca9719d-c640-41fc-a3a2-f3c52101e0ff",
@@ -2637,7 +2639,7 @@
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
     "spotify_v3_checked": "2026-12-08",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "984468b3-da52-4a3d-9a71-9de743f8a19b",
@@ -3644,7 +3646,7 @@
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
     "spotify_v3_checked": "2026-12-08",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "05c8e133-ba85-48cc-82c3-afcf0cc9e9ff",
@@ -3793,7 +3795,7 @@
     "metadata_checked": "2026-12-08",
     "spotify_checked": "2026-12-08",
     "spotify_v3_checked": "2026-12-08",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "eb75fe35-d1fe-4b45-ab4f-c262947eccdc",
@@ -9883,7 +9885,7 @@
     "comment": "«崩れた記録 Kuzureta Kiroku», de Scotch Rolex, integra a seleção Bandcamp Daily · Album of the Day.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "3122dd7c-570b-4f48-b07c-9dd7585080c6",
@@ -9902,7 +9904,7 @@
     "comment": "«Mount Marci II», de Roc Marciano, integra a seleção Stereogum · Album of the Week.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "408a0912-a005-454b-a2a8-fb16fff5b195",
@@ -9981,7 +9983,7 @@
     "comment": "«Cocoon», de Morphine, integra a seleção Bandcamp Daily · Album of the Day.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "c98dc608-ab15-4628-bce2-46d4776a9f8c",
@@ -10000,7 +10002,7 @@
     "comment": "«Dawning», de Damon Locks & D-Composed, integra a seleção Bandcamp Daily · Album of the Day.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "5239ece6-5174-415a-ab2f-3b146645f977",
@@ -10019,7 +10021,7 @@
     "comment": "«IMŠARA», de Anton Anishchanka, integra a seleção Bandcamp Daily · Album of the Day.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "12364938-45c0-47a9-a9b9-cfd3f4ae63b0",
@@ -10038,7 +10040,7 @@
     "comment": "«Entropy», de King Gizzard & the Lizard Wizard, integra a seleção Stereogum · Album of the Week.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "bdb2b277-e53e-4e47-9f9a-d3b09a36d49d",
@@ -10057,7 +10059,7 @@
     "comment": "«Nothing But Love», de Saba Lou, integra a seleção Bandcamp Daily · Album of the Day.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "add8819c-3b07-45c8-a4b0-bce8ec2dfd4d",
@@ -10076,7 +10078,7 @@
     "comment": "«Temporal Lapse», de Rosetta, integra a seleção Bandcamp Daily · Album of the Day.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "2feec2bb-d6bd-466e-89e2-20a34b25e8d6",
@@ -10095,7 +10097,7 @@
     "comment": "«Star’s Revenge II», de Star’s Revenge, integra a seleção Stereogum · Album of the Week.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "a133c1a6-3d47-4aaa-aab6-63314e5fa048",
@@ -10114,7 +10116,7 @@
     "comment": "«Sakamoto: 1996», de Bang on a Can All-Stars, integra a seleção Bandcamp Daily · Album of the Day.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "567b3030-8d2e-4452-ad62-9f2646485add",
@@ -10133,7 +10135,7 @@
     "comment": "«MO LÉAN», de Róis, integra a seleção Bandcamp Daily · Album of the Day.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "9cc24434-fe86-4a64-bb57-355bd6a76e45",
@@ -10152,7 +10154,7 @@
     "comment": "«Riders of the Setting Sun», de Wayfarer, integra a seleção Bandcamp Daily · Album of the Day.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "412b61ba-292a-4f14-ae48-6637eff16e9d",
@@ -10171,7 +10173,7 @@
     "comment": "«Where the Rubbish Goes», de Soup Activists, integra a seleção Bandcamp Daily · Album of the Day.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "a044ee56-f115-4c7c-9594-2bb4993ff9d9",
@@ -10190,7 +10192,7 @@
     "comment": "«7», de Pharaoh Overlord, integra a seleção Bandcamp Daily · Album of the Day.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "a4e2c243-afb5-4df4-8a9e-70293e245bb4",
@@ -10209,7 +10211,7 @@
     "comment": "«The Interdimensional Extraterrestrial Time Travelers Society», de Danz CM, integra a seleção Stereogum · Album of the Week.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "9318347d-b4bc-4b50-bd5e-c9a9fcb9aa98",
@@ -11064,7 +11066,7 @@
     "comment": "«Secret Language», de Krill, integra a seleção Stereogum · Album of the Week.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
   },
   {
     "mbid": "0053519b-1604-42b6-b744-37ea4923a553",
@@ -11083,6 +11085,25 @@
     "comment": "«ZIRP!», de DIIV, integra a seleção Stereogum · Album of the Week.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-09"
+    "wikidata_genre_attempt": "2026-12-10"
+  },
+  {
+    "mbid": "9e5273f2-fd16-4842-814b-a06fbbe92f3f",
+    "artist": "Josh Johnson",
+    "title": "Animative",
+    "date": "2026-10-23",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "",
+    "source": "Stereogum · Album of the Week",
+    "source_url": "https://stereogum.com/2515021/album-of-the-week-josh-johnson-animative/reviews/album-of-the-week/",
+    "id": "9e5273f2-fd16-4842-814b-a06fbbe92f3f",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/9e5273f2-fd16-4842-814b-a06fbbe92f3f/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/9e5273f2-fd16-4842-814b-a06fbbe92f3f",
+    "comment": "«Animative», de Josh Johnson, integra a seleção Stereogum · Album of the Week.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-10"
   }
 ]

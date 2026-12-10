@@ -3,5 +3,76 @@
     "album": "Abbey Road",
     "artist": "The Beatles",
     "checked": "2026-12-09"
+  },
+  "miles-kind": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/e8/0a/54e80a8b-1d60-6b59-e908-6fd65c4ff783/mzaf_2469862574651846302.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/so-what/268443092?i=268443097&uo=4",
+    "title": "So What",
+    "album": "Kind of Blue",
+    "artist": "Miles Davis",
+    "checked": "2026-12-10"
+  },
+  "57abbb77-2308-4813-8367-e17f34d99238": {
+    "album": "Pugnello",
+    "artist": "Gilla Band",
+    "checked": "2026-12-10"
+  },
+  "5239ece6-5174-415a-ab2f-3b146645f977": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/31/cc/2f31cc66-34e6-5985-6725-3e2caec797b0/mzaf_10614476199641417676.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/incantation-feat-mariya-damasevich/6823506231?i=6823506234&uo=4",
+    "title": "Incantation (feat. Mariya Damasevich)",
+    "album": "IMŠARA",
+    "artist": "Anton Anishchanka",
+    "checked": "2026-12-10"
+  },
+  "02d21f9c-8cbe-4f7d-8194-b4b903ba23a9": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6e/d1/61/6ed1610f-894f-19c7-6f3e-f69a6280fb86/mzaf_1679840772398365943.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/feelingz-go-numb/1892437345?i=1892437346&uo=4",
+    "title": "Feelingz Go Numb",
+    "album": "Emotional Junglist",
+    "artist": "Nia Archives",
+    "checked": "2026-12-10"
+  },
+  "15010f36-5433-4a29-9b68-26c13fb4c7ec": {
+    "album": "Music, Fashion, Film",
+    "artist": "Charli xcx",
+    "checked": "2026-12-10"
+  },
+  "27a54d93-207f-4ba6-b2bc-9053373ad342": {
+    "album": "Popstar",
+    "artist": "Tinashe",
+    "checked": "2026-12-10"
+  },
+  "408a0912-a005-454b-a2a8-fb16fff5b195": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/38/69/ad3869d8-00ed-6344-eb5f-904e16bf9785/mzaf_13828110110236533291.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/my-lagan-love-arr-for-soprano-and-piano-by-hamilton-harty/6790647783?i=6790647785&uo=4",
+    "title": "My Lagan Love (Arr. for Soprano and Piano by Hamilton Harty)",
+    "album": "The Deeps Have Music",
+    "artist": "Beth Taylor & Hamish Brown",
+    "checked": "2026-12-10"
+  },
+  "4c4eee61-da1e-4115-8eb9-07e5b671fefe": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/39/80/fd39809c-85a0-48db-e2a6-e5536a51cf87/mzaf_17480287566624243135.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/drop-dead/6779097512?i=6779097526&uo=4",
+    "title": "drop dead",
+    "album": "you seem pretty sad for a girl so in love",
+    "artist": "Olivia Rodrigo",
+    "checked": "2026-12-10"
+  },
+  "4c5a17f8-b098-48a1-8cbd-1772b2e5e3fc": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/23/3c/36/233c369f-2c1f-c737-df3f-aa54338a7069/mzaf_4201824921057907659.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/the-drums-live/1891693214?i=1891693215&uo=4",
+    "title": "The Drums (Live)",
+    "album": "Spontaneous Music Live",
+    "artist": "SML",
+    "checked": "2026-12-10"
+  },
+  "6c06e277-ab82-41bf-9202-a5840e37c22": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/79/13/ba79135a-0218-ba05-52fe-3d5bc6b1f062/mzaf_12392498253099505997.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/rumors-of-light/6768756916?i=6768757163&uo=4",
+    "title": "rumors of light",
+    "album": "fata morgana",
+    "artist": "L’Rain",
+    "checked": "2026-12-10"
   }
 }
