@@ -12592,6 +12592,35 @@
       "title": "Josh Johnson Animative",
       "artist": "",
       "published": "2026-10-20"
+    },
+    "url:https://pitchfork.com/reviews/albums/atlas-sound-thanatos": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/atlas-sound-thanatos/",
+      "headline": "Thanatos",
+      "host": "pitchfork.com",
+      "title": "Thanatos",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-11-23"
+    },
+    "url:https://stereogum.com/2530073/album-of-the-week-roc-marciano-mount-marci-ii/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2530073/album-of-the-week-roc-marciano-mount-marci-ii/reviews/album-of-the-week/",
+      "headline": "Roc Marciano Mount Marci II",
+      "host": "stereogum.com",
+      "title": "Roc Marciano Mount Marci II",
+      "artist": "",
+      "published": "2026-12-08",
+      "last_attempt": "2026-12-10"
+    },
+    "url:https://stereogum.com/2520760/album-of-the-week-stars-revenge-stars-revenge-ii/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2520760/album-of-the-week-stars-revenge-stars-revenge-ii/reviews/album-of-the-week/",
+      "headline": "Star’s Revenge Star’s Revenge II",
+      "host": "stereogum.com",
+      "title": "Star’s Revenge Star’s Revenge II",
+      "artist": "",
+      "published": "2026-11-24"
     }
   },
   "rejected": {

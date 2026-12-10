@@ -136,5 +136,70 @@
     "album": "Alchemical Sisters",
     "artist": "Alchemical Sisters",
     "checked": "2026-12-10"
+  },
+  "armand-snakes": {
+    "album": "Snakes & Ladders",
+    "artist": "Armand Hammer",
+    "checked": "2026-12-10"
+  },
+  "atlas-thanatos": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/59/c7/8059c70c-e0fa-e710-fc7f-e9ff7f115604/mzaf_13356032642641884407.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/octoberland/6831731444?i=6831731446&uo=4",
+    "title": "Octoberland",
+    "album": "Thanatos",
+    "artist": "Atlas Sound",
+    "checked": "2026-12-10"
+  },
+  "b9d32d7c-22e1-431f-921f-f13b264d9c1e": {
+    "album": "Somewhere Over The Rainbow",
+    "artist": "Nino Paid",
+    "checked": "2026-12-10"
+  },
+  "d6429337-ab62-44d0-a57d-df816141f5a9": {
+    "album": "Punching the Clown",
+    "artist": "Lambchop",
+    "checked": "2026-12-10"
+  },
+  "d896b75c-554a-41bf-b747-06c756705e11": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/0e/51/180e51b3-7702-0600-96cd-2e6bca41d90d/mzaf_16869868260591806839.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/english-party/6769192019?i=6769192022&uo=4",
+    "title": "ENGLISH PARTY",
+    "album": "MY SKYSCRAPER",
+    "artist": "Nirosta Steel",
+    "checked": "2026-12-10"
+  },
+  "e21fb67e-f3dc-4c02-b060-1e3d70e00504": {
+    "album": "A Mile South of Heaven",
+    "artist": "Jess Williamson",
+    "checked": "2026-12-10"
+  },
+  "f50db738-adc3-4986-928c-a2af7b9a097d": {
+    "album": "Live at Carnegie Hall",
+    "artist": "Cameron Winter",
+    "checked": "2026-12-10"
+  },
+  "fb8011c9-6074-4aba-a737-0887ec3f5e42": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/78/36/dc/7836dcd6-549d-4604-be67-9c98fbf76cda/mzaf_3903386414308235918.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/flor-de-los-precipicios/6793133608?i=6793133609&uo=4",
+    "title": "Flor De Los Precipicios",
+    "album": "Dja Dja",
+    "artist": "Marina Herlop",
+    "checked": "2026-12-10"
+  },
+  "fine-jazz": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/06/87/7e068792-00f3-8d0f-81de-ae5a8f9be20a/mzaf_13523228827663142238.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/the-thing/6804420071?i=6804420074&uo=4",
+    "title": "The thing",
+    "album": "Jazz dreams",
+    "artist": "Fine",
+    "checked": "2026-12-10"
+  },
+  "needle-westside-cowboy-it-goes-on": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/a7/1d/1aa71d77-e881-eda4-a39e-8f1d13228eeb/mzaf_7600902281821272987.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/kick-stones-the-boys/6768651964?i=6768651966&uo=4",
+    "title": "Kick Stones (The Boys)",
+    "album": "It Goes On",
+    "artist": "Westside Cowboy",
+    "checked": "2026-12-10"
   }
 }

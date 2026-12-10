@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
   "added_seed": 0,
-  "added_online": 1,
+  "added_online": 0,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -52,13 +52,11 @@
     }
   ],
   "reclassified": 0,
-  "added_online_by_kind": {
-    "recent": 1
-  },
+  "added_online_by_kind": {},
   "genres_repaired": 0,
   "indexed": 3160,
   "pending_index": 2663,
-  "pending_feed": 72,
+  "pending_feed": 75,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -69,10 +67,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 9
+    "recent_feeds": 3
   },
   "http_failures": {
-    "musicbrainz.org": 5
+    "musicbrainz.org": 3
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -82,8 +80,7 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 9,
-    "query.wikidata.org": 1
+    "musicbrainz.org": 3
   },
   "total": 501,
   "counts": {
@@ -322,6 +319,8 @@
     "recent": 500
   },
   "warnings": [
-    "Low recent-album reserve (<42; about 60 days at 70%)."
+    "No online albums added this run (see source diagnostics).",
+    "Low recent-album reserve (<42; about 60 days at 70%).",
+    "No new recent albums collected this run."
   ]
 }
