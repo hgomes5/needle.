@@ -44,6 +44,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         run: python -u scripts/preview_index.py --budget 10
+      - name: Identificar variantes documentadas de vinil
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python -u scripts/vinyl_index.py --budget 6
       - name: Guardar agenda e catálogo no repositório
         run: |
           git config user.name 'needle[bot]'
@@ -61,6 +65,19 @@ jobs:
         run: |
           python -m pip install Pillow
           python scripts/artist_photos.py
+      - name: Recuperar cache de miniaturas da coleção
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: site/collection-art
+          key: needle-collection-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: needle-collection-v1-
+      - name: Preparar miniaturas do Histórico e Favoritos
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          python -m pip install Pillow
+          python -u scripts/collection_art.py --budget 24
       - uses: actions/configure-pages@v5
       - name: Validar ficheiros da página
         run: |
