@@ -34,6 +34,10 @@ jobs:
         run: |
           sleep 3
           python -u scripts/update.py --phase enrich
+      - name: Preparar pré-escutas iTunes da primeira faixa (apenas ligações)
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python -u scripts/itunes_index.py --budget 10
       - name: Preparar pré-escutas autorizadas da primeira faixa (apenas ligações)
         env:
           JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}
