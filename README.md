@@ -1,24 +1,23 @@
-# needle. v0.3.4 — iTunes Preview Priority
+# needle. v0.3.5 — History, Modal Motion & Vinyl Editions
 
-Atualização incremental sobre a v0.3.3. Extrair na raiz do repositório, incluindo `.github/workflows/needle.yml`. Não apagar os ficheiros restantes. Não inclui catálogo, agenda, índices ou dados pessoais. O README v0.3.3 descreve a versão anterior: o índice iTunes volta a ser consultado nesta versão.
+Atualização incremental da v0.3.4. Extrair o ZIP e substituir os ficheiros homónimos, incluindo `.github/workflows/needle.yml`. Não substituir nem apagar `site/data` ou outros ficheiros existentes. Não há chaves novas. A publicação normal atualizará a PWA.
 
-## Prioridade
+## Alterações
 
-1. `site/data/preview-index.json`: ligações iTunes já verificadas, válidas por até oito dias. O novo `scripts/itunes_index.py` prepara estas referências, começando pelos próximos álbuns da agenda. Recupera o mecanismo de retry do Preview Hotfix (até três tentativas por pedido, backoff, Retry-After, pausa após duas falhas consecutivas, limites de tempo e pedidos). Uma falha não elimina ligações existentes.
-2. Se não existir referência válida, pesquisa pública iTunes Search API no navegador, limitada e espaçada, validando artista, álbum, disco 1, faixa 1, nome da faixa se conhecido, e domínios HTTPS da Apple. Uma verificação negativa recente é respeitada para evitar pedidos repetidos.
-3. Se a Apple não devolver resultado válido, ou o áudio falhar antes de iniciar, tenta os excertos autorizados do índice da v0.3.3 (editoras/Jamendo, este último continua opcional). Não usa outra faixa como substituto.
-4. Sem resultado, a revelação funciona em silêncio. Se o browser bloquear o autoplay, o painel de pré-escuta permite iniciar por toque.
+- Histórico e Favoritos: seletor de lista/grelha; escolha independente guardada em `needle.view.history` e `needle.view.favorites`. Duas colunas em mobile, quantidade variável em desktop. Mantém ordenação cronológica, estados pessoais e abertura da ficha.
+- Capas: miniaturas WebP com máximo de 400 × 400 px para até 365 álbuns da agenda atual/passada, processadas até 24 por execução. O GitHub Actions reutiliza o diretório `site/collection-art` por cache; não o inclui no commit. `collection-art/index.json` associa o ID à miniatura e à URL original. O navegador prepara até 12 capas de coleção em segundo plano quando não está em modo de poupança de dados, dá prioridade às primeiras visíveis e usa lazy loading nas restantes. A cache PWA preserva até 180 imagens. Sem miniatura ou se ela falhar, tenta a capa original e alternativa; sorteios personalizados fora da agenda pública usam esta via. O carregamento da capa grande e a sua animação não passam a usar miniaturas.
+- Modais: abertura de 240 ms, fecho de 180 ms, fade e ligeira escala/deslocação, com animação do backdrop. O diálogo continua aberto e o scroll da página continua bloqueado durante a saída. Escape, botão e clique exterior nos diálogos que já o suportavam mantêm o comportamento. Respeita a preferência de movimento reduzido.
+- Vinis: `scripts/vinyl_index.py` consulta até 6 álbuns por execução, primeiro as próximas edições públicas, depois os restantes candidatos. Usa a API do MusicBrainz, apenas edições oficiais com formato vinil e descrição suficientemente explícita. Evita interpretar cor de embalagem/etiqueta como cor do disco. Se o motor de descoberta tiver suspendido pedidos ao MusicBrainz nesse dia, adia a consulta. O índice `site/data/vinyl-index.json` é criado e atualizado pelo workflow (não incluído no ZIP); as variantes confirmadas são preservadas, pesquisas sem variante são repetidas após 45 dias. O `vinyl_seed.json` contém cinco referências documentadas de partida (Bandcamp dos artistas, Rhino, Newbury Comics, loja John Coltrane). A correspondência usa o MBID do grupo de lançamento, depois o ID interno do catálogo. As variantes suportadas são cor sólida, translúcida, marmoreada e splatter quando a cor base e a secundária estão explicitamente identificadas. São recriações CSS aproximadas, não fotografias, não o disco original garantido. A etiqueta continua a mostrar o fragmento da capa; a animação do encaixe, temporização e áudio são mantidos. A edição identificada aparece na revelação e a ligação da fonte é incluída em “Por trás do disco”. Se não houver variante válida, permanece o vinil preto genérico. Não tenta adivinhar imagens de picture discs ou copiar fotos do Discogs sem licença.
 
-## Reprodução
+## Verificação
 
-Pré-escuta promocional independente, em streaming, na interface de descoberta do próprio álbum; inclui a atribuição `provided courtesy of iTunes` e a ligação à loja com o badge oficial da Apple. Não há download, cache de áudio, vídeo nem sincronização de áudio com vídeo. O áudio usa o seu próprio tempo de reprodução, limitado a 30 segundos, com fade in de 1,1 s e fade out natural de 1,3 s; ao sair da vista de revelação, fade out de 850 ms. Se o utilizador sair antes da resposta da pesquisa, a reprodução não começa. O excerto promocional pode não ser o início literal da gravação.
+- 22 testes Python (`test_collection_vinyl`, `test_share_art`, `test_itunes_index`) e 26 JavaScript (`test_reveal_preview`, `test_source_links`, `test_native_links`) passaram. A implementação `reveal-preview.js` permanece byte a byte igual à da v0.3.4.
+- Teste Chromium com assets reais injetados e respostas simuladas (navegação bloqueada neste ambiente): alternância lista/grelha, preferências separadas, fecho animado com lock, vinil laranja translúcido e encaixe; grelha mobile com duas colunas. Sem erros JavaScript durante este teste.
+- A transferência real das miniaturas, a cache entre execuções, a consulta online de variantes e a reprodução da pré-escuta na PWA publicada ainda precisam de validação. O catálogo atual do GitHub não está no ambiente, pelo que o teste usou os ficheiros enviados antes e não os substitui.
 
-Condições da API: https://performance-partners.apple.com/search-api . A utilização tem de permanecer promocional, não como banda sonora de vídeo ou entretenimento independente. Não há garantia de disponibilidade para todos os discos, nem de autorização para outros usos audiovisuais. O volume em alguns navegadores móveis pode não ser controlável por JavaScript.
+## Logs a consultar após publicação
 
-## Instalação e diagnóstico
+- `Identificar variantes documentadas de vinil`: `Vinyl editions: N documented; M albums attempted.`
+- `Preparar miniaturas do Histórico e Favoritos`: `Collection thumbnails: N/M available; X attempted.`
 
-Substituir os ficheiros do ZIP na raiz. Executar o workflow e consultar `Preparar pré-escutas iTunes da primeira faixa (apenas ligações)`. Procurar a linha `Preview index: ... pré-escutas confirmadas ... links disponíveis.` A etapa autorizada da v0.3.3 continua separada. Após publicação, atualizar a página/PWA e verificar v0.3.4 no rodapé. Testar na próxima revelação diária. Não é necessário configurar API keys para o iTunes.
-
-## Validação
-
-13 testes Python do índice e 9 testes JavaScript (respostas e áudio simulados). Sintaxe JS e YAML verificada. O ambiente não consegue resolver o domínio itunes.apple.com, pelo que a pesquisa real, reprodução real e comportamento do volume em mobile não foram confirmados. O GitHub continua sujeito a falhas de serviço 502 e à disponibilidade do catálogo PT. A alteração não garante a existência de uma pré-escuta para cada disco.
+Se ambas as etapas falharem, o catálogo continua a funcionar com as capas remotas e o vinil preto.
