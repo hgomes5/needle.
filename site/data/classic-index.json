@@ -11956,7 +11956,8 @@
       "title": "DJ-Kicks",
       "artist": "",
       "title_only": true,
-      "published": "2026-10-17"
+      "published": "2026-10-17",
+      "last_attempt": "2026-12-11"
     },
     "url:https://pitchfork.com/reviews/albums/at-sign-autosmile": {
       "source": "Pitchfork · Best New Albums",
@@ -11966,17 +11967,8 @@
       "title": "Autosmile",
       "artist": "",
       "title_only": true,
-      "published": "2026-10-16"
-    },
-    "url:https://pitchfork.com/reviews/albums/jess-williamson-a-mile-south-of-heaven": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/jess-williamson-a-mile-south-of-heaven/",
-      "headline": "A Mile South of Heaven",
-      "host": "pitchfork.com",
-      "title": "A Mile South of Heaven",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-10-13"
+      "published": "2026-10-16",
+      "last_attempt": "2026-12-11"
     },
     "url:https://pitchfork.com/reviews/albums/marina-herlop-dja-dja": {
       "source": "Pitchfork · Best New Albums",
@@ -12185,7 +12177,8 @@
       "host": "stereogum.com",
       "title": "Sophia Stel the greatest album of all time",
       "artist": "",
-      "published": "2026-10-13"
+      "published": "2026-10-13",
+      "last_attempt": "2026-12-11"
     },
     "url:https://stereogum.com/2513341/album-of-the-week-cameron-winter-live-at-carnegie-hall/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
