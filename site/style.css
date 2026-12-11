@@ -196,3 +196,12 @@ dialog[open]{animation:needle-modal-in .24s cubic-bezier(.2,.8,.2,1) both}dialog
 .authentic-vinyl-crop{display:block;position:absolute;inset:0;overflow:hidden;border-radius:50%;pointer-events:none;animation:vinyl-art-in .25s ease both}
 .authentic-vinyl-crop .authentic-vinyl-image{position:absolute;max-width:none;max-height:none;object-fit:fill;border-radius:0;animation:none}
 @media (prefers-reduced-motion:reduce){.authentic-vinyl-crop,.authentic-vinyl-image{animation:none}}
+
+/* 0.3.9: stable layout and compositor-friendly rotation. */
+.reveal-caption{position:relative;padding-bottom:24px;min-height:38px;box-sizing:border-box}
+.reveal-caption .vinyl-edition-note{position:absolute;top:100%;margin-top:0;left:50%;transform:translate(-50%,-24px);width:max-content;max-width:min(85vw,540px);max-height:24px;overflow:hidden;line-height:12px}
+.reveal-disc{will-change:transform,opacity;backface-visibility:hidden}
+.reveal-disc.authentic-vinyl{filter:none;box-shadow:none;overflow:hidden;clip-path:circle(50% at 50% 50%)}
+.authentic-vinyl-crop{clip-path:circle(50% at 50% 50%);animation:none}
+.authentic-vinyl-image{animation:none}
+@media(max-height:500px){.reveal-caption{min-height:28px;padding-bottom:14px}.reveal-caption .vinyl-edition-note{transform:translate(-50%,-14px);max-height:14px}}

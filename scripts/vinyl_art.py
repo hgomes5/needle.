@@ -192,8 +192,6 @@ def select(candidates,client,approved,allowed,stats=None):
         try:
             bump(stats,'image_attempts');raw=client.image(r) or b''
             if not ambiguous and disk_png(raw):bump(stats,'accepted_alpha');return {**r,'credit':SOURCES[r['provider']],'method':'original-alpha'}
-            if not ambiguous and r['provider'] in ('discogs','caa') and opaque_record(raw):
-                bump(stats,'accepted_opaque');return {**r,'credit':SOURCES[r['provider']],'method':'original-photo'}
             result=inspect_record(raw,ambiguous=ambiguous)
             if result:
                 bump(stats,'accepted_visual_medium' if ambiguous else 'accepted_crop')
@@ -213,7 +211,7 @@ def build(site,cache_path,budget,client=None,env=None,now=None,approved=None):
     # Discogs requires specific permission to publish/reuse photos; opt-in is separate from authentication.
     key=env.get('FANART_API_KEY','');token=env.get('DISCOGS_TOKEN','')
     import hashlib
-    config='geometry-2|'+','.join(sorted(allowed))+f'|fanart:{bool(key)}|discogs:{bool(token)}|'+hashlib.sha256(json.dumps(approved,sort_keys=True).encode()).hexdigest()
+    config='geometry-3|'+','.join(sorted(allowed))+f'|fanart:{bool(key)}|discogs:{bool(token)}|'+hashlib.sha256(json.dumps(approved,sort_keys=True).encode()).hexdigest()
     cache=load(cache_path,{});old=cache.get('art',{});checked=cache.get('checked',{}) if cache.get('config')==config else {}; attempts=cache.get('attempts',{})
     # No Discogs API image URLs kept in cross-run cache. Drop any item whose permission has been removed.
     art={k:v for k,v in old.items() if v.get('provider') in ('fanart','caa') and url_ok(v.get('url'),v['provider']) and (v['provider'] in allowed or approved_image(approved.get(v['url'])))}

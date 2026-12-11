@@ -6,6 +6,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 BASE=Path(__file__).resolve().parents[1]/'site'/'data'
+# Verified Apple catalogue identifiers; never store or guess audio URLs.
+KNOWN_ALBUMS={('gillaband','pugnello'):6778540217}
 
 def norm(value):
     return ''.join(c for c in unicodedata.normalize('NFKD',str(value or '')).lower() if c.isalnum())
@@ -68,6 +70,13 @@ class Client:
             self.wait(delay)
 
 def resolve(a,client):
+    known=KNOWN_ALBUMS.get((norm(a['artist']),norm(a['title'])))
+    if known:
+        rows=client.get('lookup',id=known,entity='song',limit=200)
+        for c in candidates(a,rows):
+            if c['collectionId']==known:
+                result=first_track(a,c,rows)
+                if result:return result
     for c in candidates(a,client.get('search',term=a['artist']+' '+a['title'],media='music',entity='album',limit=50))[:3]:
         result=first_track(a,c,client.get('lookup',id=c['collectionId'],entity='song',limit=200))
         if result:return result
@@ -100,11 +109,12 @@ def main():
         old=index.get(i,{})
         try:age=(today-dt.date.fromisoformat(old.get('checked',''))).days
         except (ValueError,TypeError):age=999
-        if same(old.get('album'),a['title']) and same(old.get('artist'),a['artist']) and 0<=age<(7 if old.get('url') else 1) and (not old.get('url') or (valid_url(old.get('url')) and valid_url(old.get('store'),True) and old.get('title') and (not (a.get('sample_tracks') or [None])[0] or same((a.get('sample_tracks') or [None])[0],old.get('title'))))):continue
+        if same(old.get('album'),a['title']) and same(old.get('artist'),a['artist']) and 0<=age<(7 if old.get('url') else (0 if i in priority else 1)) and (not old.get('url') or (valid_url(old.get('url')) and valid_url(old.get('store'),True) and old.get('title') and (not (a.get('sample_tracks') or [None])[0] or same((a.get('sample_tracks') or [None])[0],old.get('title'))))):continue
         processed+=1
         try:
             r=resolve(a,client);completed+=1;consecutive=0
             if not r:missing+=1
+            print('Preview album:',json.dumps({'id':i,'artist':a['artist'],'album':a['title'],'status':'matched' if r else 'no_match','track':r.get('title') if r else None,'sample':(a.get('sample_tracks') or [None])[0]},ensure_ascii=False),flush=True)
             if r: index[i]=dict(r,checked=today.isoformat());added+=1
             elif not old.get('url'):index[i]={'album':a['title'],'artist':a['artist'],'checked':today.isoformat()}
             # Keep previous successful links in case a transient empty result occurs.

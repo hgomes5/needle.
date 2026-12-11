@@ -38,6 +38,15 @@ class TestPreview(unittest.TestCase):
    def get(self,path,**params):
     return [] if params['entity']=='album' else [dict(outer.t,artistName='Miles Davis',collectionName='Other Album',collectionViewUrl=outer.c['collectionViewUrl'])]
   self.assertIsNone(resolve(self.a,C()))
+ def test_known_pugnello_lookup(self):
+  a={'artist':'Gilla Band','title':'Pugnello','sample_tracks':['The Angelus']}
+  c=dict(self.c,collectionId=6778540217,collectionName='Pugnello',artistName='Gilla Band')
+  t=dict(self.t,collectionId=6778540217,collectionName='Pugnello',artistName='Gilla Band',trackName='The Angelus')
+  class C:
+   def get(self,path,**params):
+    assert path=='lookup' and params['id']==6778540217
+    return [c,dict(t,trackNumber=2),t]
+  self.assertEqual(resolve(a,C())['title'],'The Angelus')
  def test_retry_502(self):
   client=mod.Client();err=urllib.error.HTTPError('https://itunes.apple.com/search',502,'Bad Gateway',{},None)
   with patch.object(client,'wait') as wait, patch('urllib.request.urlopen',side_effect=[err,io.BytesIO(b'{"results":[]}')]):

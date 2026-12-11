@@ -56,7 +56,7 @@ class Test(unittest.TestCase):
         self.assertTrue(opaque_record(raw));self.assertFalse(disk_png(raw))
         class Photo(Mock):
             def image(self,r):return raw
-        self.assertEqual(self.run_build(Photo(fan=False))['a']['provider'],'discogs')
+        result=self.run_build(Photo(fan=False))['a'];self.assertEqual(result['provider'],'discogs');self.assertIsNotNone(result.get('crop'));self.assertLess(result['crop']['w'],.99)
     def test_reject_opaque_cover_or_small_record(self):
         for shape in ('rectangle','small','offset'):
             im=Image.new('RGB',(600,600),'white');d=ImageDraw.Draw(im)

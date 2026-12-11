@@ -83,6 +83,19 @@ def inspect_record(raw, *, ambiguous=False):
         elif not transparent and not (label or grooves>=3):continue
         # Never stretch a rectangular photograph. Crop in original image
         # proportions; clamp a tiny fit error to the image boundary.
+        # Refine the opaque rim using radial edge positions instead of the
+        # approximate Hough radius; guard against background slivers.
+        if not transparent:
+            rrim=np.linspace(.965*r,1.035*r,17)
+            rad=np.abs(samples(gx,x,y,rrim)*cs+samples(gy,x,y,rrim)*sn)
+            best=rrim[np.argmax(rad,axis=0)];good=np.max(rad,axis=0)>max(25,float(np.percentile(mag,65)))
+            if np.mean(good)>.8:
+                pts=np.column_stack((x+best[good]*cs[good],y+best[good]*sn[good]));xx,yy=pts.T
+                sol=np.linalg.lstsq(np.column_stack((2*xx,2*yy,np.ones(len(xx)))),xx*xx+yy*yy,rcond=None)[0]
+                nx,ny,z=sol;nr=math.sqrt(max(0,z+nx*nx+ny*ny))
+                if abs(nx-x)<.025*r and abs(ny-y)<.025*r and abs(nr-r)<.035*r:
+                    x,y,r=nx,ny,nr
+            r*=.985
         d=min(2*r,w,h);left=max(0,min(w-d,x-d/2));top=max(0,min(h-d,y-d/2))
         crop={'x':round(left/w,6),'y':round(top/h,6),'w':round(d/w,6),'h':round(d/h,6)}
         return {'crop':crop,'method':'alpha-circle' if transparent else 'photo-circle','grooves':grooves,'label':label}
