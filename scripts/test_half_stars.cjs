@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
+const src=fs.readFileSync('site/app.js','utf8');const clean=src.slice(src.indexOf('const validRating='),src.indexOf('try{personal=clean'));
+const env={Intl};vm.createContext(env);vm.runInContext(clean+';globalThis.helpers={validRating,clean,ratingMarkup,ratingText};',env);const h=env.helpers;
+for(let r=.5;r<=5;r+=.5){assert(h.validRating(r));const o=h.clean({albums:{a:{rating:r,favorite:true,heard:true}}});assert.equal(o.albums.a.rating,r);assert.equal((h.ratingMarkup(r).match(/rating-half on/g)||[]).length,r*2);assert.equal((h.ratingMarkup(r).match(/aria-checked="true"/g)||[]).length,1)}
+for(const r of [0,.25,5.5,NaN,Infinity,-1,'4.5',null]){assert(!h.validRating(r));assert.equal(h.clean({albums:{a:{rating:r}}}).albums.a.rating,0)}
+assert.equal(h.ratingText(4.5),'4,5');assert.equal((h.ratingMarkup(0).match(/rating-half on/g)||[]).length,0);
+const extra=require('../site/wrapped-share.js');console.log(Object.keys(extra));const a=[{id:'a'},{id:'b'},{id:'c'}];const ag={'2026-12-01':{id:'a'},'2026-12-02':{id:'b'},'2026-12-03':{id:'c'}};const p={albums:{a:{rating:4.5},b:{rating:3},c:{rating:.5}}};const result=extra.recap(ag,a,p,'2026-12-10','2026-12');assert.equal(result.rated,3);assert.equal(result.average,8/3);assert.equal(result.best[0].s.rating,4.5);console.log('Half-star persistence, markup and Wrapped: PASS');

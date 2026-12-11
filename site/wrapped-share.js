@@ -5,7 +5,7 @@
  function recap(agenda,catalog,personal,today,period){
   const lookup=new Map(catalog.map(a=>[a.id,a]));const seen=new Set();
   const entries=Object.entries(agenda).filter(([d,v])=>d.startsWith(period)&&d<=today&&(d<today||personal.revealed?.[d]===v.id)).sort(([a],[b])=>a.localeCompare(b)).flatMap(([date,v])=>{const a=lookup.get(v.id);if(!a||seen.has(v.id))return [];seen.add(v.id);return [{date,a,s:personal.albums?.[v.id]||{}}]});
-  const heard=entries.filter(x=>x.s.heard===true),rated=entries.filter(x=>Number.isInteger(x.s.rating)&&x.s.rating>=1&&x.s.rating<=5),favorites=entries.filter(x=>x.s.favorite===true);
+  const heard=entries.filter(x=>x.s.heard===true),rated=entries.filter(x=>typeof x.s.rating==='number'&&Number.isFinite(x.s.rating)&&Number.isInteger(x.s.rating*2)&&x.s.rating>=0.5&&x.s.rating<=5),favorites=entries.filter(x=>x.s.favorite===true);
   function counts(field){const map=new Map();heard.forEach(({a})=>{const label=String(a[field]||'').trim();if(label)map.set(label,(map.get(label)||0)+1)});return [...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt')).slice(0,5).map(([label,count])=>({label,count}))}
   const times=heard.map(x=>duration(x.a.duration)).filter(x=>x!==null);const best=[...rated].sort((a,b)=>b.s.rating-a.s.rating||a.date.localeCompare(b.date));
   return {entries,heard:heard.length,rated:rated.length,favorites,best,average:rated.length?rated.reduce((n,x)=>n+x.s.rating,0)/rated.length:null,genres:counts('genre'),artists:counts('artist'),seconds:times.reduce((a,b)=>a+b,0),knownDuration:times.length,revealed:entries.filter(x=>personal.revealed?.[x.date]===x.a.id).length};

@@ -167,3 +167,19 @@ dialog[open]{animation:needle-modal-in .24s cubic-bezier(.2,.8,.2,1) both}dialog
 @media(prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop,dialog[open].modal-closing,dialog[open].modal-closing::backdrop{animation:none}}
 .reveal-disc.edition-vinyl{background:conic-gradient(from 25deg,transparent 0deg,#ffffff48 48deg,transparent 92deg,transparent 175deg,#ffffff20 221deg,transparent 265deg),repeating-radial-gradient(circle,#00000010 0px,transparent 2px,#ffffff20 3px,#00000024 4px,transparent 5px),radial-gradient(circle at 38% 30%,color-mix(in srgb,var(--vinyl-color),white 22%),var(--vinyl-color) 60%,color-mix(in srgb,var(--vinyl-color),black 25%));box-shadow:0 24px 70px #0008,inset 0 0 0 1px #ffffff42,inset 0 0 18px #0003}.reveal-disc.vinyl-clear{background:conic-gradient(from 25deg,transparent,#ffffff66 48deg,transparent 100deg,transparent 180deg,#ffffff38 222deg,transparent 280deg),repeating-radial-gradient(circle,#ffffff14 0px,transparent 2px,#0000001c 3px,transparent 5px),radial-gradient(circle at 40% 40%,color-mix(in srgb,var(--vinyl-color) 66%,transparent),color-mix(in srgb,var(--vinyl-color) 88%,transparent))}.reveal-disc.vinyl-marble{background:conic-gradient(from 25deg,transparent,#ffffff36 48deg,transparent 100deg,transparent 180deg,#ffffff22 222deg,transparent 280deg),repeating-radial-gradient(circle,transparent 0 2px,#00000024 3px,transparent 5px),radial-gradient(ellipse at 24% 18%,#ffffff66,transparent 43%),radial-gradient(ellipse at 68% 80%,#09152b90,transparent 46%),conic-gradient(from 5deg,var(--vinyl-color),color-mix(in srgb,var(--vinyl-color),white 45%),var(--vinyl-color),#172441aa,var(--vinyl-color),color-mix(in srgb,var(--vinyl-color),white 30%),var(--vinyl-color))}.vinyl-edition-note{display:block;font-size:10px;letter-spacing:0;text-transform:none;color:var(--muted);margin-top:5px;max-width:90vw;white-space:normal;overflow-wrap:anywhere}
 .reveal-disc.vinyl-splatter{background:conic-gradient(from 25deg,transparent 0deg,#ffffff48 48deg,transparent 92deg,transparent 175deg,#ffffff20 221deg,transparent 265deg),repeating-radial-gradient(circle,#00000010 0px,transparent 2px,#ffffff20 3px,#00000024 4px,transparent 5px),var(--vinyl-splatter),var(--vinyl-color)}
+
+/* 0.3.6 — shared sliding navigation indicator and half-star ratings. */
+.top nav{position:relative}
+.nav-indicator{position:absolute;top:0;left:0;height:2px;width:0;border-radius:1px;background:var(--accent);opacity:0;pointer-events:none;will-change:transform,width}
+.top nav.has-slider button.active:after{display:none}
+.top nav.has-slider .nav-indicator{opacity:1}
+.top nav.slider-ready .nav-indicator{transition:transform .34s cubic-bezier(.22,.8,.25,1),width .34s cubic-bezier(.22,.8,.25,1),background-color .2s ease}
+.stars{gap:3px;flex-shrink:0;align-items:center}
+.rating-star{display:flex;align-items:center;gap:0}
+.stars button.rating-half{display:grid;place-items:center;width:15px;height:34px;padding:0;border:0;border-radius:0;background:none;color:#777a70;cursor:pointer;touch-action:manipulation;flex:none}
+.stars button.rating-half svg{display:block;width:15px;height:30px;overflow:hidden;fill:none;pointer-events:none}
+.stars button.rating-half.on{color:var(--accent)}
+.stars button.rating-half.on svg{fill:currentColor}
+.stars button.rating-half:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:3px;z-index:1}
+@media (hover:hover) and (pointer:fine){.stars button.rating-half:hover{color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.top nav.slider-ready .nav-indicator{transition:none}}
