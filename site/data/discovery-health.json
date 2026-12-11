@@ -56,7 +56,7 @@
   "genres_repaired": 0,
   "indexed": 3160,
   "pending_index": 2663,
-  "pending_feed": 71,
+  "pending_feed": 69,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,7 +67,7 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 9
+    "recent_feeds": 11
   },
   "http_failures": {
     "musicbrainz.org": 5
@@ -80,7 +80,7 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 9,
+    "musicbrainz.org": 11,
     "query.wikidata.org": 1
   },
   "total": 501,

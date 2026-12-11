@@ -261,5 +261,67 @@
     "album": "A mulher do fim do mundo",
     "artist": "Elza Soares",
     "checked": "2026-12-11"
+  },
+  "04e94ca1-0245-48b4-b2e9-0556f8cbad95": {
+    "album": "BLACK STAR",
+    "artist": "Amaarae",
+    "checked": "2026-12-11"
+  },
+  "0598c054-bbd6-48ef-8e86-8cf3aee828d4": {
+    "album": "hexed!",
+    "artist": "aya",
+    "checked": "2026-12-11"
+  },
+  "05c8e133-ba85-48cc-82c3-afcf0cc9e9ff": {
+    "album": "EUSEXUA",
+    "artist": "FKA twigs",
+    "checked": "2026-12-11"
+  },
+  "06e1f743-b02e-4162-a9bb-d7cdb478a308": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/27/b1/1b/27b11bd4-9cdc-08ec-371e-0cf4e5380434/mzaf_8895496091484961128.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/otherside/1586483586?i=1586483589&uo=4",
+    "title": "Otherside",
+    "album": "No Shape",
+    "artist": "Perfume Genius",
+    "checked": "2026-12-11"
+  },
+  "0787cfb2-91a2-483b-aa9b-0d6750f78010": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/56/f0/c556f04c-fb90-633b-96ec-7574c4d18c0d/mzaf_17322964855763607897.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/lfo-lupe-finds-oliveros/1708555076?i=1708555094&uo=4",
+    "title": "LFO (Lupe Finds Oliveros)",
+    "album": "Phasor",
+    "artist": "Helado Negro",
+    "checked": "2026-12-11"
+  },
+  "082363d7-2028-434f-b77b-ce956585ed99": {
+    "album": "Everyone’s Crushed",
+    "artist": "Water From Your Eyes",
+    "checked": "2026-12-11"
+  },
+  "086f1f62-f52d-49df-8b97-b26c47613b89": {
+    "album": "Dogsbody",
+    "artist": "Model/Actriz",
+    "checked": "2026-12-11"
+  },
+  "08935b2f-dc6e-4af2-a9be-ca4ac28285f0": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/60/39/91/603991de-2909-fca9-3f94-57ce96f01a59/mzaf_14274367084593417483.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/faith-in-nothing-except-in-salvation/1429971639?i=1429972007&uo=4",
+    "title": "Faith in Nothing Except in Salvation",
+    "album": "Safe in the Hands of Love",
+    "artist": "Yves Tumor",
+    "checked": "2026-12-11"
+  },
+  "09bd0511-cd76-4ca5-b2a6-039420f59ffc": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/2f/8d/07/2f8d076c-cce5-353c-d1ae-8a4337b055b1/mzaf_2794839718796433435.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/our-wretched-fantasy/1642613687?i=1642613688&uo=4",
+    "title": "Our Wretched Fantasy",
+    "album": "Heaven Come Crashing",
+    "artist": "Rachika Nayar",
+    "checked": "2026-12-11"
+  },
+  "09d4bcbb-4a6a-4b4e-8ab9-a2bc2668e502": {
+    "album": "Passage du Desir",
+    "artist": "Johnny Blue Skies & The Dark Clouds",
+    "checked": "2026-12-11"
   }
 }
