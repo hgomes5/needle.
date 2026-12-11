@@ -11970,16 +11970,6 @@
       "published": "2026-10-16",
       "last_attempt": "2026-12-11"
     },
-    "url:https://pitchfork.com/reviews/albums/marina-herlop-dja-dja": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/marina-herlop-dja-dja/",
-      "headline": "Dja Dja",
-      "host": "pitchfork.com",
-      "title": "Dja Dja",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-10-12"
-    },
     "url:https://pitchfork.com/reviews/albums/cameron-winter-live-at-carnegie-hall": {
       "source": "Pitchfork · Best New Albums",
       "source_url": "https://pitchfork.com/reviews/albums/cameron-winter-live-at-carnegie-hall/",
@@ -11988,7 +11978,8 @@
       "title": "Live at Carnegie Hall",
       "artist": "",
       "title_only": true,
-      "published": "2026-10-09"
+      "published": "2026-10-09",
+      "last_attempt": "2026-12-11"
     },
     "url:https://pitchfork.com/reviews/albums/300skullsandcounting-jenny-sparks-this-is-spa-town": {
       "source": "Pitchfork · Best New Albums",

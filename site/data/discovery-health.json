@@ -42,16 +42,6 @@
     },
     {
       "source": "Pitchfork · Best New Albums",
-      "status": "unmatched",
-      "headline": "DJ-Kicks"
-    },
-    {
-      "source": "Pitchfork · Best New Albums",
-      "status": "unmatched",
-      "headline": "Autosmile"
-    },
-    {
-      "source": "Stereogum · Album of the Week",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -66,7 +56,7 @@
   "genres_repaired": 0,
   "indexed": 3160,
   "pending_index": 2663,
-  "pending_feed": 68,
+  "pending_feed": 67,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -77,7 +67,7 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 14
+    "recent_feeds": 13
   },
   "http_failures": {
     "musicbrainz.org": 5
@@ -90,7 +80,7 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 14
+    "musicbrainz.org": 13
   },
   "total": 501,
   "counts": {
