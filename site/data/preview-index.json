@@ -13,6 +13,9 @@
     "checked": "2026-12-10"
   },
   "57abbb77-2308-4813-8367-e17f34d99238": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9c/29/7c/9c297c24-190a-aa55-3fc5-788c40aace6d/mzaf_17977561960650023115.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/the-angelus/6778540217?i=6778540473&uo=4",
+    "title": "The Angelus",
     "album": "Pugnello",
     "artist": "Gilla Band",
     "checked": "2026-12-11"
@@ -455,6 +458,58 @@
   "1339f18d-220a-4405-8ae9-e52993b1ef70": {
     "album": "the record",
     "artist": "boygenius",
+    "checked": "2026-12-11"
+  },
+  "1646286a-d0ad-4288-bfab-34b0fb7b22c1": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d2/2a/d1/d22ad10e-a23c-b892-1770-714a3cccc0b1/mzaf_5465975764905979881.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/sos/1658650093?i=1658650487&uo=4",
+    "title": "SOS",
+    "album": "SOS",
+    "artist": "SZA",
+    "checked": "2026-12-11"
+  },
+  "164fc46f-f349-4708-a676-c93f686b761a": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/6f/0d/556f0d7e-2702-ccb1-8fb1-45a73a792e93/mzaf_4734702993726027405.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/earth-sign/1715035938?i=1715035943&uo=4",
+    "title": "Earth Sign",
+    "album": "What Now",
+    "artist": "Brittany Howard",
+    "checked": "2026-12-11"
+  },
+  "17e3ab6e-4404-4073-9d1a-4ff2d2df5017": {
+    "album": "Patience",
+    "artist": "Mannequin Pussy",
+    "checked": "2026-12-11"
+  },
+  "18564a20-d557-4f7c-81e7-8d1d40a1be55": {
+    "album": "Be the Cowboy",
+    "artist": "Mitski",
+    "checked": "2026-12-11"
+  },
+  "19457ab0-f1a4-4f8f-ac1e-9abe514166fb": {
+    "album": "Most Normal",
+    "artist": "Gilla Band",
+    "checked": "2026-12-11"
+  },
+  "19f3bd91-e5df-4b72-a61d-045a4a995d2a": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dd/d6/24/ddd62496-4d33-8413-3023-d3914343dfc4/mzaf_11635970244591455294.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/force-of-habit/1792215329?i=1792215331&uo=4",
+    "title": "Force of Habit",
+    "album": "Stochastic Drift",
+    "artist": "Barker",
+    "checked": "2026-12-11"
+  },
+  "19f89c3e-3802-423e-b155-7e39104abff7": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/2f/1b/942f1bdc-b531-b916-7ede-e58ef9552ad1/mzaf_14373554485576891852.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/i-carried-this-for-years/1271201703?i=1271201704&uo=4",
+    "title": "I Carried This for Years",
+    "album": "Ash",
+    "artist": "Ibeyi",
+    "checked": "2026-12-11"
+  },
+  "1a0df0f5-c16e-4799-8d9e-fdd28c87a531": {
+    "album": "Through the Wall",
+    "artist": "Rochelle Jordan",
     "checked": "2026-12-11"
   }
 }

@@ -1,7 +1,7 @@
 {
   "sources": {
     "9e28cd79-7a4c-4f19-ac8c-7818568c4c1f": {
-      "checked": "2026-12-08",
+      "checked": "2026-12-11",
       "ids": [
         "002d50e4-1833-3359-b09a-ac0c084980b6",
         "0035e81f-3d7b-3334-a4b1-f3e9949cdd15",
@@ -873,6 +873,7 @@
         "d20fb182-da98-47dc-91af-b55899a9eb6e",
         "d24e94ad-80e2-405d-b20a-8fd6927213dd",
         "d290e61c-7206-3ba9-a8d1-d1ac2ff52983",
+        "d2ab5974-f8b2-435f-bd8c-421b6ea98f76",
         "d2df1a2d-4da1-40a3-a825-5674ce117579",
         "d2ec4a39-80d1-35f8-a674-0596ccd47333",
         "d2f6dc8a-007f-4d3c-82d9-d8e0e80921a8",
@@ -2152,8 +2153,10 @@
         "d64cac82-bb96-361f-9cc0-6f01dafac09c": "2004.09.29",
         "34315f68-08a5-3637-8da7-deaad8f45514": "2006.11.13",
         "56e9fc31-653b-46c6-87e0-8973df473a29": "2011.02.07",
-        "03961b3f-23aa-4331-91dc-5598a3f3b0e6": "2019.06.04"
-      }
+        "03961b3f-23aa-4331-91dc-5598a3f3b0e6": "2019.06.04",
+        "d2ab5974-f8b2-435f-bd8c-421b6ea98f76": "2026.03.20"
+      },
+      "last_attempt": "2026-12-11"
     },
     "0d8822f8-0da9-4a00-8b97-fa7f8683aae4": {
       "checked": "2026-12-08",
@@ -11842,6 +11845,7 @@
     "e0683a54-bd60-4657-abf9-2fff5a3a6847",
     "e0dd6ed3-ae56-4906-8a16-0b95a09f1695",
     "e0fdb431-0109-420d-8a37-f99eaeb4d671",
+    "e1133463-eef2-4d8f-a3c9-178fcf314a2e",
     "e11aa3a6-9820-483c-98f8-603b5823178b",
     "e20e0bc0-4660-461b-8ac7-14ad2459cda6",
     "e21fb67e-f3dc-4c02-b060-1e3d70e00504",
@@ -11981,16 +11985,6 @@
       "published": "2026-10-09",
       "last_attempt": "2026-12-11"
     },
-    "url:https://pitchfork.com/reviews/albums/300skullsandcounting-jenny-sparks-this-is-spa-town": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/300skullsandcounting-jenny-sparks-this-is-spa-town/",
-      "headline": "THIS IS SPA TOWN!",
-      "host": "pitchfork.com",
-      "title": "THIS IS SPA TOWN!",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-10-01"
-    },
     "url:https://pitchfork.com/reviews/albums/tinashe-popstar": {
       "source": "Pitchfork · Best New Albums",
       "source_url": "https://pitchfork.com/reviews/albums/tinashe-popstar/",
@@ -11999,7 +11993,8 @@
       "title": "Popstar",
       "artist": "",
       "title_only": true,
-      "published": "2026-09-30"
+      "published": "2026-09-30",
+      "last_attempt": "2026-12-11"
     },
     "url:https://pitchfork.com/reviews/albums/gilla-band-pugnello": {
       "source": "Pitchfork · Best New Albums",
@@ -12170,24 +12165,6 @@
       "artist": "",
       "published": "2026-10-13",
       "last_attempt": "2026-12-11"
-    },
-    "url:https://stereogum.com/2513341/album-of-the-week-cameron-winter-live-at-carnegie-hall/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2513341/album-of-the-week-cameron-winter-live-at-carnegie-hall/reviews/album-of-the-week/",
-      "headline": "Cameron Winter Live At Carnegie Hall",
-      "host": "stereogum.com",
-      "title": "Cameron Winter Live At Carnegie Hall",
-      "artist": "",
-      "published": "2026-10-06"
-    },
-    "url:https://stereogum.com/2512728/album-of-the-week-greg-freeman-all-set-the-bone/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2512728/album-of-the-week-greg-freeman-all-set-the-bone/reviews/album-of-the-week/",
-      "headline": "Greg Freeman All Set The Bone",
-      "host": "stereogum.com",
-      "title": "Greg Freeman All Set The Bone",
-      "artist": "",
-      "published": "2026-09-29"
     },
     "url:https://stereogum.com/2511953/album-of-the-week-gilla-band-pugnello/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
