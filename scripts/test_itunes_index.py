@@ -47,6 +47,9 @@ class TestPreview(unittest.TestCase):
     assert path=='lookup' and params['id']==6778540217
     return [c,dict(t,trackNumber=2),t]
   self.assertEqual(resolve(a,C())['title'],'The Angelus')
+ def test_missing_catalog_sample_does_not_prevent_preview(self):
+  a=dict(self.a);a.pop('sample_tracks')
+  result=first_track(a,self.c,[self.t]);self.assertEqual(result['title'],'So What');self.assertTrue(valid_url(result['url']))
  def test_retry_502(self):
   client=mod.Client();err=urllib.error.HTTPError('https://itunes.apple.com/search',502,'Bad Gateway',{},None)
   with patch.object(client,'wait') as wait, patch('urllib.request.urlopen',side_effect=[err,io.BytesIO(b'{"results":[]}')]):

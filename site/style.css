@@ -205,3 +205,10 @@ dialog[open]{animation:needle-modal-in .24s cubic-bezier(.2,.8,.2,1) both}dialog
 .authentic-vinyl-crop{clip-path:circle(50% at 50% 50%);animation:none}
 .authentic-vinyl-image{animation:none}
 @media(max-height:500px){.reveal-caption{min-height:28px;padding-bottom:14px}.reveal-caption .vinyl-edition-note{transform:translate(-50%,-14px);max-height:14px}}
+
+/* 0.3.10 — independent composited rotation; stable reveal layout. */
+.reveal-rotor{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
+.reveal-type{flex:none}
+.reveal-disc{will-change:opacity;backface-visibility:visible}
+.reveal-disc.authentic-vinyl{clip-path:none;overflow:visible}
+.authentic-vinyl-crop{clip-path:none;overflow:hidden;border-radius:50%}

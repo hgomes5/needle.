@@ -114,7 +114,7 @@ def main():
         try:
             r=resolve(a,client);completed+=1;consecutive=0
             if not r:missing+=1
-            print('Preview album:',json.dumps({'id':i,'artist':a['artist'],'album':a['title'],'status':'matched' if r else 'no_match','track':r.get('title') if r else None,'sample':(a.get('sample_tracks') or [None])[0]},ensure_ascii=False),flush=True)
+            print('Preview album:',json.dumps({'id':i,'artist':a['artist'],'album':a['title'],'status':'matched' if r else 'no_match','track':r.get('title') if r else None,'catalog_first_track':(a.get('sample_tracks') or [None])[0],'preview_url_present':bool(r and valid_url(r.get('url'))),'audio_host':urllib.parse.urlsplit(r['url']).hostname if r else None},ensure_ascii=False),flush=True)
             if r: index[i]=dict(r,checked=today.isoformat());added+=1
             elif not old.get('url'):index[i]={'album':a['title'],'artist':a['artist'],'checked':today.isoformat()}
             # Keep previous successful links in case a transient empty result occurs.
