@@ -57,6 +57,23 @@ jobs:
             git commit -m 'needle: atualização da agenda e catálogo'
             git push origin HEAD:main
           fi
+      - name: Recuperar índice de imagens de vinil autorizadas
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: .needle-cache/vinyl-art.json
+          key: needle-vinyl-art-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: needle-vinyl-art-v1-
+      - name: Identificar imagens de vinil (Fanart.tv, Discogs, CAA)
+        env:
+          FANART_API_KEY: ${{ secrets.FANART_API_KEY }}
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          VINYL_ART_PERMITTED_SOURCES: ${{ vars.VINYL_ART_PERMITTED_SOURCES }}
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          python -m pip install Pillow
+          python -u scripts/vinyl_art.py --budget 6
       - name: Preparar capas para partilha
         continue-on-error: true
         run: python scripts/share_art.py
