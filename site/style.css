@@ -183,3 +183,11 @@ dialog[open]{animation:needle-modal-in .24s cubic-bezier(.2,.8,.2,1) both}dialog
 .stars button.rating-half:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:3px;z-index:1}
 @media (hover:hover) and (pointer:fine){.stars button.rating-half:hover{color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){.top nav.slider-ready .nav-indicator{transition:none}}
+
+/* 0.3.7: authentic disk remains intact during spin; sleeve appears only during docking. */
+.reveal-disc.authentic-vinyl{background:none;box-shadow:none;border-radius:50%;overflow:visible;filter:drop-shadow(0 20px 34px #0008)}
+.authentic-vinyl-image{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;border-radius:50%;animation:vinyl-art-in .25s ease both}
+@keyframes vinyl-art-in{from{opacity:0}to{opacity:1}}
+.has-authentic-vinyl .reveal-hole{visibility:hidden}
+.has-authentic-vinyl .reveal-label{opacity:0}
+.vinyl-art-credit{color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
