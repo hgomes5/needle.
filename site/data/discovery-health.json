@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "added_seed": 0,
   "added_online": 0,
   "sources": [
@@ -41,7 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Stereogum · Album of the Week",
+      "source": "Pitchfork · Best New Albums",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -56,7 +56,7 @@
   "genres_repaired": 0,
   "indexed": 3160,
   "pending_index": 2663,
-  "pending_feed": 75,
+  "pending_feed": 71,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,10 +67,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 3
+    "recent_feeds": 9
   },
   "http_failures": {
-    "musicbrainz.org": 3
+    "musicbrainz.org": 5
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,13 +80,14 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 3
+    "musicbrainz.org": 9,
+    "query.wikidata.org": 1
   },
   "total": 501,
   "counts": {
     "recent": 50,
     "classic": 451,
-    "available_classic": 447,
+    "available_classic": 446,
     "available_recent": 41
   },
   "genres": {
@@ -147,7 +148,7 @@
     "avant-garde metal": 1,
     "baroque pop": 2,
     "bedroom pop": 2,
-    "blackgaze": 2,
+    "blackgaze": 1,
     "blues": 3,
     "blues rock": 1,
     "boom bap": 2,
@@ -221,7 +222,7 @@
     "hardcore hip hop": 6,
     "hauntology": 1,
     "heartland rock": 1,
-    "hip hop": 63,
+    "hip hop": 62,
     "hip house": 1,
     "hip-hop": 1,
     "holy minimalism": 1,
@@ -281,7 +282,7 @@
     "punk": 8,
     "qawwali": 1,
     "r&b": 12,
-    "rage": 3,
+    "rage": 2,
     "reggaeton": 4,
     "rock": 108,
     "salsa": 1,
@@ -309,7 +310,7 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 13,
+    "reserved_or_past": 14,
     "missing_genre": 36
   },
   "classified": 464,

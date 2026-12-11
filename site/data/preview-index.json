@@ -15,7 +15,7 @@
   "57abbb77-2308-4813-8367-e17f34d99238": {
     "album": "Pugnello",
     "artist": "Gilla Band",
-    "checked": "2026-12-10"
+    "checked": "2026-12-11"
   },
   "5239ece6-5174-415a-ab2f-3b146645f977": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/31/cc/2f31cc66-34e6-5985-6725-3e2caec797b0/mzaf_10614476199641417676.plus.aac.p.m4a",
@@ -201,5 +201,65 @@
     "album": "It Goes On",
     "artist": "Westside Cowboy",
     "checked": "2026-12-10"
+  },
+  "f7479a73-66a7-41be-9f77-9e70828a5809": {
+    "album": "Die Lit",
+    "artist": "Playboi Carti",
+    "checked": "2026-12-11"
+  },
+  "sofie-biva": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1b/e8/3e/1be83ef8-8eec-cdce-abcc-c96f1a135f19/mzaf_16086024331696907923.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/juaduddanya/6776768833?i=6776768838&uo=4",
+    "title": "Juaduddanya",
+    "album": "Bivabippabualukka",
+    "artist": "Sofie Birch",
+    "checked": "2026-12-11"
+  },
+  "worldpeace-tea": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/68/cd/3a68cdf9-5486-2a23-bdcd-4067c23ef815/mzaf_5409520232396352449.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/schools-out/6812472458?i=6812472459&uo=4",
+    "title": "School's Out!",
+    "album": "Stick Around For Tea",
+    "artist": "Worldpeace DMT",
+    "checked": "2026-12-11"
+  },
+  "00456e95-4609-47a4-b5c8-772ee0728433": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/73/0d/84/730d848c-10ee-833f-03b0-7004c3f21962/mzaf_13187861763733048412.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/intro/1725499980?i=1725499982&uo=4",
+    "title": "Intro",
+    "album": "Hovvdy",
+    "artist": "Hovvdy",
+    "checked": "2026-12-11"
+  },
+  "01921d99-9d15-3fce-8734-46e58327cfb7": {
+    "album": "It Takes a Nation of Millions to Hold Us Back",
+    "artist": "Public Enemy",
+    "checked": "2026-12-11"
+  },
+  "02926e8c-e861-4c8a-9060-0d5dd401d568": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/ae/af/bcaeaff4-2c3e-946c-3026-7ed387ef2e96/mzaf_7061221233639147864.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/installation/1709186639?i=1709186640&uo=4",
+    "title": "Installation",
+    "album": "Changing Channels",
+    "artist": "Pangaea",
+    "checked": "2026-12-11"
+  },
+  "02c033c9-f660-48cb-9927-531a02a6bd9a": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/1c/fe/27/1cfe2718-96de-621d-e00b-d713ee9e58f3/mzaf_1879449015690737158.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/sol-luna/1721039988?i=1721039994&uo=4",
+    "title": "Sol Luna",
+    "album": "Hug of Thunder",
+    "artist": "Broken Social Scene",
+    "checked": "2026-12-11"
+  },
+  "03961b3f-23aa-4331-91dc-5598a3f3b0e6": {
+    "album": "ZUU",
+    "artist": "Denzel Curry",
+    "checked": "2026-12-11"
+  },
+  "03aab5cc-3015-47bf-a7c5-3c37c0265f2b": {
+    "album": "A mulher do fim do mundo",
+    "artist": "Elza Soares",
+    "checked": "2026-12-11"
   }
 }
