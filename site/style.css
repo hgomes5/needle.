@@ -191,3 +191,8 @@ dialog[open]{animation:needle-modal-in .24s cubic-bezier(.2,.8,.2,1) both}dialog
 .has-authentic-vinyl .reveal-hole{visibility:hidden}
 .has-authentic-vinyl .reveal-label{opacity:0}
 .vinyl-art-credit{color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+/* 0.3.8: circular viewport of an original photo; no modified image file. */
+.authentic-vinyl-crop{display:block;position:absolute;inset:0;overflow:hidden;border-radius:50%;pointer-events:none;animation:vinyl-art-in .25s ease both}
+.authentic-vinyl-crop .authentic-vinyl-image{position:absolute;max-width:none;max-height:none;object-fit:fill;border-radius:0;animation:none}
+@media (prefers-reduced-motion:reduce){.authentic-vinyl-crop,.authentic-vinyl-image{animation:none}}

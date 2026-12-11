@@ -45,10 +45,11 @@ class Test(unittest.TestCase):
         self.assertEqual(self.run_build(Error())['a']['provider'],'discogs')
     def test_explicit_vinyl_variants_and_missing_type(self):
         rows=[{'url':F,'disc':'1','format':'12-inch Vinyl'}, {'url':F,'disc':'1'}, {'url':F,'disc':'1','disc_type':'CD'}]
-        stats={};self.assertEqual(len(fanart_candidates({'albums':[{'release_group_id':GID,'cdart':rows}]},GID,stats)),1)
+        stats={};self.assertEqual(len(fanart_candidates({'albums':[{'release_group_id':GID,'cdart':rows}]},GID,stats)),2)
         self.assertEqual(stats,{'raw_cdart':3,'unclassified_disc':1,'cd_or_other_disc':1})
-    def test_missing_type_manual_approval_only(self):
-        doc={'cdart':[{'url':F,'disc':'1'}]};self.assertEqual(fanart_candidates(doc,GID),[])
+    def test_missing_type_visual_review(self):
+        doc={'cdart':[{'url':F,'disc':'1'}]};self.assertTrue(fanart_candidates(doc,GID)[0]['unclassified'])
+        self.assertIsNone(select(fanart_candidates(doc,GID),Mock(),{}, {'fanart'}))
         self.assertEqual(len(fanart_candidates(doc,GID,{}, {F:{'full_disc':True,'permission':'test'}})),1)
     def test_jpeg_centered_record(self):
         im=Image.new('RGB',(600,600),'white');ImageDraw.Draw(im).ellipse((5,5,594,594),fill='#202020');ImageDraw.Draw(im).ellipse((220,220,380,380),fill='red');b=io.BytesIO();im.save(b,'JPEG');raw=b.getvalue()

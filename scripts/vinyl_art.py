@@ -7,11 +7,12 @@ from urllib.parse import urlparse, urlencode
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from PIL import Image
+from vinyl_geometry import inspect_record
 from zoneinfo import ZoneInfo
 
 ORDER=('fanart','discogs','caa')
 UUID=re.compile(r'^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$',re.I)
-UA='needle/0.3.7-hotfix (public music discovery; https://github.com/)'
+UA='needle/0.3.8 (public music discovery; https://github.com/)'
 SOURCES={'fanart':'Fanart.tv','discogs':'Discogs','caa':'Cover Art Archive'}
 HOSTS={'fanart':('fanart.tv',),'discogs':('discogs.com','discogsusercontent.com'),'caa':('coverartarchive.org','archive.org')}
 ROOT=Path(__file__).resolve().parents[1]
@@ -67,14 +68,14 @@ def fanart_candidates(doc,gid,stats=None,approved=None):
         is_vinyl=lambda v: bool(re.search(r'\b(?:vinyl|lp)\b',v))
         is_cd=lambda v: bool(re.search(r'\b(?:cd|compact disc|sacd|dvd|blu.?ray)\b',v))
         if any(is_cd(v) for v in types):bump(stats,'cd_or_other_disc');continue
-        # The filename is NOT reliable proof of medium (the album title may contain
-        # "vinyl"), so missing types remain unclassified pending manual review.
+        # The filename is NOT reliable proof of medium. Missing/unknown types
+        # are sent through a stricter visual check; explicit CDs are excluded.
         if not any(is_vinyl(v) for v in types):
             bump(stats,'unclassified_disc' if not types else 'unknown_disc_type')
-            if not approved_image((approved or {}).get(u)):continue
+            # Keep unclassified candidates for strict visual review in select().
         if str(i.get('disc','1')).strip().lower() not in ('1','01','','a','side a'):bump(stats,'other_disc');continue
-        found.append({'provider':'fanart','url':u,'source':u, 'description':'Vinil · imagem da comunidade','likes':number(i.get('likes')),'image_id':str(i.get('id',''))})
-    return sorted(found,key=lambda r:(-r['likes'],r['image_id']))
+        found.append({'provider':'fanart','url':u,'source':u, 'description':'Vinil · imagem da comunidade','likes':number(i.get('likes')),'image_id':str(i.get('id','')),'unclassified':not any(is_vinyl(v) for v in types)})
+    return sorted(found,key=lambda r:(r['unclassified'],-r['likes'],r['image_id']))
 
 
 def opaque_record(raw):
@@ -116,6 +117,7 @@ def caa_candidates(doc,rid):
         if im.get('approved') is not True or 'Medium' not in im.get('types',[]) or im.get('front') or im.get('back'):continue
         # Explicit disc 2 or later excluded; opaque/ambiguous scans require review.
         comment=str(im.get('comment',''))
+        if re.search(r'\b(?:label|etiqueta|inner sleeve|liner|booklet)\b',comment,re.I):continue
         if re.search(r'\b(?:disc|disk|record|vinyl|lp|side)\s*(?:[2-9]|[B-D])\b',comment,re.I):continue
         u=https(im.get('image'))
         if url_ok(u,'caa'):out.append({'provider':'caa','url':u,'source':'https://musicbrainz.org/release/'+rid,'description':'Vinil · edição MusicBrainz / CAA','image_id':str(im.get('id','')),'medium_comment':comment})
@@ -135,11 +137,12 @@ def discogs_candidates(rel):
     return out
 
 class Client:
-    def __init__(self):self.blocked=set();self.counts={};self.last={}
+    def __init__(self):self.blocked=set();self.counts={};self.last={};self.deadline=time.monotonic()+360
     def request(self,url,provider,headers=None,cap=3_000_000):
         if provider in self.blocked:raise RuntimeError('provider deferred')
         for attempt in range(2):
-            if self.counts.get(provider,0)>=60:raise RuntimeError('budget')
+            if time.monotonic()>=self.deadline:raise RuntimeError('budget')
+            if self.counts.get(provider,0)>=(120 if provider.endswith('-image') else 60):raise RuntimeError('budget')
             delay=2.2 if provider=='mb' else .5
             time.sleep(max(0,delay-(time.monotonic()-self.last.get(provider,0))))
             self.last[provider]=time.monotonic();self.counts[provider]=self.counts.get(provider,0)+1
@@ -178,19 +181,24 @@ def approved_image(v):return isinstance(v,dict) and v.get('full_disc') is True a
 def select(candidates,client,approved,allowed,stats=None):
     # Prioritise exact reviewed URLs, then transparent-friendly files. Deduplicate.
     unique=list({r['url']:r for r in candidates}.values())
-    unique.sort(key=lambda r:(not approved_image(approved.get(r['url'])), not urlparse(r['url']).path.lower().endswith(('.png','.webp'))))
+    unique.sort(key=lambda r:(not approved_image(approved.get(r['url'])),bool(r.get('unclassified')),not urlparse(r['url']).path.lower().endswith(('.png','.webp'))))
     for r in unique[:10]:
         permission=approved.get(r['url']);explicit=approved_image(permission)
         if not explicit and r['provider'] not in allowed:bump(stats,'not_permitted');continue
         if explicit:
             bump(stats,'approved');return {**r,'credit':str(permission.get('credit') or SOURCES[r['provider']])}
-        if r['provider']=='caa' and not re.search(r'\b(?:vinyl|record|lp|disco)\b',r.get('medium_comment',''),re.I):bump(stats,'ambiguous_medium');continue
+        ambiguous=bool(r.get('unclassified')) or (r['provider']=='caa' and not re.search(r'\b(?:vinyl|record|lp|disco)\b',r.get('medium_comment',''),re.I))
+        if ambiguous:bump(stats,'visual_medium_review')
         try:
             bump(stats,'image_attempts');raw=client.image(r) or b''
-            if disk_png(raw):bump(stats,'accepted_alpha');return {**r,'credit':SOURCES[r['provider']]}
-            if r['provider'] in ('discogs','caa') and opaque_record(raw):
-                bump(stats,'accepted_opaque');return {**r,'credit':SOURCES[r['provider']]}
-            bump(stats,'rejected_geometry')
+            if not ambiguous and disk_png(raw):bump(stats,'accepted_alpha');return {**r,'credit':SOURCES[r['provider']],'method':'original-alpha'}
+            if not ambiguous and r['provider'] in ('discogs','caa') and opaque_record(raw):
+                bump(stats,'accepted_opaque');return {**r,'credit':SOURCES[r['provider']],'method':'original-photo'}
+            result=inspect_record(raw,ambiguous=ambiguous)
+            if result:
+                bump(stats,'accepted_visual_medium' if ambiguous else 'accepted_crop')
+                return {**r,'credit':SOURCES[r['provider']],'crop':result['crop'],'method':result['method']}
+            bump(stats,'ambiguous_medium' if ambiguous else 'rejected_geometry')
         except Exception as e:
             if str(e)=='provider deferred':bump(stats,'image_deferred')
             elif str(e)=='budget':bump(stats,'image_budget')
@@ -205,14 +213,14 @@ def build(site,cache_path,budget,client=None,env=None,now=None,approved=None):
     # Discogs requires specific permission to publish/reuse photos; opt-in is separate from authentication.
     key=env.get('FANART_API_KEY','');token=env.get('DISCOGS_TOKEN','')
     import hashlib
-    config='hotfix-1|'+','.join(sorted(allowed))+f'|fanart:{bool(key)}|discogs:{bool(token)}|'+hashlib.sha256(json.dumps(approved,sort_keys=True).encode()).hexdigest()
-    cache=load(cache_path,{});old=cache.get('art',{});checked=cache.get('checked',{}) if cache.get('config')==config else {}; attempts=cache.get('attempts',{}) if cache.get('config')==config else {}
+    config='geometry-2|'+','.join(sorted(allowed))+f'|fanart:{bool(key)}|discogs:{bool(token)}|'+hashlib.sha256(json.dumps(approved,sort_keys=True).encode()).hexdigest()
+    cache=load(cache_path,{});old=cache.get('art',{});checked=cache.get('checked',{}) if cache.get('config')==config else {}; attempts=cache.get('attempts',{})
     # No Discogs API image URLs kept in cross-run cache. Drop any item whose permission has been removed.
     art={k:v for k,v in old.items() if v.get('provider') in ('fanart','caa') and url_ok(v.get('url'),v['provider']) and (v['provider'] in allowed or approved_image(approved.get(v['url'])))}
     catalog=load(site/'data/catalog.json',[]);agenda=load(site/'data/agenda.json',{});albums={a['id']:a for a in catalog};art={k:v for k,v in art.items() if k in albums and v.get('mbid')==albums[k].get('mbid')}
     priority=[v.get('id') for d,v in sorted(agenda.items()) if d>=today.isoformat()][:4];rest=sorted(albums,key=lambda k:(attempts.get(k,''),checked.get(k,''),k));ids=list(dict.fromkeys(priority+rest));attempted=0;stats={p:0 for p in ORDER};failures={p:0 for p in ORDER};deferred={p:0 for p in ORDER};details={p:{} for p in ORDER}
     for aid in ids:
-        if attempted>=budget:break
+        if attempted>=budget or time.monotonic()>=getattr(client,'deadline',float('inf')):break
         a=albums.get(aid);gid=a.get('mbid','') if a else ''
         if not a or not UUID.fullmatch(str(gid)):continue
         if checked.get(aid,'')>(today-dt.timedelta(days=14)).isoformat() and aid not in priority:continue
@@ -246,7 +254,7 @@ def build(site,cache_path,budget,client=None,env=None,now=None,approved=None):
                 selected=select(candidates,client,approved,allowed,details[provider])
                 if sum(details[provider].get(k,0) for k in ('image_error','image_deferred','image_budget'))>errors_before:failed=True
                 if selected:
-                    selected.pop('medium_comment',None)
+                    selected.pop('medium_comment',None);selected.pop('unclassified',None)
                     selected['mbid']=gid
                     if provider=='discogs':selected['expires_at']=(now+dt.timedelta(hours=6)).isoformat()
                     break
@@ -256,6 +264,7 @@ def build(site,cache_path,budget,client=None,env=None,now=None,approved=None):
                 else:failures[provider]+=1
                 msg=str(e) if isinstance(e,RuntimeError) and re.fullmatch(r'HTTP \d+|provider deferred|budget',str(e)) else type(e).__name__;print('Vinyl art:',provider,aid,msg)
         if selected:
+            print('Vinyl art selected:',json.dumps({'id':aid,'artist':a.get('artist'),'title':a.get('title'),'provider':selected['provider'],'image':urlparse(selected['url']).path.rsplit('/',1)[-1] if selected['provider']=='discogs' else selected['url'],'source':selected['source'],'method':selected.get('method','manual'),'crop':selected.get('crop')},ensure_ascii=False))
             previous=art.get(aid)
             if not previous or not failed or ORDER.index(selected['provider'])<=ORDER.index(previous['provider']):art[aid]=selected
         elif not failed:art.pop(aid,None)
@@ -266,4 +275,4 @@ def build(site,cache_path,budget,client=None,env=None,now=None,approved=None):
     print('Vinyl art health:',json.dumps({'attempted':attempted,'candidates':stats,'failures':failures,'deferred':deferred,'details':details,'available':{p:sum(v['provider']==p for v in art.values()) for p in ORDER},'fanart_configured':bool(key),'discogs_configured':bool(token),'permitted_sources':sorted(allowed),'requests':getattr(client,'counts',{})},ensure_ascii=False));return art
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--budget',type=int,default=6);p.add_argument('--site',type=Path,default=ROOT/'site');p.add_argument('--cache',type=Path,default=ROOT/'.needle-cache/vinyl-art.json');a=p.parse_args();build(a.site,a.cache,max(0,a.budget))
+    p=argparse.ArgumentParser();p.add_argument('--budget',type=int,default=15);p.add_argument('--site',type=Path,default=ROOT/'site');p.add_argument('--cache',type=Path,default=ROOT/'.needle-cache/vinyl-art.json');a=p.parse_args();build(a.site,a.cache,max(0,a.budget))
