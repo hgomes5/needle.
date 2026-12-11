@@ -1,7 +1,7 @@
 {
   "date": "2026-12-11",
   "added_seed": 0,
-  "added_online": 1,
+  "added_online": 0,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -41,19 +41,8 @@
       "filtered": 20
     },
     {
-      "source": "Pitchfork · Best New Albums",
-      "status": "unmatched",
-      "headline": "Popstar"
-    },
-    {
-      "source": "Pitchfork · Best New Album",
-      "status": "ok",
-      "candidates": 1074,
-      "method": "json"
-    },
-    {
-      "source": "MusicBrainz · batch",
-      "status": "error",
+      "source": "Stereogum · Album of the Week",
+      "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
     {
@@ -63,13 +52,11 @@
     }
   ],
   "reclassified": 0,
-  "added_online_by_kind": {
-    "recent": 1
-  },
+  "added_online_by_kind": {},
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 64,
+  "pending_feed": 70,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -80,9 +67,7 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 16,
-    "recent_index": 1,
-    "recent_albums": 1
+    "recent_feeds": 10
   },
   "http_failures": {
     "musicbrainz.org": 5
@@ -95,8 +80,7 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 18,
-    "query.wikidata.org": 1
+    "musicbrainz.org": 10
   },
   "total": 502,
   "counts": {
@@ -334,5 +318,8 @@
     "classic": 3000,
     "recent": 500
   },
-  "warnings": []
+  "warnings": [
+    "No online albums added this run (see source diagnostics).",
+    "No new recent albums collected this run."
+  ]
 }

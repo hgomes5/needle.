@@ -12528,6 +12528,64 @@
       "artist": "",
       "published": "2026-12-08",
       "last_attempt": "2026-12-10"
+    },
+    "url:https://pitchfork.com/reviews/albums/jess-williamson-a-mile-south-of-heaven": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/jess-williamson-a-mile-south-of-heaven/",
+      "headline": "A Mile South of Heaven",
+      "host": "pitchfork.com",
+      "title": "A Mile South of Heaven",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-13"
+    },
+    "url:https://pitchfork.com/reviews/albums/marina-herlop-dja-dja": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/marina-herlop-dja-dja/",
+      "headline": "Dja Dja",
+      "host": "pitchfork.com",
+      "title": "Dja Dja",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-12"
+    },
+    "url:https://pitchfork.com/reviews/albums/300skullsandcounting-jenny-sparks-this-is-spa-town": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/300skullsandcounting-jenny-sparks-this-is-spa-town/",
+      "headline": "THIS IS SPA TOWN!",
+      "host": "pitchfork.com",
+      "title": "THIS IS SPA TOWN!",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-10-01"
+    },
+    "url:https://stereogum.com/2515021/album-of-the-week-josh-johnson-animative/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2515021/album-of-the-week-josh-johnson-animative/reviews/album-of-the-week/",
+      "headline": "Josh Johnson Animative",
+      "host": "stereogum.com",
+      "title": "Josh Johnson Animative",
+      "artist": "",
+      "published": "2026-10-20",
+      "last_attempt": "2026-12-11"
+    },
+    "url:https://stereogum.com/2513341/album-of-the-week-cameron-winter-live-at-carnegie-hall/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2513341/album-of-the-week-cameron-winter-live-at-carnegie-hall/reviews/album-of-the-week/",
+      "headline": "Cameron Winter Live At Carnegie Hall",
+      "host": "stereogum.com",
+      "title": "Cameron Winter Live At Carnegie Hall",
+      "artist": "",
+      "published": "2026-10-06"
+    },
+    "url:https://stereogum.com/2512728/album-of-the-week-greg-freeman-all-set-the-bone/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2512728/album-of-the-week-greg-freeman-all-set-the-bone/reviews/album-of-the-week/",
+      "headline": "Greg Freeman All Set The Bone",
+      "host": "stereogum.com",
+      "title": "Greg Freeman All Set The Bone",
+      "artist": "",
+      "published": "2026-09-29"
     }
   },
   "rejected": {
