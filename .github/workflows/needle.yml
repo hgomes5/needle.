@@ -1,5 +1,7 @@
 name: needle — atualizar e publicar
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '17 3,15 * * *'
@@ -72,8 +74,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: |
-          python -m pip install Pillow
-          python -u scripts/vinyl_art.py --budget 6
+          python -m pip install Pillow opencv-python-headless
+          python -u scripts/vinyl_art.py --budget 15
       - name: Preparar capas para partilha
         continue-on-error: true
         run: python scripts/share_art.py
