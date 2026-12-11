@@ -27,7 +27,7 @@
     {
       "source": "Bandcamp Daily · Album of the Day",
       "status": "ok",
-      "candidates": 14,
+      "candidates": 15,
       "entries": 38,
       "unparsed": 0,
       "filtered": 0
@@ -41,7 +41,12 @@
       "filtered": 20
     },
     {
-      "source": "Stereogum · Album of the Week",
+      "source": "Bandcamp Daily · Album of the Day",
+      "status": "unmatched",
+      "headline": "Justice, “Grand Theft Auto VI: Original Score”"
+    },
+    {
+      "source": "Pitchfork · Best New Albums",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -56,7 +61,7 @@
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 70,
+  "pending_feed": 72,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
