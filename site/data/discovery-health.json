@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "added_seed": 0,
   "added_online": 0,
   "sources": [
@@ -41,12 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Bandcamp Daily · Album of the Day",
-      "status": "unmatched",
-      "headline": "Justice, “Grand Theft Auto VI: Original Score”"
-    },
-    {
-      "source": "Pitchfork · Best New Albums",
+      "source": "Stereogum · Album of the Week",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -61,7 +56,7 @@
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 72,
+  "pending_feed": 70,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -72,7 +67,7 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 10
+    "recent_feeds": 11
   },
   "http_failures": {
     "musicbrainz.org": 5
@@ -85,28 +80,29 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 10
+    "musicbrainz.org": 11,
+    "query.wikidata.org": 1
   },
   "total": 502,
   "counts": {
     "recent": 51,
     "classic": 451,
     "available_classic": 446,
-    "available_recent": 42
+    "available_recent": 41
   },
   "genres": {
     "Afrobeat": 1,
     "Alternative R&B": 1,
     "Alternative Rock": 2,
     "Americana": 1,
-    "Art Pop": 2,
+    "Art Pop": 1,
     "Baroque Pop": 1,
     "Bluegrass": 1,
     "Classical": 1,
     "Country": 1,
     "Dream Pop": 1,
     "Drum and Bass": 1,
-    "Eletrónica": 3,
+    "Eletrónica": 2,
     "Experimental": 1,
     "Folk": 1,
     "Folk Rock": 1,
@@ -314,7 +310,7 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 14,
+    "reserved_or_past": 15,
     "missing_genre": 37
   },
   "classified": 464,
@@ -325,6 +321,7 @@
   },
   "warnings": [
     "No online albums added this run (see source diagnostics).",
+    "Low recent-album reserve (<42; about 60 days at 70%).",
     "No new recent albums collected this run."
   ]
 }

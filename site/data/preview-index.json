@@ -89,7 +89,7 @@
   "70f8bf0b-3d10-443a-9e80-7a34a2012dc2": {
     "album": "SWALLOW!",
     "artist": "Shygirl",
-    "checked": "2026-12-10"
+    "checked": "2026-12-12"
   },
   "71376977-e4e5-487d-9c1d-2cb6b5f95a7d": {
     "album": "Um Corpo Preto",
@@ -208,7 +208,7 @@
   "f7479a73-66a7-41be-9f77-9e70828a5809": {
     "album": "Die Lit",
     "artist": "Playboi Carti",
-    "checked": "2026-12-11"
+    "checked": "2026-12-12"
   },
   "sofie-biva": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1b/e8/3e/1be83ef8-8eec-cdce-abcc-c96f1a135f19/mzaf_16086024331696907923.plus.aac.p.m4a",
@@ -625,5 +625,54 @@
     "album": "So Much Fun",
     "artist": "Young Thug",
     "checked": "2026-12-11"
+  },
+  "24fd0887-9e83-42e3-b27e-e7f89ead4c03": {
+    "album": "Norman Fucking Rockwell!",
+    "artist": "Lana Del Rey",
+    "checked": "2026-12-12"
+  },
+  "25267682-bdfc-435a-b6a7-89c266f7d0e8": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/aa/93/0faa9311-cd5a-f7b8-e42c-87bf48556472/mzaf_3981490562860124883.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/the-stargate-tablet-i/1756051276?i=1756051277&uo=4",
+    "title": "The Stargate [Tablet I]",
+    "album": "Absolute Elsewhere",
+    "artist": "Blood Incantation",
+    "checked": "2026-12-12"
+  },
+  "26e50192-3b06-4556-952c-36d86c4253e3": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3a/af/b8/3aafb85e-c3c9-e385-c2ec-093c1113bd29/mzaf_7894775811075608938.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/after-all/1621299044?i=1621299047&uo=4",
+    "title": "After All",
+    "album": "God Save the Animals",
+    "artist": "Alex G",
+    "checked": "2026-12-12"
+  },
+  "26e7d405-190c-4589-86be-7a3b603b2cce": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/7e/ec/78/7eec7892-5f3f-fa3f-01f2-72c7ea220e96/mzaf_15110142472587444520.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/a-new-day/1128493718?i=1128494171&uo=4",
+    "title": "A New Day",
+    "album": "FRKWYS, Vol. 13: Sunergy",
+    "artist": "Kaitlyn Aurelia Smith & Suzanne Ciani",
+    "checked": "2026-12-12"
+  },
+  "28758285-c1e0-4b97-a014-c21bd1c8f5ec": {
+    "album": "Freetown Sound",
+    "artist": "Blood Orange",
+    "checked": "2026-12-12"
+  },
+  "28978949-804b-4538-a4f9-538b6e2bc665": {
+    "album": "45 Pounds",
+    "artist": "YHWH Nailgun",
+    "checked": "2026-12-12"
+  },
+  "2917ebe8-8dc5-44a3-b04d-de2bc16de4c0": {
+    "album": "Die a Legend",
+    "artist": "Polo G",
+    "checked": "2026-12-12"
+  },
+  "294e4822-77bd-499e-ae6f-4c890d79b699": {
+    "album": "Valentine",
+    "artist": "Snail Mail",
+    "checked": "2026-12-12"
   }
 }
