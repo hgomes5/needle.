@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "added_seed": 0,
   "added_online": 0,
   "sources": [
@@ -41,7 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Stereogum · Album of the Week",
+      "source": "Pitchfork · Best New Albums",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -51,12 +51,12 @@
       "candidates": 0
     }
   ],
-  "reclassified": 0,
+  "reclassified": 1,
   "added_online_by_kind": {},
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 70,
+  "pending_feed": 75,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,10 +67,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 11
+    "recent_feeds": 4
   },
   "http_failures": {
-    "musicbrainz.org": 5
+    "musicbrainz.org": 3
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,15 +80,15 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 11,
+    "musicbrainz.org": 4,
     "query.wikidata.org": 1
   },
   "total": 502,
   "counts": {
-    "recent": 51,
-    "classic": 451,
-    "available_classic": 446,
-    "available_recent": 41
+    "recent": 50,
+    "classic": 452,
+    "available_classic": 447,
+    "available_recent": 39
   },
   "genres": {
     "Afrobeat": 1,
@@ -138,7 +138,7 @@
     "american primitive guitar": 1,
     "americana": 4,
     "art pop": 19,
-    "art punk": 2,
+    "art punk": 1,
     "art rock": 12,
     "atmospheric black metal": 1,
     "atmospheric sludge metal": 3,
@@ -170,7 +170,7 @@
     "country rock": 3,
     "dance punk": 1,
     "dance-pop": 7,
-    "dance-punk": 3,
+    "dance-punk": 2,
     "dancehall": 1,
     "dark ambient": 2,
     "death metal": 5,
@@ -257,7 +257,7 @@
     "new wave": 1,
     "no wave": 2,
     "noise": 2,
-    "noise pop": 4,
+    "noise pop": 3,
     "noise rock": 5,
     "nu jazz": 1,
     "orchestral": 1,
@@ -310,7 +310,7 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 15,
+    "reserved_or_past": 16,
     "missing_genre": 37
   },
   "classified": 464,

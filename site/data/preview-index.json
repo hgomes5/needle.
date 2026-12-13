@@ -89,7 +89,7 @@
   "70f8bf0b-3d10-443a-9e80-7a34a2012dc2": {
     "album": "SWALLOW!",
     "artist": "Shygirl",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
   },
   "71376977-e4e5-487d-9c1d-2cb6b5f95a7d": {
     "album": "Um Corpo Preto",
@@ -122,7 +122,7 @@
   "9ee2c3f0-cc27-40ed-bb62-40c23732adc0": {
     "album": "ULTIMATE LOVE FOREVER",
     "artist": "Lex Walton",
-    "checked": "2026-12-10"
+    "checked": "2026-12-13"
   },
   "akusmi-terra": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f2/4a/af/f24aafca-0db4-0e6c-4a05-6f4475a759e6/mzaf_15434666009794506085.plus.aac.p.m4a",
@@ -208,7 +208,7 @@
   "f7479a73-66a7-41be-9f77-9e70828a5809": {
     "album": "Die Lit",
     "artist": "Playboi Carti",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
   },
   "sofie-biva": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1b/e8/3e/1be83ef8-8eec-cdce-abcc-c96f1a135f19/mzaf_16086024331696907923.plus.aac.p.m4a",
@@ -674,5 +674,52 @@
     "album": "Valentine",
     "artist": "Snail Mail",
     "checked": "2026-12-12"
+  },
+  "297db407-0049-42c3-8640-e05174f3b5b8": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/7e/c3/897ec310-f852-f8a8-7a76-107bdcb4c601/mzaf_2041968152409075799.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/robber/1524055739?i=1524056136&uo=4",
+    "title": "Robber",
+    "album": "Ignorance",
+    "artist": "The Weather Station",
+    "checked": "2026-12-13"
+  },
+  "2b86bcf2-220b-44d3-9ba1-75e1983e0684": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/8d/98/b38d986e-fc10-7932-c911-94f578779977/mzaf_13491494725649151674.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/june-guitar/1815825254?i=1815825255&uo=4",
+    "title": "June Guitar",
+    "album": "Headlights",
+    "artist": "Alex G",
+    "checked": "2026-12-13"
+  },
+  "2b8dd94d-3959-452b-bd3d-c9267336e4ae": {
+    "album": "Gold",
+    "artist": "Alabaster dePlume",
+    "checked": "2026-12-13"
+  },
+  "2c385052-5083-43a2-b1e5-36566d2ae3c0": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d8/6f/87/d86f87fa-386d-d952-d67f-f4562b5905e3/mzaf_5059236617025093492.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/im-that-girl/1636789969?i=1636789992&uo=4",
+    "title": "I'M THAT GIRL",
+    "album": "RENAISSANCE",
+    "artist": "Beyoncé",
+    "checked": "2026-12-13"
+  },
+  "2c5de955-68c8-426b-bcc4-31f71d192e18": {
+    "album": "Whole Lotta Red",
+    "artist": "Playboi Carti",
+    "checked": "2026-12-13"
+  },
+  "2d698e91-b640-452b-894c-57837c91b854": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/f5/9c/97f59c1a-50e1-7501-72b2-d11a737f9a8a/mzaf_13126034381248885208.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/passage-through-the-spheres/1709378543?i=1709378544&uo=4",
+    "title": "Passage Through The Spheres",
+    "album": "All Life Long",
+    "artist": "Kali Malone",
+    "checked": "2026-12-13"
+  },
+  "2e79d576-9906-402f-b04e-0332f10e75f8": {
+    "album": "Powerplant",
+    "artist": "Girlpool",
+    "checked": "2026-12-13"
   }
 }
