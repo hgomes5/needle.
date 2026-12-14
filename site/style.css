@@ -212,3 +212,19 @@ dialog[open]{animation:needle-modal-in .24s cubic-bezier(.2,.8,.2,1) both}dialog
 .reveal-disc{will-change:opacity;backface-visibility:visible}
 .reveal-disc.authentic-vinyl{clip-path:none;overflow:visible}
 .authentic-vinyl-crop{clip-path:none;overflow:hidden;border-radius:50%}
+
+/* 0.3.11 — independent vinyl recall, no daily reveal or audio side effects. */
+[data-hero-art][role="button"]{cursor:pointer}
+[data-hero-art][role="button"]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+html.vinyl-recall-active{overflow:hidden;overscroll-behavior:none}
+.vinyl-recall-stage{position:fixed;inset:0;z-index:25;overflow:hidden;outline:none;cursor:pointer;touch-action:none;isolation:isolate}
+.vinyl-recall-active body>.top,.vinyl-recall-active body>main,.vinyl-recall-active body>footer{opacity:0;pointer-events:none;transition:opacity .55s ease}
+.vinyl-recall-active.vinyl-recall-returning body>.top,.vinyl-recall-active.vinyl-recall-returning body>main,.vinyl-recall-active.vinyl-recall-returning body>footer{opacity:1;transition:opacity .75s ease}
+.vinyl-recall-record{position:absolute;transform-origin:top left;pointer-events:none;isolation:isolate;will-change:transform}
+.vinyl-recall-record .reveal-label img{opacity:1}
+.vinyl-recall-sleeve{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:var(--panel);color:var(--accent);transform-origin:center;will-change:transform,opacity}
+.vinyl-recall-sleeve img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vinyl-recall-credit{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:10px;color:var(--muted);pointer-events:none}
+.vinyl-recall-credit a{pointer-events:auto;color:inherit;text-underline-offset:2px}
+.vinyl-recall-returning .vinyl-recall-credit{opacity:0;transition:opacity .2s ease}
+@media(prefers-reduced-motion:reduce){.vinyl-recall-active body>.top,.vinyl-recall-active body>main,.vinyl-recall-active body>footer{transition:none!important}}
