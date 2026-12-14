@@ -759,5 +759,58 @@
     "album": "Singin’ to an Empty Chair",
     "artist": "Ratboys",
     "checked": "2026-12-14"
+  },
+  "38b46e05-894f-432a-97cb-a3a1219c14bd": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c1/4f/54/c14f5471-1a6a-f8ba-ffcb-aa4923e28971/mzaf_1259143072603119470.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/oxbow/1839033130?i=1839033133&uo=4",
+    "title": "Oxbow",
+    "album": "Saint Cloud",
+    "artist": "Waxahatchee",
+    "checked": "2026-12-14"
+  },
+  "38d0e2a3-06a0-4c2e-ac5d-faf1b2d7e563": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/cb/08/41cb085d-dd4b-4945-0b5c-a2818f46920c/mzaf_7246881895543502029.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/spotlight/1498945382?i=1498945568&uo=4",
+    "title": "Spotlight",
+    "album": "What’s Your Pleasure?",
+    "artist": "Jessie Ware",
+    "checked": "2026-12-14"
+  },
+  "39530af1-9537-463a-a5f7-0f2f8d72365b": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/07/0b/a9/070ba9d2-4764-9e63-98d9-b21e85719b14/mzaf_10689356427575388831.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/ritual-awakening/1114593752?i=1114593861&uo=4",
+    "title": "Ritual Awakening",
+    "album": "Blood Bitch",
+    "artist": "Jenny Hval",
+    "checked": "2026-12-14"
+  },
+  "3b13fa4c-36b8-46b5-bfa1-b9345491565b": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/90/03/15/900315ec-88d0-7fa6-4fc6-852c40074984/mzaf_9858831917701410307.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/falaise/1475361065?i=1475361066&uo=4",
+    "title": "Falaise",
+    "album": "Crush",
+    "artist": "Floating Points",
+    "checked": "2026-12-14"
+  },
+  "3b52b33c-2fee-4c5b-a5a9-c0c793f318c3": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/2e/28/4a2e2811-e8c2-22b3-8bb7-bd08d76e4d84/mzaf_17831832927421551920.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/ive-got-me/1664565397?i=1664566699&uo=4",
+    "title": "I've Got Me",
+    "album": "I’ve Got Me",
+    "artist": "Joanna Sternberg",
+    "checked": "2026-12-14"
+  },
+  "3babad24-7b4f-4c24-93e9-e3a7d2437390": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/4c/97/4c4c97f6-7da6-4414-6280-4577584aca28/mzaf_17058264111201240231.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/ghost/6779738210?i=6779738211&uo=4",
+    "title": "Ghost",
+    "album": "Blurrr",
+    "artist": "Joanne Robertson",
+    "checked": "2026-12-14"
+  },
+  "3bdf8e67-485b-4ee6-a969-afdede06c49a": {
+    "album": "Cold Water",
+    "artist": "Medhane",
+    "checked": "2026-12-14"
   }
 }
