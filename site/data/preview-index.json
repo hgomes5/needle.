@@ -89,7 +89,7 @@
   "70f8bf0b-3d10-443a-9e80-7a34a2012dc2": {
     "album": "SWALLOW!",
     "artist": "Shygirl",
-    "checked": "2026-12-13"
+    "checked": "2026-12-14"
   },
   "71376977-e4e5-487d-9c1d-2cb6b5f95a7d": {
     "album": "Um Corpo Preto",
@@ -122,7 +122,7 @@
   "9ee2c3f0-cc27-40ed-bb62-40c23732adc0": {
     "album": "ULTIMATE LOVE FOREVER",
     "artist": "Lex Walton",
-    "checked": "2026-12-13"
+    "checked": "2026-12-14"
   },
   "akusmi-terra": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f2/4a/af/f24aafca-0db4-0e6c-4a05-6f4475a759e6/mzaf_15434666009794506085.plus.aac.p.m4a",
@@ -161,7 +161,7 @@
   "d6429337-ab62-44d0-a57d-df816141f5a9": {
     "album": "Punching the Clown",
     "artist": "Lambchop",
-    "checked": "2026-12-10"
+    "checked": "2026-12-14"
   },
   "d896b75c-554a-41bf-b747-06c756705e11": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/0e/51/180e51b3-7702-0600-96cd-2e6bca41d90d/mzaf_16869868260591806839.plus.aac.p.m4a",
@@ -721,5 +721,43 @@
     "album": "Powerplant",
     "artist": "Girlpool",
     "checked": "2026-12-13"
+  },
+  "300b8e12-f4cc-4e4e-ac52-c13efffb002e": {
+    "album": "im hole",
+    "artist": "aya",
+    "checked": "2026-12-14"
+  },
+  "300e6509-b05b-40f1-ab06-d9096ebf294e": {
+    "album": "MAY GOD BLESS YOUR HUSTLE",
+    "artist": "MIKE",
+    "checked": "2026-12-14"
+  },
+  "3105cdad-9f5d-4c9b-a7c1-cf26f2d7e502": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/98/47/659847f3-f07f-2144-dcc1-25155bd932a6/mzaf_15118625007555974970.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/lit-me-up/1852605354?i=1852605358&uo=4",
+    "title": "Lit Me Up",
+    "album": "Science Fiction",
+    "artist": "Brand New",
+    "checked": "2026-12-14"
+  },
+  "31cf497b-5cf6-4663-8497-54a21fceb236": {
+    "album": "Everything’s Fine",
+    "artist": "Jean Grae × Quelle Chris",
+    "checked": "2026-12-14"
+  },
+  "331a7ba1-fae2-4881-b434-554f46c13746": {
+    "album": "A Seat at the Table",
+    "artist": "Solange",
+    "checked": "2026-12-14"
+  },
+  "34ef3688-9601-41ed-8ade-7fa557d42581": {
+    "album": "Any Shape You Take",
+    "artist": "Indigo De Souza",
+    "checked": "2026-12-14"
+  },
+  "362e059b-f4d8-4031-87d6-9118fdb5867f": {
+    "album": "Singin’ to an Empty Chair",
+    "artist": "Ratboys",
+    "checked": "2026-12-14"
   }
 }

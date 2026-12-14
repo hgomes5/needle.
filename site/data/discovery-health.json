@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "added_seed": 0,
-  "added_online": 0,
+  "added_online": 1,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -27,7 +27,7 @@
     {
       "source": "Bandcamp Daily · Album of the Day",
       "status": "ok",
-      "candidates": 15,
+      "candidates": 14,
       "entries": 38,
       "unparsed": 0,
       "filtered": 0
@@ -41,7 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Pitchfork · Best New Albums",
+      "source": "Stereogum · Album of the Week",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -51,12 +51,14 @@
       "candidates": 0
     }
   ],
-  "reclassified": 1,
-  "added_online_by_kind": {},
+  "reclassified": 0,
+  "added_online_by_kind": {
+    "recent": 1
+  },
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 75,
+  "pending_feed": 68,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,10 +69,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 4
+    "recent_feeds": 14
   },
   "http_failures": {
-    "musicbrainz.org": 3
+    "musicbrainz.org": 5
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,12 +82,12 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 4,
+    "musicbrainz.org": 14,
     "query.wikidata.org": 1
   },
-  "total": 502,
+  "total": 503,
   "counts": {
-    "recent": 50,
+    "recent": 51,
     "classic": 452,
     "available_classic": 447,
     "available_recent": 39
@@ -126,7 +128,7 @@
     "abstract hip hop": 8,
     "afrobeat": 1,
     "afrobeats": 1,
-    "alternative country": 4,
+    "alternative country": 3,
     "alternative hip hop": 3,
     "alternative pop": 3,
     "alternative r&b": 9,
@@ -154,7 +156,7 @@
     "boom bap": 2,
     "breakbeat": 2,
     "chamber folk": 4,
-    "chamber pop": 2,
+    "chamber pop": 1,
     "chicago drill": 2,
     "choral symphony": 1,
     "classical": 1,
@@ -165,7 +167,7 @@
     "contemporary folk": 3,
     "contemporary jazz": 2,
     "contemporary r&b": 17,
-    "country": 7,
+    "country": 6,
     "country pop": 2,
     "country rock": 3,
     "dance punk": 1,
@@ -310,8 +312,8 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 16,
-    "missing_genre": 37
+    "reserved_or_past": 17,
+    "missing_genre": 38
   },
   "classified": 464,
   "missing_days": [],
@@ -320,8 +322,6 @@
     "recent": 500
   },
   "warnings": [
-    "No online albums added this run (see source diagnostics).",
-    "Low recent-album reserve (<42; about 60 days at 70%).",
-    "No new recent albums collected this run."
+    "Low recent-album reserve (<42; about 60 days at 70%)."
   ]
 }

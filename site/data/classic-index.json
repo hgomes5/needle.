@@ -11712,6 +11712,7 @@
     "a0ad316d-89a2-4f49-b439-8296ca98be01",
     "a0f0cb15-7873-44f4-a0d5-89f4f11e61fc",
     "a100a7f2-137c-4e93-82b2-ac4f22dce244",
+    "a1195085-9709-4b26-b212-531749ed4894",
     "a133c1a6-3d47-4aaa-aab6-63314e5fa048",
     "a17be10e-9a70-4f77-b264-5b68486c26aa",
     "a23791fe-603b-48ae-aebb-3991886a2b6e",
@@ -11996,16 +11997,6 @@
       "published": "2026-09-30",
       "last_attempt": "2026-12-11"
     },
-    "url:https://pitchfork.com/reviews/albums/gilla-band-pugnello": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/gilla-band-pugnello/",
-      "headline": "Pugnello",
-      "host": "pitchfork.com",
-      "title": "Pugnello",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-09-25"
-    },
     "url:https://pitchfork.com/reviews/albums/lex-walton-ultimate-love-forever": {
       "source": "Pitchfork · Best New Albums",
       "source_url": "https://pitchfork.com/reviews/albums/lex-walton-ultimate-love-forever/",
@@ -12173,7 +12164,8 @@
       "host": "stereogum.com",
       "title": "Gilla Band Pugnello",
       "artist": "",
-      "published": "2026-09-22"
+      "published": "2026-09-22",
+      "last_attempt": "2026-12-14"
     },
     "url:https://stereogum.com/2511446/album-of-the-week-slow-pulp-melodie/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
@@ -12529,16 +12521,6 @@
       "published": "2026-12-08",
       "last_attempt": "2026-12-10"
     },
-    "url:https://pitchfork.com/reviews/albums/300skullsandcounting-jenny-sparks-this-is-spa-town": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/300skullsandcounting-jenny-sparks-this-is-spa-town/",
-      "headline": "THIS IS SPA TOWN!",
-      "host": "pitchfork.com",
-      "title": "THIS IS SPA TOWN!",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-10-01"
-    },
     "url:https://stereogum.com/2515021/album-of-the-week-josh-johnson-animative/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2515021/album-of-the-week-josh-johnson-animative/reviews/album-of-the-week/",
@@ -12558,15 +12540,6 @@
       "artist": "",
       "published": "2026-10-06",
       "last_attempt": "2026-12-12"
-    },
-    "url:https://stereogum.com/2512728/album-of-the-week-greg-freeman-all-set-the-bone/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2512728/album-of-the-week-greg-freeman-all-set-the-bone/reviews/album-of-the-week/",
-      "headline": "Greg Freeman All Set The Bone",
-      "host": "stereogum.com",
-      "title": "Greg Freeman All Set The Bone",
-      "artist": "",
-      "published": "2026-09-29"
     },
     "url:https://pitchfork.com/reviews/albums/alchemical-sisters-alchemical-sisters": {
       "source": "Pitchfork · Best New Albums",
@@ -12599,44 +12572,6 @@
       "title_only": true,
       "published": "2026-11-23",
       "last_attempt": "2026-12-13"
-    },
-    "url:https://pitchfork.com/reviews/albums/jess-williamson-a-mile-south-of-heaven": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/jess-williamson-a-mile-south-of-heaven/",
-      "headline": "A Mile South of Heaven",
-      "host": "pitchfork.com",
-      "title": "A Mile South of Heaven",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-10-13"
-    },
-    "url:https://pitchfork.com/reviews/albums/marina-herlop-dja-dja": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/marina-herlop-dja-dja/",
-      "headline": "Dja Dja",
-      "host": "pitchfork.com",
-      "title": "Dja Dja",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-10-12"
-    },
-    "url:https://stereogum.com/2516368/album-of-the-week-willi-carlisle-the-universal-bubba/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2516368/album-of-the-week-willi-carlisle-the-universal-bubba/reviews/album-of-the-week/",
-      "headline": "Willi Carlisle The Universal Bubba",
-      "host": "stereogum.com",
-      "title": "Willi Carlisle The Universal Bubba",
-      "artist": "",
-      "published": "2026-11-03"
-    },
-    "url:https://stereogum.com/2515261/album-of-the-week-diiv-zirp/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2515261/album-of-the-week-diiv-zirp/reviews/album-of-the-week/",
-      "headline": "DIIV ZIRP!",
-      "host": "stereogum.com",
-      "title": "DIIV ZIRP!",
-      "artist": "",
-      "published": "2026-10-27"
     }
   },
   "rejected": {
