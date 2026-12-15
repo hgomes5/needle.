@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const QR=require('../site/sync-qr.js');
+const code='A'.repeat(43),href='https://example.github.io/needle/?tracking=x#today';
+test('QR URL uses private fragment only and drops query',()=>{const u=new URL(QR.inviteURL(code,href));assert.equal(u.origin,'https://example.github.io');assert.equal(u.pathname,'/needle/');assert.equal(u.search,'');assert.equal(u.hash,'#sync='+code);assert.throws(()=>QR.inviteURL('bad',href));const m=QR.matrix(u.href);assert.ok(m.length>=21);assert.ok(m.every(row=>row.length===m.length&&row.every(x=>typeof x==='boolean')))});
+test('incoming invite is consumed once and scrubbed from history',()=>{let replaced;const sandbox={location:{hash:'#sync='+code,pathname:'/needle/',search:''},history:{replaceState:(state,title,url)=>replaced=url},URL};sandbox.window=sandbox;vm.runInNewContext(fs.readFileSync(require.resolve('../site/sync-qr.js'),'utf8'),sandbox);assert.equal(replaced,'/needle/#today');assert.equal(sandbox.NeedleSyncQR.takeInvite(),code);assert.equal(sandbox.NeedleSyncQR.takeInvite(),'')});
