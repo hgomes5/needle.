@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS profiles (
+ id TEXT PRIMARY KEY, code_hash TEXT NOT NULL UNIQUE, wrapped_key TEXT NOT NULL,
+ snapshot TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS devices (
+ id TEXT PRIMARY KEY, profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+ token_hash TEXT NOT NULL UNIQUE, label TEXT NOT NULL, created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS devices_profile ON devices(profile_id);

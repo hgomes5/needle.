@@ -1,0 +1,16 @@
+name = "needle-sync"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+[vars]
+ALLOWED_ORIGIN = "https://hgomes5.github.io"
+[[d1_databases]]
+binding = "DB"
+database_name = "needle-data"
+database_id = "0f99c755-263d-4b9f-94e9-99b64ec217d9"
+[[ratelimits]]
+name = "PUBLIC_LIMIT"
+namespace_id = "10401"
+simple = { limit = 10, period = 60 }
+[observability]
+enabled = false
