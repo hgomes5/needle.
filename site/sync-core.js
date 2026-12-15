@@ -1,0 +1,23 @@
+/* needle. — client-side encrypted snapshots, no account. */
+(function(root){'use strict';
+const enc=new TextEncoder(),dec=new TextDecoder(),empty=()=>({revealed:{},albums:{},preferences:{}}),bad=new Set(['__proto__','constructor','prototype']);
+const validId=k=>typeof k==='string'&&k.length>0&&k.length<200&&!bad.has(k), date=k=>/^\d{4}-\d{2}-\d{2}$/.test(k),stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x,equal=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b)),obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+function clean(v){const o=empty();v=obj(v);for(const [d,id] of Object.entries(obj(v.revealed)))if(date(d)&&validId(id))o.revealed[d]=id;for(const [id,s] of Object.entries(obj(v.albums)))if(validId(id)){const a={};for(const k of ['favorite','heard'])if(typeof s?.[k]==='boolean')a[k]=s[k];if(typeof s?.rating==='number'&&s.rating>=0&&s.rating<=5&&Number.isInteger(s.rating*2))a.rating=s.rating;if(Object.keys(a).length)o.albums[id]=a}for(const [k,val] of Object.entries(obj(v.preferences))){if(['history','favorites'].includes(k)&&['list','grid'].includes(val))o.preferences[k]=val;if(k.startsWith('genres:')&&date(k.slice(7))&&Array.isArray(val))o.preferences[k]=[...new Set(val.filter(x=>typeof x==='string'&&x.length<180&&/^(family|genre):/.test(x)))].slice(0,100).sort()}return o}
+// Preserve server values unless that specific field was changed locally after base.
+function merge(remote,base,current){remote=clean(remote);base=clean(base);current=clean(current);for(const [d,id] of Object.entries(current.revealed))if(!remote.revealed[d])remote.revealed[d]=id;for(const [id,s] of Object.entries(current.albums)){for(const k of ['favorite','heard','rating'])if(Object.hasOwn(s,k)&&!equal(s[k],base.albums[id]?.[k]??(k==='rating'?0:false))){(remote.albums[id]??={})[k]=s[k]}}for(const [k,v] of Object.entries(current.preferences))if(!equal(v,base.preferences[k]))remote.preferences[k]=v;return clean(remote)}
+// First connection: union local history; existing cloud choices win on same field;
+// local false/zero defaults are not treated as explicit removals on a new device.
+function join(remote,local){remote=clean(remote);local=clean(local);for(const [d,id] of Object.entries(local.revealed))if(!remote.revealed[d])remote.revealed[d]=id;for(const [id,s] of Object.entries(local.albums)){const a=remote.albums[id]??={};for(const k of ['favorite','heard','rating'])if(!Object.hasOwn(a,k)&&s[k])a[k]=s[k]}for(const [k,v] of Object.entries(local.preferences))if(!Object.hasOwn(remote.preferences,k))remote.preferences[k]=v;return clean(remote)}
+function b64(a){let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64(s){return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}
+const hex=a=>Array.from(a,x=>x.toString(16).padStart(2,'0')).join(''),random=()=>crypto.getRandomValues(new Uint8Array(32));
+const newCode=()=>b64(random());const token=()=>hex(random());
+function normalize(s){s=String(s).trim();if(!/^[A-Za-z0-9_-]{43}$/.test(s)||b64(unb64(s))!==s)throw Error('Código inválido. Copia o código completo.');return s}
+const digest=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)));
+const proof=async c=>hex(await digest('needle-auth-v1:'+normalize(c))),wrapKey=async c=>digest('needle-wrap-v1:'+normalize(c));
+async function seal(key,bytes,context){const iv=crypto.getRandomValues(new Uint8Array(12)),k=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']);return b64(iv)+'.'+b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(context)},k,bytes)))}
+async function open(key,s,context){const [iv,ct]=s.split('.'),k=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['decrypt']);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(iv),additionalData:enc.encode(context)},k,unb64(ct)))}
+const wrap=async (c,k)=>seal(await wrapKey(c),k,'needle-key-v1'),unwrap=async(c,s)=>open(await wrapKey(c),s,'needle-key-v1');
+const encrypt=async(k,v)=>seal(k,enc.encode(JSON.stringify(clean(v))),'needle-state-v1'),decrypt=async(k,s)=>clean(JSON.parse(dec.decode(await open(k,s,'needle-state-v1'))));
+const api={empty,clean,merge,join,equal,b64,unb64,newCode,normalize,random,token,proof,wrap,unwrap,encrypt,decrypt};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NeedleSyncCore=api;
+})(typeof window!=='undefined'?window:globalThis);

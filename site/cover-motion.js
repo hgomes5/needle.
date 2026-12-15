@@ -86,7 +86,7 @@ function mount(art,album){
     set('--motion-x',`${((Math.sin(t*.9)*.26+x*1.55)*blend).toFixed(3)}%`);
     set('--motion-y',`${((Math.cos(t*.75)*.26+y*1.55)*blend).toFixed(3)}%`);
     set('--motion-rx',`${(-y*4.2*blend).toFixed(3)}deg`);set('--motion-ry',`${(x*4.2*blend).toFixed(3)}deg`);
-    set('--motion-scale',(1+(.022+.036*active)*blend).toFixed(4));
+    set('--motion-scale',(1+(.038+.047*active)*blend).toFixed(4));
     if(overlay)overlay.style.opacity=String(blend);if(ctx&&now-lastPaint>=32){paint(t);lastPaint=now;}
     raf=requestAnimationFrame(frame);
   }

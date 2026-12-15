@@ -228,3 +228,13 @@ html.vinyl-recall-active{overflow:hidden;overscroll-behavior:none}
 .vinyl-recall-credit a{pointer-events:auto;color:inherit;text-underline-offset:2px}
 .vinyl-recall-returning .vinyl-recall-credit{opacity:0;transition:opacity .2s ease}
 @media(prefers-reduced-motion:reduce){.vinyl-recall-active body>.top,.vinyl-recall-active body>main,.vinyl-recall-active body>footer{transition:none!important}}
+
+/* 0.4.0 — diffuse, centred cover shadow; no harsh side projection. */
+.hero-cover .art{box-shadow:0 12px 36px -9px rgba(0,0,0,.24),0 25px 74px -22px rgba(0,0,0,.22)}
+.footer-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+#sync-dialog{width:min(480px,calc(100vw - 28px));max-height:85dvh;overflow:auto}
+.sync-section{display:grid;gap:9px;margin:12px 0}.sync-section label,.sync-separator{font-size:12px;color:var(--muted)}
+.sync-section input{width:100%;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;outline-offset:3px}
+.sync-section input:focus-visible{outline:2px solid var(--accent)}
+.sync-section .secondary,.sync-section .primary{margin:0;min-height:42px;text-align:center;justify-content:center}.sync-actions{display:flex;flex-wrap:wrap;gap:8px}.sync-actions>*{flex:1 1 auto}
+.sync-device{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}.sync-device span{overflow-wrap:anywhere;min-width:0}.sync-device button{flex:none}.sync-danger{color:#f3a5a0!important}#sync-status{font-size:13px;color:var(--accent);overflow-wrap:anywhere}#sync-on h3{margin:10px 0 0;font-size:15px}
