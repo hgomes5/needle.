@@ -41,7 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Pitchfork · Best New Albums",
+      "source": "Stereogum · Album of the Week",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -80,8 +80,7 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 3,
-    "query.wikidata.org": 1
+    "musicbrainz.org": 3
   },
   "total": 503,
   "counts": {

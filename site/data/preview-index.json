@@ -906,5 +906,49 @@
     "album": "ANIMA",
     "artist": "Thom Yorke",
     "checked": "2026-12-15"
+  },
+  "448bf766-1101-4554-9b23-2d3b254a984d": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ba/42/cf/ba42cff7-8ae5-6d03-21f9-09d4050894df/mzaf_4743110068891964214.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/gospel-for-a-new-century/1494929769?i=1494929770&uo=4",
+    "title": "Gospel For a New Century",
+    "album": "Heaven to a Tortured Mind",
+    "artist": "Yves Tumor",
+    "checked": "2026-12-15"
+  },
+  "4577df3e-7447-43d2-a426-8ab74be0951f": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/68/40/ea6840ac-e350-3973-3f85-8cdfc0685248/mzaf_5931866111983242277.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/history-repeats/1710205893?i=1710205905&uo=4",
+    "title": "History Repeats",
+    "album": "Jaime",
+    "artist": "Brittany Howard",
+    "checked": "2026-12-15"
+  },
+  "45a7d5c6-531d-4a70-b6fb-eb4bd72fb350": {
+    "album": "Rocket",
+    "artist": "(Sandy) Alex G",
+    "checked": "2026-12-15"
+  },
+  "45c6de75-bea5-4dd9-a912-55fb9497c3fc": {
+    "album": "Invasion of Privacy",
+    "artist": "Cardi B",
+    "checked": "2026-12-15"
+  },
+  "4615a111-0d2c-49fa-8d59-69a5833df7fb": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/c1/6a/79/c16a7991-ab6e-e5cb-2a23-7dc910866b66/mzaf_8120725908722278004.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/testing/1658641582?i=1658641584&uo=4",
+    "title": "Testing",
+    "album": "Oh Me Oh My",
+    "artist": "Lonnie Holley",
+    "checked": "2026-12-15"
+  },
+  "46d87083-4608-471b-b169-563208231ac2": {
+    "album": "All Hell",
+    "artist": "Los Campesinos!",
+    "checked": "2026-12-15"
+  },
+  "46dc2b09-a6b1-4271-bf1d-01f3b3b95c23": {
+    "album": "RTJ4",
+    "artist": "Run the Jewels",
+    "checked": "2026-12-15"
   }
 }
