@@ -122,7 +122,7 @@
   "9ee2c3f0-cc27-40ed-bb62-40c23732adc0": {
     "album": "ULTIMATE LOVE FOREVER",
     "artist": "Lex Walton",
-    "checked": "2026-12-14"
+    "checked": "2026-12-15"
   },
   "akusmi-terra": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f2/4a/af/f24aafca-0db4-0e6c-4a05-6f4475a759e6/mzaf_15434666009794506085.plus.aac.p.m4a",
@@ -161,7 +161,7 @@
   "d6429337-ab62-44d0-a57d-df816141f5a9": {
     "album": "Punching the Clown",
     "artist": "Lambchop",
-    "checked": "2026-12-14"
+    "checked": "2026-12-15"
   },
   "d896b75c-554a-41bf-b747-06c756705e11": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/0e/51/180e51b3-7702-0600-96cd-2e6bca41d90d/mzaf_16869868260591806839.plus.aac.p.m4a",
@@ -237,7 +237,7 @@
   "01921d99-9d15-3fce-8734-46e58327cfb7": {
     "album": "It Takes a Nation of Millions to Hold Us Back",
     "artist": "Public Enemy",
-    "checked": "2026-12-11"
+    "checked": "2026-12-15"
   },
   "02926e8c-e861-4c8a-9060-0d5dd401d568": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/ae/af/bcaeaff4-2c3e-946c-3026-7ed387ef2e96/mzaf_7061221233639147864.plus.aac.p.m4a",
@@ -812,5 +812,46 @@
     "album": "Cold Water",
     "artist": "Medhane",
     "checked": "2026-12-14"
+  },
+  "3c18308c-9072-4810-b26e-0c573e46fb07": {
+    "album": "Getting Killed",
+    "artist": "Geese",
+    "checked": "2026-12-15"
+  },
+  "3d00fb45-f8ab-3436-a8e1-b4bfc4d66913": {
+    "album": "Master of Puppets",
+    "artist": "Metallica",
+    "checked": "2026-12-15"
+  },
+  "3d9a5964-9285-4ceb-9e61-0a7d6ed7b453": {
+    "album": "Life on Earth",
+    "artist": "Hurray for the Riff Raff",
+    "checked": "2026-12-15"
+  },
+  "3e8f18f1-3058-4db4-8776-7ee749204f78": {
+    "album": "Showbiz!",
+    "artist": "MIKE",
+    "checked": "2026-12-15"
+  },
+  "3ec17787-1d35-4d05-ac06-5294c99a8d4e": {
+    "album": "When I Get Home",
+    "artist": "Solange",
+    "checked": "2026-12-15"
+  },
+  "3fd9b616-15ec-4a3d-81df-866bd9942202": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/09/bc/1b/09bc1b9a-7d82-bd7a-f74d-cf4017fcd8b0/mzaf_18292716018585591277.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/pretty-things/1751255074?i=1751255075&uo=4",
+    "title": "Pretty Things",
+    "album": "Capacity",
+    "artist": "Big Thief",
+    "checked": "2026-12-15"
+  },
+  "416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/69/e6/4f69e68c-224c-39ce-e80c-6015940fb338/mzaf_8292619002307513028.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/second-hand-news/594061854?i=594061855&uo=4",
+    "title": "Second Hand News",
+    "album": "Rumours",
+    "artist": "Fleetwood Mac",
+    "checked": "2026-12-15"
   }
 }

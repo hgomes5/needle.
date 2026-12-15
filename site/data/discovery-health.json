@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "added_seed": 0,
   "added_online": 0,
   "sources": [
@@ -41,7 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Stereogum · Album of the Week",
+      "source": "Pitchfork · Best New Albums",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -56,7 +56,7 @@
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 75,
+  "pending_feed": 73,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,10 +67,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 7
+    "recent_feeds": 8
   },
   "http_failures": {
-    "musicbrainz.org": 5
+    "musicbrainz.org": 4
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,14 +80,14 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 7,
+    "musicbrainz.org": 8,
     "query.wikidata.org": 1
   },
   "total": 503,
   "counts": {
     "recent": 51,
     "classic": 452,
-    "available_classic": 447,
+    "available_classic": 446,
     "available_recent": 39
   },
   "genres": {
@@ -109,7 +109,7 @@
     "Free Jazz": 1,
     "Funk": 3,
     "Grunge": 1,
-    "Hip-hop": 2,
+    "Hip-hop": 1,
     "Hip-hop / soul": 1,
     "Indie Rock": 2,
     "Jazz": 1,
@@ -310,7 +310,7 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 17,
+    "reserved_or_past": 18,
     "missing_genre": 38
   },
   "classified": 464,
