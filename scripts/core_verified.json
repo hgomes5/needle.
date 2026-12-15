@@ -15,14 +15,16 @@
       "studio": "Thump, Circular Ruin",
       "engineer": "Ben Greenberg",
       "mixing": "Ben Greenberg",
-      "mastering": "Ben Greenberg"
+      "mastering": "Ben Greenberg",
+      "release_formats": "Digital Media"
     },
     "field_sources": {
       "producers": "https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond",
       "studio": "https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond",
       "engineer": "https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond",
       "mixing": "https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond",
-      "mastering": "https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond"
+      "mastering": "https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond",
+      "release_formats": "https://musicbrainz.org/release/32601ce6-7cc4-4025-812a-b220be28c5c7"
     },
     "tracks": [
       {
@@ -82,6 +84,16 @@
       "type": "Person",
       "begin": "2001",
       "genres": "art punk, dance-punk, noise pop, noise rock, slacker rock"
+    },
+    "digital_audio": {
+      "bits": 24,
+      "khz": 96,
+      "format": "Estéreo",
+      "edition": "Qobuz · edição digital de 26/08/2026",
+      "source": "https://www.qobuz.com/se-en/album/ultimate-love-forever-lex-walton/w2cibau6yccdc"
+    },
+    "links": {
+      "spotify": "https://open.spotify.com/album/1HAX0TGlTlX3OPC3itekn7"
     }
   }
 ]

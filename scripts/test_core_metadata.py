@@ -1,4 +1,5 @@
 import datetime as dt, json, tempfile, unittest
+from unittest.mock import patch
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 import core_metadata as m
@@ -59,4 +60,19 @@ class Tests(unittest.TestCase):
  def test_today_priority_and_catalog_unchanged(self):
   with tempfile.TemporaryDirectory() as d:
    site=Path(d)/'site';(site/'data').mkdir(parents=True);catalog=[{**ALBUM,'id':'zzz'}, {**ALBUM,'id':'aaa','title':'Different'}];agenda={'2026-12-15':{'id':'zzz'},'2026-12-16':{'id':'aaa'}};p=site/'data/catalog.json';p.write_text(json.dumps(catalog));(site/'data/agenda.json').write_text(json.dumps(agenda));original=p.read_bytes();c=Fake();v=m.build(site,Path(d)/'cache.json',1,c,now=int(dt.datetime(2026,12,15,12,tzinfo=dt.timezone.utc).timestamp()),seeds=[]);self.assertIn('zzz',v);self.assertNotIn('aaa',v);self.assertEqual(original,p.read_bytes());self.assertTrue((site/'core-metadata/index.json').is_file())
+ def test_formats_and_cd_reference_are_separate_from_digital_resolution(self):
+  c=Fake();r=release();r['media'][0]['format']='CD';c.releases=[r];v=m.enrich(c,ALBUM,{},{});self.assertEqual(v['fields']['release_formats'],'CD');self.assertEqual(v['cd_source'],m.mb_url('release',R));self.assertNotIn('digital_audio',v)
+ def test_lex_resolution_and_spotify_seed_offline(self):
+  seed=m.seed_for(ALBUM,m.load(m.BASE/'scripts/core_verified.json',[]));v=m.enrich(m.OfflineClient(),ALBUM,seed,{});self.assertEqual(v['digital_audio']['bits'],24);self.assertEqual(v['digital_audio']['khz'],96);self.assertEqual(v['links']['spotify'],'https://open.spotify.com/album/1HAX0TGlTlX3OPC3itekn7')
+ def test_qobuz_opt_in_and_exact_identity(self):
+  item={'title':ALBUM['title'],'artist':{'name':ALBUM['artist']},'release_date_original':'2026-08-26','tracks_count':7,'maximum_bit_depth':24,'maximum_sampling_rate':96,'url':'https://www.qobuz.com/se-en/album/ultimate-love-forever-lex-walton/w2cibau6yccdc'}
+  class Q:
+   def __init__(self):self.items=[item]
+   def get(self,url):return {'albums':{'items':self.items}}
+  c=Q()
+  with patch.dict('os.environ',{'QOBUZ_APP_ID':'test-id','QOBUZ_METADATA_AUTHORIZED':'false'}):self.assertIsNone(m.qobuz_resolution(c,ALBUM,{'track_count':'7'}))
+  with patch.dict('os.environ',{'QOBUZ_APP_ID':'test-id','QOBUZ_METADATA_AUTHORIZED':'true'}):
+   self.assertEqual(m.qobuz_resolution(c,ALBUM,{'track_count':'7'})['khz'],96);self.assertIsNone(m.qobuz_resolution(c,ALBUM,{'track_count':'8'}));c.items=[item,item];self.assertIsNone(m.qobuz_resolution(c,ALBUM,{'track_count':'7'}))
+ def test_streaming_links_validate_provider_and_path(self):
+  result={};m.streaming_links(result,[{'url':{'resource':'https://open.spotify.com/album/1HAX0TGlTlX3OPC3itekn7'}},{'url':{'resource':'https://tidal.com/browse/album/123456'}},{'url':{'resource':'https://evil.example/album/123456'}}]);self.assertEqual(len(result['links']),2);self.assertIn('tidal',result['links'])
 if __name__=='__main__':unittest.main()
