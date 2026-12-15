@@ -853,5 +853,58 @@
     "album": "Rumours",
     "artist": "Fleetwood Mac",
     "checked": "2026-12-15"
+  },
+  "4174773e-5dee-4287-a71a-e355409320c6": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/77/d5/3b/77d53b49-7774-96bf-0282-536f7aa93e72/mzaf_16430466264249753103.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/fly-die/1775801324?i=1775801420&uo=4",
+    "title": "Fly, Die",
+    "album": "Fatigue",
+    "artist": "L’Rain",
+    "checked": "2026-12-15"
+  },
+  "4262c677-2646-461a-93f2-80526ae2bb1a": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f1/78/c4/f178c4c2-425c-473b-b09f-a645e2bbaea7/mzaf_179261612613196.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/lark/1472009368?i=1472009371&uo=4",
+    "title": "Lark",
+    "album": "All Mirrors",
+    "artist": "Angel Olsen",
+    "checked": "2026-12-15"
+  },
+  "431f17be-5991-4730-b01f-b2b2c47ecd56": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b4/ed/51/b4ed5109-a748-9a33-28e3-212f333d9e39/mzaf_15514600816151475730.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/crimson-tide/1482400387?i=1482400393&uo=4",
+    "title": "Crimson Tide",
+    "album": "Have We Met",
+    "artist": "Destroyer",
+    "checked": "2026-12-15"
+  },
+  "43b12592-d808-44de-a5df-ebd7c6b2b75c": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6b/95/7e/6b957e85-b5ce-dd0b-7974-27b05b60c264/mzaf_938212832467117033.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/i-contain-multitudes/1512248541?i=1512248547&uo=4",
+    "title": "I Contain Multitudes",
+    "album": "Rough and Rowdy Ways",
+    "artist": "Bob Dylan",
+    "checked": "2026-12-15"
+  },
+  "442d3e54-f7f2-45b7-a743-61e0c2372284": {
+    "album": "Diamond Jubilee",
+    "artist": "Cindy Lee",
+    "checked": "2026-12-15"
+  },
+  "4449d3fb-e82e-497c-aab3-a920ce41acb9": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8f/a6/57/8fa65728-4209-a9a7-307f-453b492e84e7/mzaf_4023268708790945706.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/desire/1773432158?i=1773432204&uo=4",
+    "title": "Desire",
+    "album": "Flower of Devotion",
+    "artist": "DEHD",
+    "checked": "2026-12-15"
+  },
+  "447435e2-8395-45f5-812b-f03f7525c8d6": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/89/06/b78906bd-b18f-563d-9205-7a87c719debd/mzaf_6484051730936584150.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/traffic/1467347588?i=1467347604&uo=4",
+    "title": "Traffic",
+    "album": "ANIMA",
+    "artist": "Thom Yorke",
+    "checked": "2026-12-15"
   }
 }
