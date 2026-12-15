@@ -950,5 +950,55 @@
     "album": "RTJ4",
     "artist": "Run the Jewels",
     "checked": "2026-12-15"
+  },
+  "46de46b0-ecad-4b12-b26e-2b453b4c001f": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cc/11/c4/cc11c483-e7dd-0806-0a8b-9bdcc798d8dd/mzaf_2896245748073976776.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/wading-in-waist-high-water/1531283696?i=1531283697&uo=4",
+    "title": "Wading In Waist-High Water",
+    "album": "Shore",
+    "artist": "Fleet Foxes",
+    "checked": "2026-12-15"
+  },
+  "48b336af-4e37-4307-a1dc-825c45c67472": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/4d/ba/a74dba78-b2a2-9720-2343-796ed61dd92e/mzaf_9126643284536596153.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/champion/1528082567?i=1528082568&uo=4",
+    "title": "Champion",
+    "album": "APOLLO",
+    "artist": "Fireboy DML",
+    "checked": "2026-12-15"
+  },
+  "49339024-c6b4-4345-b521-6349463513cb": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/be/b4/47beb49e-c1b0-2b93-df67-9b60864b1ae6/mzaf_12509400755132681633.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/jesus-alone/1118138299?i=1118138899&uo=4",
+    "title": "Jesus Alone",
+    "album": "Skeleton Tree",
+    "artist": "Nick Cave & the Bad Seeds",
+    "checked": "2026-12-15"
+  },
+  "4a04a70c-1b1c-42b6-b5c8-96f5b7e44daf": {
+    "album": "A Martyr’s Reward",
+    "artist": "Ka",
+    "checked": "2026-12-15"
+  },
+  "4a1dd863-7f8a-4c5e-991b-ad315b367b21": {
+    "album": "Mahashmashana",
+    "artist": "Father John Misty",
+    "checked": "2026-12-15"
+  },
+  "4a2445e0-58b6-42cb-b845-c7ea06c1b39c": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/6a/cb/fa6acb17-06e2-798f-5c39-a5b942f9e2fc/mzaf_15743114486542600068.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/i-swear-i-really-wanted-to-make-a-rap-album-but/1716101993?i=1716101994&uo=4",
+    "title": "I swear, I Really Wanted To Make A \"Rap\" Album But This Is Literally The Way The Wind Blew Me This Time",
+    "album": "New Blue Sun",
+    "artist": "André 3000",
+    "checked": "2026-12-15"
+  },
+  "4af815ea-5fe3-4649-a342-1e964aa3d6fd": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/5e/2f/5c5e2f37-91ba-e6ed-914c-083085db1368/mzaf_10317831892160377020.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/aey-nehin/1739687886?i=1739687889&uo=4",
+    "title": "Aey Nehin",
+    "album": "Night Reign",
+    "artist": "Arooj Aftab",
+    "checked": "2026-12-15"
   }
 }
