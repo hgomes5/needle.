@@ -260,3 +260,39 @@ html.vinyl-recall-active{overflow:hidden;overscroll-behavior:none}
 
 /* 0.4.3: single sources entry, outside technical data. */
 .sources-strip{flex:none;text-align:center;padding:5px 16px 3px}.sources-strip button{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;padding:5px 12px}.sources-strip button:hover,.sources-strip button:focus-visible{color:var(--accent);text-decoration:underline}.source-provider{margin:18px 0}.source-provider h3{margin:0 0 8px;font-size:14px;color:var(--accent)}.source-edition a{overflow-wrap:anywhere}.source-edition small{display:block;color:var(--muted)}.reveal-active body>.sources-strip,.vinyl-recall-active body>.sources-strip{opacity:0;pointer-events:none}.reveal-active.reveal-returning body>.sources-strip,.vinyl-recall-active.vinyl-recall-returning body>.sources-strip{opacity:1;transition:opacity .75s ease}
+
+/* 0.4.4 — adaptive album sheet; only the desktop album view changes. */
+@media (min-width:1000px){
+ main:has(>.album-layout){width:min(1228px,100%);padding-inline:clamp(28px,3vw,42px);padding-block:clamp(8px,2.2dvh,26px)}
+ .album-layout .hero{column-gap:clamp(28px,4.4vw,70px)}
+ .album-layout .datebar{margin-bottom:clamp(12px,2.5dvh,30px)}
+ .album-layout .hero h1{font-size:clamp(36px,min(5.5vw,7.6dvh),80px);margin:clamp(10px,1.8dvh,22px) 0}
+ .album-layout .hero .artist{font-size:clamp(24px,3.35dvh,39px);margin-bottom:clamp(6px,1.4dvh,17px)}
+ .album-layout .description{font-size:clamp(14px,1.55dvh,18px);line-height:1.65;margin:clamp(12px,2.5dvh,30px) 0}
+ .album-layout .actions{margin-top:clamp(10px,2.6dvh,30px)}
+ .album-layout .stream-links .stream-button,.album-layout .actions .share-trigger{min-height:clamp(42px,5.25dvh,61px);padding:10px 12px}
+ .album-layout .personal{margin-top:clamp(10px,2.7dvh,32px);padding-top:clamp(8px,1.9dvh,23px)}
+ .album-layout .personal-controls .iconbtn{width:clamp(40px,4.8dvh,54px);height:clamp(40px,4.8dvh,54px)}
+ .album-layout>.details{gap:clamp(26px,4vw,56px);margin-top:clamp(18px,3.6dvh,44px);padding-top:clamp(14px,2.6dvh,32px)}
+ .album-layout>.details h2{font-size:clamp(20px,2.3dvh,26px);margin-bottom:clamp(10px,1.9dvh,24px)}
+ .album-layout>.details .facts{gap:0 clamp(12px,1.8vw,25px)}
+ .album-layout>.details .facts div{padding:clamp(6px,1.25dvh,15px) 0}
+ .album-layout>.details .facts dt{font-size:clamp(11px,1.15dvh,13px);margin-bottom:clamp(4px,.6dvh,7px)}
+ .album-layout>.details .facts dd{font-size:clamp(13px,1.4dvh,16px)}
+}
+@media (min-width:1000px) and (min-height:920px){
+ .album-layout>.details .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1000px) and (max-height:850px){
+ main:has(>.album-layout){padding-block:8px}
+ .album-layout>.details{margin-top:14px;padding-top:10px}
+ .album-layout>.details .facts div{padding:5px 0}
+ .album-layout .description{margin:10px 0}
+ .album-layout .actions{margin-top:10px}
+}
+/* Intermediate-height screens retain readable type and a larger sleeve. */
+@media (min-width:1000px) and (min-height:851px) and (max-height:1100px){
+ .album-layout>.details .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .album-layout>.details .facts div{padding:9px 0}
+ .album-layout>.details{margin-top:24px;padding-top:20px}
+}
