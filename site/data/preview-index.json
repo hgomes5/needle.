@@ -1000,5 +1000,49 @@
     "album": "Night Reign",
     "artist": "Arooj Aftab",
     "checked": "2026-12-15"
+  },
+  "4cfc8830-0de7-4617-b886-ce9507f7580d": {
+    "album": "Live Laugh Love",
+    "artist": "Earl Sweatshirt",
+    "checked": "2026-12-15"
+  },
+  "4f195d0d-7e0f-4162-a30e-ed118315b42b": {
+    "album": "Twin Fantasy (Mirror to Mirror)",
+    "artist": "Car Seat Headrest",
+    "checked": "2026-12-15"
+  },
+  "4f2282bf-1642-4e3b-b379-8f21e4a81078": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/bb/4c/22/bb4c22e6-8f09-fd5b-8ff3-f6fcd81e1bc1/mzaf_678721011127849049.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/this-life/1419821201?i=1419821217&uo=4",
+    "title": "This Life",
+    "album": "Konoyo",
+    "artist": "Tim Hecker",
+    "checked": "2026-12-15"
+  },
+  "50b9771f-40fd-4511-bc8e-408cd3358b12": {
+    "album": "A Light for Attracting Attention",
+    "artist": "The Smile",
+    "checked": "2026-12-15"
+  },
+  "51904819-4c1a-422a-b375-45039de171c1": {
+    "album": "Mama, You Can Bet!",
+    "artist": "Jyoti",
+    "checked": "2026-12-15"
+  },
+  "52089578-57af-48be-8ee8-594db56a91ed": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bb/3b/91/bb3b911e-4e61-4f58-95f6-c030858ee47f/mzaf_9132934784544159741.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/total-euphoria/1799196128?i=1799196332&uo=4",
+    "title": "Total euphoria",
+    "album": "caroline 2",
+    "artist": "caroline",
+    "checked": "2026-12-15"
+  },
+  "52ba3a7f-680b-499f-921c-1c7e69d0fd60": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/52/aa/a752aaa0-5725-30d7-975f-64d18c34d262/mzaf_6999479373887507787.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/a-point-most-crucial/1835934512?i=1835934515&uo=4",
+    "title": "A Point Most Crucial",
+    "album": "Rhythm Immortal",
+    "artist": "Carrier",
+    "checked": "2026-12-15"
   }
 }
