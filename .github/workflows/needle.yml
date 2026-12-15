@@ -44,6 +44,8 @@ jobs:
       - name: Enriquecer álbuns e artistas (MusicBrainz, Wikipédia, Wikidata, ListenBrainz)
         env:
           LISTENBRAINZ_TOKEN: ${{ secrets.LISTENBRAINZ_TOKEN }}
+          QOBUZ_APP_ID: ${{ secrets.QOBUZ_APP_ID }}
+          QOBUZ_METADATA_AUTHORIZED: ${{ vars.QOBUZ_METADATA_AUTHORIZED }}
         continue-on-error: true
         timeout-minutes: 8
         run: python -u scripts/core_metadata.py --budget 18
