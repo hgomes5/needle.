@@ -34,6 +34,19 @@ jobs:
         run: |
           sleep 3
           python -u scripts/update.py --phase enrich
+      - name: Recuperar cache de metadados essenciais
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: .needle-cache/core-metadata.json
+          key: needle-core-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: needle-core-v1-
+      - name: Enriquecer álbuns e artistas (MusicBrainz, Wikipédia, Wikidata, ListenBrainz)
+        env:
+          LISTENBRAINZ_TOKEN: ${{ secrets.LISTENBRAINZ_TOKEN }}
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python -u scripts/core_metadata.py --budget 18
       - name: Preparar pré-escutas iTunes da primeira faixa (apenas ligações)
         continue-on-error: true
         timeout-minutes: 4
