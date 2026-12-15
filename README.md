@@ -19,3 +19,5 @@ Atualização incremental sobre a v0.3.10. Extrair na raiz do repositório, subs
 
 ## Publicação
 O service worker e as referências dos recursos foram atualizados para 0.3.11. Publicar pelo mecanismo habitual do repositório; se o deploy depende do workflow, executá-lo manualmente depois de substituir os ficheiros. Nenhuma alteração ao workflow ou aos seus triggers. Se a PWA ainda mostrar a versão anterior, fechar e reabrir ou atualizar a página.
+
+teste clouflare
