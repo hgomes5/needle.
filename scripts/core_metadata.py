@@ -1,0 +1,312 @@
+"""Independent, bounded enrichment of verified release groups, releases and artists.
+Published index only; never alters selection or user data. MusicBrainz and Wikimedia
+are queried by identity, not by guessing profile URLs. No scraping of RYM.
+"""
+import argparse, datetime as dt, json, os, re, time
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlencode, urlparse, unquote, quote
+from urllib.request import Request, build_opener
+from urllib.error import HTTPError
+from zoneinfo import ZoneInfo
+from extra_enrichment import normal, clean, load, save, ID, url_ok, NoRedirect
+BASE=Path(__file__).resolve().parents[1]
+MB='https://musicbrainz.org'; LB='https://api.listenbrainz.org'
+SOCIAL={'instagram.com':'instagram','facebook.com':'facebook','twitter.com':'twitter','x.com':'twitter','youtube.com':'youtube','youtu.be':'youtube','tiktok.com':'tiktok','bsky.app':'bluesky','soundcloud.com':'soundcloud','bandcamp.com':'bandcamp'}
+ROLE={'producer':'producers','co-producer':'producers','recording':'engineer','recording engineer':'engineer','engineer':'engineer','mix':'mixing','mixing':'mixing','mastering':'mastering'}
+
+def valid_id(v):return isinstance(v,str) and bool(ID.fullmatch(v))
+def host(u):return (urlparse(u).hostname or '').lower() if isinstance(u,str) else ''
+def strings(items):return ', '.join(dict.fromkeys(x for x in items if x))
+def positive(x):return isinstance(x,int) and not isinstance(x,bool) and x>0
+
+def duration(ms):
+ sec=(ms+500)//1000;return f'{sec//3600}:{sec//60%60:02}:{sec%60:02}' if sec>=3600 else f'{sec//60}:{sec%60:02}'
+
+def credit_name(obj):
+ return ''.join((x.get('name') or (x.get('artist') or {}).get('name') or '')+(x.get('joinphrase') or '') for x in obj.get('artist-credit',[]) if isinstance(x,dict))
+
+def mb_url(kind,id):return f'{MB}/{kind}/{id}'
+
+def exact(a,obj):return normal(a.get('title'))==normal(obj.get('title')) and normal(a.get('artist'))==normal(credit_name(obj))
+
+class Client:
+ def __init__(self):self.stats=Counter();self.errors=Counter();self.blocked=set();self.last={};self.deadline=time.monotonic()+390;self.memo={}
+ def get(self,url,payload=None):
+  cache_key=(url,json.dumps(payload,sort_keys=True) if payload is not None else '')
+  if cache_key in self.memo:return self.memo[cache_key]
+  h=host(url)
+  if not (h in ('musicbrainz.org','www.wikidata.org','api.listenbrainz.org') or re.fullmatch(r'[a-z-]+\.wikipedia\.org',h)):raise ValueError('host')
+  if not url_ok(url,{h}):raise ValueError('url')
+  if h in self.blocked or time.monotonic()>self.deadline or sum(self.stats.values())>=250:raise RuntimeError('deferred')
+  time.sleep(max(0,(1.15 if h in ('musicbrainz.org','api.listenbrainz.org') else .5)-(time.monotonic()-self.last.get(h,0))));self.last[h]=time.monotonic();self.stats[h]+=1
+  try:
+   contact=os.environ.get('GITHUB_SERVER_URL','https://github.com')+'/'+os.environ.get('GITHUB_REPOSITORY','needle')
+   headers={'User-Agent':'needle/0.4.2 (non-commercial album discovery; '+contact+')','Accept':'application/json'}
+   if h=='api.listenbrainz.org' and os.environ.get('LISTENBRAINZ_TOKEN'):headers['Authorization']='Token '+os.environ['LISTENBRAINZ_TOKEN']
+   if payload is not None:headers['Content-Type']='application/json'
+   with build_opener(NoRedirect()).open(Request(url,data=json.dumps(payload).encode() if payload is not None else None,headers=headers),timeout=10) as r:
+    body=r.read(8_000_001)
+    if len(body)>8_000_000:raise ValueError('large response')
+    value=json.loads(body);self.memo[cache_key]=value;return value
+  except HTTPError as e:
+   self.errors[h+':'+str(e.code)]+=1
+   if e.code==404:return {}
+   if e.code in (401,403,429,503):self.blocked.add(h)
+   raise RuntimeError(f'{h} HTTP {e.code}') from None
+  except Exception as e:self.errors[h+':request']+=1;raise RuntimeError(f'{h} unavailable') from e
+ def mb(self,kind,id=None,**params):return self.get(MB+'/ws/2/'+kind+('/'+id if id else '')+'?'+urlencode({'fmt':'json',**params}))
+
+def safe_get(fn,default,errors):
+ try:return fn()
+ except Exception as e:errors.append(str(e)[:120]);return default
+
+def hints(a,seed):
+ for value in [seed.get('group'),a.get('release_group_mbid'),a.get('mbid'),a.get('id'),a.get('source'),a.get('mb_source'),a.get('musicbrainz')]:
+  if valid_id(value):yield value
+  elif isinstance(value,str) and url_ok(value,{'musicbrainz.org'}):
+   m=re.fullmatch(r'/release-group/([^/]+)/?',urlparse(value).path)
+   if m and valid_id(m[1]):yield m[1]
+
+def group(c,a,seed,errors):
+ for gid in list(dict.fromkeys(hints(a,seed)))[:4]:
+  r=safe_get(lambda:c.mb('release-group',gid,inc='artist-credits+releases+genres+url-rels'),{},errors)
+  if exact(a,r) and r.get('id')==gid:return r
+ # Exact title and full artist credit; never select ambiguous groups by score alone.
+ esc=lambda x:str(x).replace('\\','\\\\').replace('"','\\"')
+ q='releasegroup:"'+esc(a['title'])+'" AND artist:"'+esc(a['artist'])+'"'
+ results=c.mb('release-group',query=q,limit=20).get('release-groups',[])
+ year=str(a.get('date',''))[:4]
+ matches=[r for r in results if valid_id(r.get('id')) and exact(a,r) and (not year.isdigit() or str(r.get('first-release-date',''))[:4]==year)]
+ if len(matches)!=1:return {}
+ return c.mb('release-group',matches[0]['id'],inc='artist-credits+releases+genres+url-rels')
+
+def release_rank(r,first):
+ date=str(r.get('date') or '9999'); formats=[x.get('format') for x in r.get('media',[])]
+ return (r.get('status')!='Official',date[:4]!=str(first)[:4],date,not any(x=='Digital Media' for x in formats),str(r.get('id')))
+
+def release_fields(r):
+ fields={};tracks=[];media=r.get('media') or [];expected=0;complete=True
+ for m in media:
+  rows=m.get('tracks') or [];count=m.get('track-count')
+  if not isinstance(count,int) or count!=len(rows):complete=False
+  expected+=count if isinstance(count,int) else len(rows)
+  for t in rows:
+   ms=t.get('length')
+   if not positive(ms):ms=None
+   tracks.append({'disc':m.get('position',1),'number':str(t.get('number') or t.get('position') or ''),'title':clean(t.get('title') or (t.get('recording') or {}).get('title'),300),'ms':ms})
+ if expected:fields['track_count']=str(expected)
+ if complete and tracks and all(positive(t['ms']) for t in tracks):fields['duration']=duration(sum(t['ms'] for t in tracks))
+ labels=strings((x.get('label') or {}).get('name') for x in r.get('label-info',[]) if (x.get('label') or {}).get('name') not in ('[no label]','[unknown]'))
+ if labels:fields['label']=labels
+ genres=strings(x.get('name') for x in r.get('genres',[])[:8])
+ if genres:fields['genre']=genres
+ roles={}
+ for rel in r.get('relations',[]):
+  if rel.get('ended'):continue
+  k=ROLE.get(rel.get('type'))
+  if k and rel.get('artist'):roles.setdefault(k,[]).append(rel['artist'].get('name'))
+  if rel.get('type')=='recorded at' and rel.get('place'):roles.setdefault('studio',[]).append(rel['place'].get('name'))
+ fields.update({k:strings(v) for k,v in roles.items() if strings(v)})
+ return fields,tracks if complete else []
+
+def url_relations(p,relations):
+ for r in relations or []:
+  u=(r.get('url') or {}).get('resource');typ=r.get('type','')
+  if r.get('ended') or not isinstance(u,str):continue
+  if u.startswith('http://'):u='https://'+u[7:]
+  h=host(u)
+  if not h or not url_ok(u,{h}):continue
+  if typ=='official homepage':p.setdefault('website',u)
+  if typ=='wikidata' and h in ('wikidata.org','www.wikidata.org'):p.setdefault('wikidata',u)
+  if typ=='wikipedia' and h.endswith('.wikipedia.org'):p.setdefault('wiki',u)
+  for domain,key in SOCIAL.items():
+   if not (h==domain or h.endswith('.'+domain)):continue
+   if typ not in ('social network','youtube','soundcloud','bandcamp','official homepage','streaming','free streaming','purchase for download','patreon'):continue
+   path=urlparse(u).path.rstrip('/')
+   if not path and key!='bandcamp':continue
+   if key=='youtube' and (path.startswith('/watch') or path.startswith('/shorts') or h=='youtu.be'):continue
+   if key=='bandcamp' and path.startswith(('/album/','/track/')):continue
+   if key=='instagram' and path.startswith(('/p/','/reel/','/stories/')):continue
+   if key=='twitter' and '/status/' in path:continue
+   p[key]=u
+ return p
+
+def wiki_bio(c,p,errors):
+ links={}
+ if p.get('wiki'):
+  u=p['wiki'];links[host(u).split('.')[0]]=u
+ q=str(p.get('wikidata','')).rstrip('/').split('/')[-1]
+ if not re.fullmatch(r'Q\d+',q) and not links:
+  aid=str(p.get('source','')).split('/')[-1]
+  if valid_id(aid) and p.get('name'):
+   # Resolve a missing Wikidata relation by name, but accept ONLY a matching P434 identifier.
+   req={'action':'wbsearchentities','search':p['name'],'language':'en','format':'json','limit':6,'type':'item'}
+   search=safe_get(lambda:c.get('https://www.wikidata.org/w/api.php?'+urlencode(req)),{},errors)
+   ids=[r['id'] for r in search.get('search',[]) if re.fullmatch(r'Q\d+',str(r.get('id','')))]
+   if ids:
+    req={'action':'wbgetentities','ids':'|'.join(ids),'props':'claims','format':'json'}
+    entities=safe_get(lambda:c.get('https://www.wikidata.org/w/api.php?'+urlencode(req)),{},errors).get('entities',{})
+    matches=[qid for qid,entity in entities.items() if any(claim.get('rank')!='deprecated' and claim.get('mainsnak',{}).get('datavalue',{}).get('value')==aid for claim in entity.get('claims',{}).get('P434',[]))]
+    if len(matches)==1:q=matches[0];p['wikidata']='https://www.wikidata.org/wiki/'+q
+ if re.fullmatch(r'Q\d+',q):
+  d=safe_get(lambda:c.get('https://www.wikidata.org/w/api.php?'+urlencode({'action':'wbgetentities','ids':q,'props':'sitelinks|claims','format':'json'})),{},errors)
+  e=d.get('entities',{}).get(q,{})
+  artist_ids=[claim.get('mainsnak',{}).get('datavalue',{}).get('value') for claim in e.get('claims',{}).get('P434',[]) if claim.get('rank')!='deprecated']
+  if artist_ids and p['source'].split('/')[-1] not in artist_ids:return
+  for lang in ('pt','en'):
+   t=e.get('sitelinks',{}).get(lang+'wiki',{}).get('title')
+   if t:links[lang]='https://'+lang+'.wikipedia.org/wiki/'+quote(t.replace(' ','_'))
+  # Official account claims from the already linked Wikidata entity.
+  for prop,base,key in [('P2003','https://www.instagram.com/','instagram'),('P2013','https://www.facebook.com/','facebook'),('P2002','https://x.com/','twitter'),('P2397','https://www.youtube.com/channel/','youtube'),('P7085','https://www.tiktok.com/@','tiktok')]:
+   for claim in e.get('claims',{}).get(prop,[]):
+    v=claim.get('mainsnak',{}).get('datavalue',{}).get('value')
+    if claim.get('rank')!='deprecated' and isinstance(v,str) and re.fullmatch(r'[\w.\-]+',v):
+     if not p.get(key):p[key]=base+v;p.setdefault('social_sources',{})[key]=p['wikidata']
+     break
+ for lang in dict.fromkeys(['pt','en',*links]):
+  u=links.get(lang)
+  if not u or not url_ok(u,{lang+'.wikipedia.org'}):continue
+  title=unquote(urlparse(u).path.removeprefix('/wiki/')).replace('_',' ')
+  if not title:continue
+  params={'action':'query','format':'json','formatversion':2,'redirects':1,'prop':'extracts|pageprops|info','inprop':'url','exintro':1,'explaintext':1,'exsentences':4,'titles':title}
+  d=safe_get(lambda:c.get('https://'+lang+'.wikipedia.org/w/api.php?'+urlencode(params)),{},errors)
+  for page in d.get('query',{}).get('pages',[]):
+   pp=page.get('pageprops',{});bio=clean(page.get('extract'),1100)
+   if 'missing' in page or 'disambiguation' in pp or (re.fullmatch(r'Q\d+',q) and pp.get('wikibase_item')!=q):continue
+   if bio:
+    p.update({'wiki':page.get('fullurl') or u,'bio':bio,'bio_source':page.get('fullurl') or u,'bio_license':'Excerto da Wikipédia · CC BY-SA 4.0'+(' · em inglês' if lang=='en' else '')});return
+
+def artist_profile(c,x,seed,errors):
+ aid=x.get('id');name=x.get('name')
+ if not valid_id(aid):return {}
+ p={'name':name,'source':mb_url('artist',aid),'social_source':mb_url('artist',aid)}
+ if not seed.get('source') or seed.get('source')==p['source']:p.update(seed)
+ d=safe_get(lambda:c.mb('artist',aid,inc='url-rels+genres'),{},errors)
+ if d.get('id')==aid:
+  for k,v in [('name',d.get('name')),('type',d.get('type')),('area',(d.get('begin-area') or d.get('area') or {}).get('name')),('begin',(d.get('life-span') or {}).get('begin')),('end',(d.get('life-span') or {}).get('end')),('genres',strings(x.get('name') for x in d.get('genres',[])[:8]))]:
+   if v:p[k]=v
+  url_relations(p,d.get('relations'))
+ if not p.get('bio') or p.get('bio_license') or p.get('bio_source')==p.get('source'):wiki_bio(c,p,errors)
+ return p
+
+def lb_data(c,gid,errors):
+ d=safe_get(lambda:c.get(LB+'/1/metadata/release_group/?'+urlencode({'release_group_mbids':gid,'inc':'tag'})),{},errors)
+ r=d.get(gid,{}) if isinstance(d,dict) else {};tags=(r.get('tag') or {}).get('release_group') or []
+ tags=[x for x in tags if isinstance(x,dict) and x.get('genre_mbid') and clean(x.get('tag'))]
+ tags.sort(key=lambda x:x.get('count') if isinstance(x.get('count'),int) else 0,reverse=True)
+ out={'tags':list(dict.fromkeys(clean(x['tag'],60) for x in tags))[:8],'source':'https://listenbrainz.org/album/'+gid+'/' }
+ rows=safe_get(lambda:c.get(LB+'/1/popularity/release-group',{'release_group_mbids':[gid]}),[],errors)
+ for row in rows if isinstance(rows,list) else []:
+  if row.get('release_group_mbid')!=gid:continue
+  for src,dst in [('total_listen_count','listens'),('total_user_count','listeners')]:
+   v=row.get(src)
+   if isinstance(v,int) and not isinstance(v,bool) and v>=0:out[dst]=v
+ return out
+
+def seed_for(a,seeds):
+ y=str(a.get('date',''))[:4]
+ return next((s for s in seeds if normal(s['title'])==normal(a.get('title')) and normal(s['artist'])==normal(a.get('artist')) and str(s['year'])==y),{})
+
+def enrich(c,a,seed,previous):
+ errors=[];g=safe_get(lambda:group(c,{**a,**({'release_group_mbid':previous['group']} if valid_id(previous.get('group')) else {})},seed,errors),{},errors)
+ # Preserve verified previous facts on transient failures, but never mix tracklists across editions.
+ result=dict(previous);fields=dict(result.get('fields',{}));sources=dict(result.get('sources',{}));profiles=result.get('profiles',[])
+ if seed:
+  result.setdefault('group',seed['group'])
+  for k,v in seed.get('fields',{}).items():fields.setdefault(k,v);sources.setdefault(k,seed.get('field_sources',{}).get(k,seed['release_source']))
+  if not result.get('tracks'):result['tracks']=seed.get('tracks',[]);result['release_source']=seed['release_source']
+  if not profiles:profiles=[seed['profile']]
+ if g and valid_id(g.get('id')) and exact(a,g):
+  gid=g['id'];result['group']=gid
+  for rel in g.get('relations',[]):
+   u=(rel.get('url') or {}).get('resource')
+   if url_ok(u,{'rateyourmusic.com'}):result['rym']=u;break
+  releases=safe_get(lambda:c.mb('release',**{'release-group':gid,'inc':'media+labels','limit':100}).get('releases',[]),[],errors)
+  if not releases:releases=g.get('releases',[])
+  candidates=sorted([r for r in releases if valid_id(r.get('id')) and normal(r.get('title'))==normal(a['title'])],key=lambda r:release_rank(r,g.get('first-release-date')))
+  if seed.get('release'):candidates=[{'id':seed['release']},*[r for r in candidates if r['id']!=seed['release']]]
+  chosen=None;best=-1
+  for item in candidates[:4]:
+   r=safe_get(lambda:c.mb('release',item['id'],inc='artist-credits+recordings+labels+release-groups+artist-rels+place-rels+url-rels+genres'),{},errors)
+   if not exact(a,r) or (r.get('release-group') or {}).get('id')!=gid:continue
+   if r.get('status') in ('Bootleg','Promotion','Pseudo-Release','Withdrawn','Cancelled'):continue
+   rf,tracks=release_fields(r);src=mb_url('release',r['id'])
+   if not rf:continue
+   # Prefer a complete official original-year release. A reissue is a fallback, not an automatic upgrade.
+   first=str(g.get('first-release-date') or '')[:4];original=bool(first and str(r.get('date') or '')[:4]==first)
+   quality=8*bool(rf.get('duration'))+4*bool(tracks)+2*bool(rf.get('label'))+bool(rf.get('track_count'))
+   quality+=16*original+32*(r.get('status')=='Official')
+   if quality>best:chosen=(r,rf,tracks,src);best=quality
+   if rf.get('duration') and rf.get('label') and tracks and original and r.get('status')=='Official':break
+  if chosen:
+   r,rf,tracks,src=chosen
+   for rel in r.get('relations',[]):
+    u=(rel.get('url') or {}).get('resource')
+    if url_ok(u,{'rateyourmusic.com'}):result['rym']=u;break
+   old_src=result.get('release_source');old_complete=bool(result.get('tracks') and fields.get('duration'))
+   new_complete=bool(tracks and rf.get('duration'))
+   # Never overwrite a complete verified edition with a different incomplete one.
+   if not old_complete or new_complete or old_src==src:
+    if tracks and (new_complete or not old_complete):
+     for k in ('duration','track_count'):fields.pop(k,None);sources.pop(k,None)
+     if old_src and old_src!=src:
+      for k in ('label','producers','studio','engineer','mixing','mastering'):
+       if sources.get(k)==old_src:fields.pop(k,None);sources.pop(k,None)
+     result['tracks']=tracks;result['release_source']=src
+    elif result.get('tracks'):rf={k:v for k,v in rf.items() if k not in ('duration','track_count')}
+    for k,v in rf.items():fields[k]=v;sources[k]=src
+  old={p.get('source'):p for p in profiles};catalog_profiles={p.get('source'):p for p in (a.get('artist_profiles') or a.get('artist_fallback') or []) if isinstance(p,dict)};profiles=[]
+  for x in g.get('artist-credit',[])[:6]:
+   art=x.get('artist') or {};aid=art.get('id')
+   if not valid_id(aid):continue
+   src=mb_url('artist',aid);base={**{k:v for k,v in catalog_profiles.get(src,{}).items() if k in ('wiki','wikidata') and v},**old.get(src,{}),**(seed.get('profile',{}) if seed.get('profile',{}).get('source')==src else {})}
+   p=artist_profile(c,art,base,errors)
+   if p:profiles.append(p)
+  genres=strings(x.get('name') for x in g.get('genres',[])[:8]);
+  if genres:fields['genre']=genres;sources['genre']=mb_url('release-group',gid)
+  lb=lb_data(c,gid,errors)
+  if lb.get('tags') or 'listens' in lb or 'listeners' in lb:result['listenbrainz']={**result.get('listenbrainz',{}),**{k:v for k,v in lb.items() if k!='tags' or v}}
+ if not profiles and not g:
+  hits=safe_get(lambda:c.mb('artist',query='artist:"'+str(a['artist']).replace('\\','\\\\').replace('"','\\"')+'"',limit=20).get('artists',[]),[],errors)
+  matches=[x for x in hits if valid_id(x.get('id')) and normal(x.get('name'))==normal(a.get('artist'))]
+  # Name alone does not establish identity for an album; require a matching existing artist MBID.
+  known={p.get('source') for p in (a.get('artist_profiles') or []) if isinstance(p,dict)}
+  matches=[x for x in matches if mb_url('artist',x['id']) in known]
+  if len(matches)==1:
+   p=artist_profile(c,matches[0],{},errors)
+   if p:profiles=[p]
+ result.update({'fields':fields,'sources':sources,'profiles':profiles,'errors':errors})
+ return result
+
+def build(site,cache,budget,client=None,now=None,seeds=None):
+ c=client or Client();now=int(time.time()) if now is None else now
+ catalog=load(site/'data/catalog.json',[]);agenda=load(site/'data/agenda.json',{});seeds=load(BASE/'scripts/core_verified.json',[]) if seeds is None else seeds
+ old=load(cache,{});identities={a['id']:[normal(a.get('artist')),normal(a.get('title')),str(a.get('date',''))[:4]] for a in catalog};out={k:v for k,v in old.items() if isinstance(v,dict) and k in identities and v.get('identity')==identities[k]}
+ date=dt.datetime.fromtimestamp(now,ZoneInfo('Europe/Lisbon')).date();priority={}
+ for d,v in agenda.items():
+  try:
+   delta=(dt.date.fromisoformat(d)-date).days;id=v['id'];rank=(0 if delta==0 else 1 if delta==1 else 2 if delta==-1 else 3 if 0<delta<=7 else 4,abs(delta));priority[id]=min(priority.get(id,(5,999)),rank)
+  except (ValueError,TypeError,KeyError):continue
+ # Populate curated entries even if API is unavailable or candidate budget is exhausted.
+ for a in catalog:
+  seed=seed_for(a,seeds)
+  if seed and a['id'] not in out:out[a['id']]={**enrich(OfflineClient(),a,seed,{}),'identity':identities[a['id']]}
+ def due(a):
+  v=out.get(a['id'],{});incomplete=not all(v.get('fields',{}).get(k) or a.get(k) for k in ('label','duration','track_count')) or not v.get('profiles') or any(not p.get('bio') or not any(p.get(k) for k in SOCIAL.values()) for p in v.get('profiles',[])) or not v.get('listenbrainz')
+  return now-int(v.get('checked',0))>=(12*3600 if incomplete or v.get('errors') else 24*3600 if priority.get(a['id'],(5,999))[0]<=1 else 14*86400)
+ eligible=[a for a in catalog if due(a)];eligible.sort(key=lambda a:(priority.get(a['id'],(5,999))[0],out.get(a['id'],{}).get('checked',0),priority.get(a['id'],(5,999))[1],a['id']))
+ for a in eligible[:budget]:
+  if getattr(c,'deadline',float('inf'))<time.monotonic():break
+  id=a['id']
+  try:r=enrich(c,a,seed_for(a,seeds),out.get(id,{}))
+  except Exception as e:
+   r={**out.get(id,{}),'errors':['invalid provider response: '+type(e).__name__]};r.setdefault('fields',{});r.setdefault('profiles',[])
+  r['checked']=now;r['identity']=identities[id];out[id]=r
+  print('Core metadata:',id,a.get('artist'),a.get('title'),json.dumps({'fields':sorted(r['fields']),'profiles':len(r['profiles']),'socials':sum(any(p.get(k) for k in SOCIAL.values()) for p in r['profiles']),'bio':sum(bool(p.get('bio')) for p in r['profiles']),'lb_tags':len(r.get('listenbrainz',{}).get('tags',[])),'errors':r['errors']},ensure_ascii=False),flush=True)
+ save(cache,out);public={k:{f:v for f,v in r.items() if f not in ('errors','checked','identity')} for k,r in out.items() if r.get('fields') or r.get('profiles') or r.get('listenbrainz')};save(site/'core-metadata/index.json',public)
+ print('Core metadata health:',json.dumps({'catalog':len(catalog),'indexed':len(out),'requests':dict(getattr(c,'stats',{})),'failures':dict(getattr(c,'errors',{})),'with_duration':sum(bool(r.get('fields',{}).get('duration')) for r in out.values()),'with_label':sum(bool(r.get('fields',{}).get('label')) for r in out.values()),'with_bio':sum(any(p.get('bio') for p in r.get('profiles',[])) for r in out.values()),'with_listenbrainz':sum(bool(r.get('listenbrainz')) for r in out.values())}),flush=True);return public
+class OfflineClient:
+ def mb(self,*a,**k):raise RuntimeError('not queried')
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--budget',type=int,default=18);a=p.parse_args();build(BASE/'site',BASE/'.needle-cache/core-metadata.json',min(40,max(0,a.budget)))

@@ -1,54 +1,30 @@
-# needle. v0.4.1 — Connected Interface & Metadata
+# needle. v0.4.2 — Metadata Foundation
 
-Atualização incremental sobre a v0.4.0. Copiar apenas os ficheiros incluídos, preservando todos os outros.
+Atualização incremental para a v0.4.1. Copiar os ficheiros do ZIP para os respetivos caminhos no repositório, substituindo apenas os ficheiros incluídos. Não eliminar a pasta `site/data`, `.needle-cache`, `cloudflare`, `site/sync-config.js`, `scripts/extra_verified.json`, nem outros ficheiros existentes. Não é necessário mexer na Cloudflare, na sincronização, nos favoritos, nas estrelas ou na agenda. Não é um repositório completo: o pacote é construído sobre a atualização 0.4.1 recuperada, que não contém `scripts/update.py` e os restantes componentes originais.
 
-## Instalação
+## Instalar e testar
 
-1. Substituir os ficheiros de `site/`, `scripts/`, `tests/` e `.github/workflows/needle.yml` incluídos. O pacote **não** inclui `site/sync-config.js`, `site/data/`, nem `cloudflare/`. Mantém o URL do Worker existente, a D1, os dados pessoais, o catálogo e a agenda.
-2. Configurar as fontes autorizadas de enriquecimento complementar (abaixo).
-3. No GitHub Actions, executar manualmente o workflow `needle — atualizar e publicar`. Continua a existir apenas `workflow_dispatch` e a execução agendada às 03:17 e 15:17, hora de Lisboa. O `git push` interno que grava o catálogo não foi removido.
-4. Confirmar v0.4.1 no rodapé. Se a PWA ainda mostrar a versão anterior, fechar e reabrir a aplicação após a publicação. Não apagar armazenamento local.
+1. Extrair o ZIP e copiar a estrutura para o repositório GitHub (incluindo a pasta oculta `.github`).
+2. Manter as variáveis e secrets existentes. `LISTENBRAINZ_TOKEN` é um novo **secret opcional**: a API de metadados e popularidade públicas não exige token; pode ser útil para limites de pedidos. Para o obter, iniciar sessão em https://listenbrainz.org/ e abrir https://listenbrainz.org/settings/ (User Token). Não expor o token no frontend. Last.fm continua opcional: se não tens Pro, não o ativar.
+3. Executar manualmente `needle — atualizar e publicar` no GitHub Actions. O workflow conserva apenas `workflow_dispatch` e `schedule` (03:17 e 15:17, hora de Lisboa); não inclui trigger `push`.
+4. Inspecionar o passo **Enriquecer álbuns e artistas (MusicBrainz, Wikipédia, Wikidata, ListenBrainz)**. Copiar `Core metadata health:` e as linhas `Core metadata:` relativas ao álbum em causa se faltarem dados. Confirmar no rodapé a v0.4.2 e reabrir a PWA após atualização do service worker, se necessário.
+5. Abrir o álbum de Lex Walton no histórico (ou Hoje, se ainda corresponder à agenda). A edição digital de 26 de agosto de 2026 está verificada, com 7 faixas, 20:00 de duração total, editora Sub Pop Records, créditos de produção, estúdios, Instagram, Bandcamp, site e uma breve biografia em português com fontes. Abrir o ícone de info do artista e a lista de faixas (ou os detalhes técnicos em ecrãs compactos). As durações individuais da ficha de referência estão arredondadas ao segundo, por isso podem não somar exatamente o total publicado.
 
-## Sincronização
+## Nova arquitetura
 
-A navegação tem uma coluna central independente dos botões do lado direito. Em ecrãs estreitos, fica numa linha própria centrada. O botão de sincronização está junto de Instalar e fica verde escuro quando a associação local está ativa. Não significa que o último pedido remoto tenha acabado: a informação de estado continua dentro da modal. Instalar usa o pedido nativo quando disponível, ou apresenta instruções do navegador.
+- `scripts/core_metadata.py`: fase independente de `scripts/update.py`, após a fase de enriquecimento original. Trata release-group e release como entidades diferentes. Resolve identificadores por MBID, ou por coincidência única de título, artista e ano. Consulta edições, seleciona uma edição de referência e calcula o total em milissegundos apenas quando estão disponíveis todas as durações dessa edição. Se não existir total confirmado, não inventa um valor. Não mistura listas de faixas de edições distintas. Atribuição por campo; dados principais nunca dependem de Discogs, Last.fm ou TheAudioDB.
+- Perfis são obtidos a partir dos artistas associados ao release-group. Relações URL atuais (Instagram, Facebook, X, YouTube, TikTok, SoundCloud, Bandcamp, Bluesky), ligações oficiais, géneros e datas. O Wikidata é resolvido por relação explícita ou pesquisa pelo nome com confirmação pelo identificador MusicBrainz P434. Quando disponível, Wikipédia em português; fallback para a edição inglesa, identificada como tal. Os excertos são apresentados com origem/licença; não há tradução automática. Se não for possível identificar inequivocamente o artigo, preserva a biografia confirmada e não associa uma pessoa diferente.
+- ListenBrainz: GET `/1/metadata/release_group/` (géneros associados ao release-group com identificador de género) e POST `/1/popularity/release-group` (contagens agregadas, quando existem). Não são métricas do Spotify/TIDAL e não afetam a escolha diária. O token opcional é enviado apenas ao host oficial ListenBrainz.
+- Rate Your Music: não foi confirmada uma API pública autorizada e o acesso automatizado à página está bloqueado. Não é usado scraping. Mostra ligações RYM de relações verificadas MusicBrainz, se existirem; o mecanismo de referências manuais `extra_verified.json` da 0.4.1 mantém-se. Para acesso futuro: https://rateyourmusic.com/data-access/register-interest/ (sujeito à disponibilidade e autorização do fornecedor).
+- `scripts/core_verified.json`: primeira ficha factual verificada editorialmente, para regressão e fallback mesmo se a API estiver indisponível. Lex Walton: https://musicbrainz.org/release/32601ce6-7cc4-4025-812a-b220be28c5c7 ; https://musicbrainz.org/artist/b6799f5e-77dc-456a-b456-9177b92b195c ; https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond ; https://en.wikipedia.org/wiki/Lex_Walton . Sem valores inventados de ListenBrainz. Esta ficha não substitui a recolha genérica.
+- O índice público `site/core-metadata/index.json` é gerado no build. O cache persistente Actions `.needle-cache/core-metadata.json` mantém resultados verificados, inclusive em falhas temporárias, com identidade do álbum para evitar reutilização errada. Até 18 álbuns por execução, orçamento de 390 s, limite de 250 pedidos e intervalo mínimo de 1,15 s para MusicBrainz/ListenBrainz. Prioridade: hoje, amanhã, ontem, próximos sete dias, restantes; rotação por último processamento. Incompletos/falhas voltam a ser elegíveis após 12 h; hoje e amanhã após 24 h se completos; outros completos após 14 dias. Estes são limites/intervalos, não garantia de atualização de todos os álbuns em cada execução. O catálogo e a agenda não são alterados por este módulo.
+- O enriquecimento complementar utiliza os perfis de artista agora resolvidos, reduzindo a dependência dos perfis do catálogo. Os termos e opt-ins de cada fornecedor mantêm-se. `site/app.js` combina o índice essencial com os dados antigos; preserva as fotografias licenciadas e as funcionalidades do frontend. A lista de faixas aparece na modal de detalhes. Atribuição de fontes em cada campo enriquecido. Service worker atualizado para a nova versão.
 
-A exportação/importação anterior foi transferida para a modal de sincronização; funciona mesmo sem ligação ao Worker. Exporta o mesmo formato que antes (revelações, estados de álbuns), sem incluir a chave privada ou credenciais.
-
-Para associar por QR: abrir a sincronização num dispositivo associado, carregar em Mostrar código QR, ler com a câmara nativa de outro dispositivo de confiança, abrir o endereço do needle. e confirmar Ligar este dispositivo. O QR é produzido no próprio navegador por uma biblioteca incluída (licenças em site/QR-LICENSE.txt e site/QR-ADAPTER-LICENSE.txt), sem serviços externos. O código fica no fragmento do endereço, que não é enviado nos pedidos HTTP; o cliente retira-o do URL ao carregar a página. O QR é a chave privada completa: não partilhar, fotografar ou ler com aplicações que enviem conteúdos para servidores. Não existe leitor de câmara dentro da PWA nesta versão. Em alguns sistemas, o QR abre a página no navegador em vez da PWA instalada; nesse caso usar o código textual no contexto de armazenamento pretendido. A infraestrutura Cloudflare e o protocolo existente não mudaram.
-
-## Enriquecimento complementar
-
-Novo `scripts/extra_enrichment.py`. Cria um índice separado (`site/enrichment-extra/index.json`) publicado no artefacto Pages, sem sobrescrever dados confirmados. Os créditos do Discogs só são selecionados para artista, título e ano coincidentes e não são guardados no catálogo. Cada crédito tem atribuição. Fotografias externas e biografias só são consultadas mediante autorização/configuração explícita. Etiquetas Last.fm são apresentadas separadamente, sem alterar o sorteio.
-
-Em Settings → Secrets and variables → Actions → Variables, criar **Repository variable** `EXTRA_ENRICHMENT_PERMITTED_SOURCES`. Exemplo de valor, apenas depois de confirmar as permissões para os dados e imagens em causa: `discogs,fanart,theaudiodb,lastfm`. A variável dos vinis (`VINYL_ART_PERMITTED_SOURCES`) permanece independente e inalterada.
-
-Secrets (Repository secrets):
-- `DISCOGS_TOKEN` — já existe.
-- `FANART_API_KEY` — já existe.
-- `THEAUDIODB_API_KEY` — chave de projeto autorizada para o uso público pretendido; https://www.theaudiodb.com/free_music_api (não usar chave de teste se não autorizada).
-- `LASTFM_API_KEY` — https://www.last.fm/api/account/create ; aceitar termos e confirmar adequação ao projeto.
-
-Sem chave/variável, a fonte não é chamada. Não há credenciais no frontend. Cada execução tenta até 10 álbuns, com prioridade à agenda próxima e rotação por data de verificação. Os pedidos são limitados e os fornecedores são suspensos perante falhas. O log `Extra enrichment health:` indica fontes ativadas, pesquisas, falhas e entradas disponíveis. Não assumir disponibilidade em produção antes de confirmar esse log.
-
-Discogs: a informação só é mostrada durante 5h55 após recolha e não é guardada no cache persistente; apenas timestamps de tentativas. O JSON do deploy estático permanece no alojamento até à publicação seguinte (que pode ocorrer depois da validade), apesar de o cliente não mostrar os créditos expirados. A frequência de 12 h não garante disponibilidade contínua. Manter a fonte desligada se a autorização não abranger esta forma de publicação. Para disponibilidade contínua seria necessário negociar autorização apropriada ou uma consulta autenticada em tempo real.
-
-Fanart.tv: `artistthumb`, MBID do artista, ordenação por votos, fallback de foto. TheAudioDB: MBID e nome, origem, género/estilo, data e biografia de fallback; fotos externas apenas quando identificadas como CC e autorizadas. Last.fm: etiquetas de álbum com identificação confirmada. Não são copiadas fotografias destes fornecedores para o repositório.
-
-Qobuz / Bandcamp / AllMusic / Rate Your Music: sem scraping automático; o Qobuz exige acesso autorizado à API e o AllMusic utiliza dados licenciados. O Bandcamp não fornece uma API pública geral para estes créditos, e não foi confirmado acesso autorizado ao RYM. As referências anteriores permanecem. Foi criado `scripts/extra_verified.json` (inicialmente vazio) para adicionar dados de edições concretas e referências após verificação e permissão. Por exemplo:
-
-```json
-[
-  {"id":"ID_DO_ALBUM_NO_CATALOGO","artist":"Artista exato","title":"Álbum exato","provider":"qobuz","source":"https://www.qobuz.com/...","permission":"Autorização/verificação documentada","edition":"Edição específica e ano","bits":24,"khz":96}
-]
-```
-
-Exemplo estrutural, não uma edição real. Para `bandcamp`, `allmusic`, `rym`, utilizar a URL exata da fonte, `fields` com créditos factuais autorizados e a referência de permissão. Não inferir resolução a partir da plataforma, master ou formato. Este mecanismo não equivale a uma integração automática dessas quatro APIs.
+Licenças: metadados principais MusicBrainz CC0; géneros/tags MusicBrainz e respetivos derivados CC BY-NC-SA 3.0, para utilização não comercial com atribuição; Wikipedia CC BY-SA 4.0 (excertos atribuídos e disponibilizados com ligação ao artigo original); Wikidata CC0; contagens agregadas ListenBrainz CC0. Fontes: https://musicbrainz.org/doc/About/Data_License e https://listenbrainz.readthedocs.io/en/latest/users/api/ . Imagens dos fornecedores continuam sujeitas às regras anteriores. A extração não copia textos editoriais proprietários: a ficha verificada contém uma síntese factual própria.
 
 ## Validação local
 
-- 9 testes originais do cliente/Worker/SQLite e 2 testes de QR passaram; QR decodificado com OpenCV.
-- 6 testes do enriquecimento complementar passaram com respostas simuladas.
-- Testes de regressão JS de meias estrelas, ligações nativas, fontes, Wrapped, previews e géneros passaram.
-- Chromium isolado com HTML/CSS/JS reais, catálogo de teste e fetch simulado: 1440×900 e 390×844, capa quadrada alinhada a 1440×900 em casos com e sem guia de escuta, menu centrado, botões e modal sem erros; partilha PNG 1080×1920 validada com arte de fallback. O glow foi comparado visualmente com o mockup. Em ecrãs estreitos e textos excecionalmente longos, o alinhamento é limitado pela largura disponível e a legibilidade tem prioridade.
-- A navegação para uma página de teste foi bloqueada pelo ambiente. Falta validar a PWA publicada, a abertura de convites QR em dispositivos reais, o visual com capas reais e chamadas aos fornecedores em produção. Não foi feita uma nova publicação do Worker.
+- 11 testes do novo motor com respostas simuladas (identificação, seleção de edição, total, fontes, redes, Wikipédia, ListenBrainz, fallback Lex Walton e prioridade da agenda).
+- 6 testes existentes do enriquecimento complementar; 4 testes JS novos de renderização de metadados; 2 testes QR existentes. Todos passaram.
+- Validação de sintaxe Python e JavaScript; YAML válido com os dois triggers preservados.
+- Não foi possível consultar os endpoints JSON de produção através do ambiente de teste; as fontes públicas de Lex Walton foram verificadas separadamente. Falta a execução GitHub Actions real e teste visual da página publicada. O pacote anterior é incremental, pelo que a execução integral de `update.py`, do Worker e da PWA completa não pôde ser validada aqui.

@@ -1,0 +1,87 @@
+[
+  {
+    "artist": "Lex Walton",
+    "title": "ULTIMATE LOVE FOREVER",
+    "year": 2026,
+    "group": "9ee2c3f0-cc27-40ed-bb62-40c23732adc0",
+    "release": "32601ce6-7cc4-4025-812a-b220be28c5c7",
+    "release_source": "https://musicbrainz.org/release/32601ce6-7cc4-4025-812a-b220be28c5c7",
+    "fields": {
+      "label": "Sub Pop Records",
+      "duration": "20:00",
+      "track_count": "7",
+      "genre": "noise pop, rock, slacker rock",
+      "producers": "Lex Walton, Dan Boeckner",
+      "studio": "Thump, Circular Ruin",
+      "engineer": "Ben Greenberg",
+      "mixing": "Ben Greenberg",
+      "mastering": "Ben Greenberg"
+    },
+    "field_sources": {
+      "producers": "https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond",
+      "studio": "https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond",
+      "engineer": "https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond",
+      "mixing": "https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond",
+      "mastering": "https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond"
+    },
+    "tracks": [
+      {
+        "disc": 1,
+        "number": "1",
+        "title": "For Thee I Sing",
+        "display_duration": "2:01"
+      },
+      {
+        "disc": 1,
+        "number": "2",
+        "title": "Hipster Runoff",
+        "display_duration": "2:17"
+      },
+      {
+        "disc": 1,
+        "number": "3",
+        "title": "Yr Op-Ed Won’t Get You Into Heaven Anymore",
+        "display_duration": "2:52"
+      },
+      {
+        "disc": 1,
+        "number": "4",
+        "title": "USA = FAG NATION",
+        "display_duration": "3:23"
+      },
+      {
+        "disc": 1,
+        "number": "5",
+        "title": "I Wish I Was An M80",
+        "display_duration": "3:15"
+      },
+      {
+        "disc": 1,
+        "number": "6",
+        "title": "Adrian Borland Will Have His Revenge On London",
+        "display_duration": "3:07"
+      },
+      {
+        "disc": 1,
+        "number": "7",
+        "title": "Ultimate Love 4Ever",
+        "display_duration": "3:06"
+      }
+    ],
+    "profile": {
+      "name": "Lex Walton",
+      "source": "https://musicbrainz.org/artist/b6799f5e-77dc-456a-b456-9177b92b195c",
+      "social_source": "https://www.subpop.com/news/2026/08/26/sub_pop_signs_lex_walton_to_release_her_music_worldwide_in_2026_and_beyond",
+      "instagram": "https://www.instagram.com/full_life_consequences/",
+      "website": "https://youthagainstsatan.com/",
+      "bandcamp": "https://youthagainstsatan.bandcamp.com/",
+      "wiki": "https://en.wikipedia.org/wiki/Lex_Walton",
+      "bio": "Lex Walton é uma artista multidisciplinar norte-americana, ligada à música, à poesia e ao cinema. O seu percurso inclui gravações caseiras, colaborações com Devi McCallion, Geese e Ezra Furman e trabalho como atriz. ULTIMATE LOVE FOREVER marca a sua estreia na editora Sub Pop.",
+      "bio_source": "https://www.subpop.com/artists/lex_walton",
+      "area": "Boston, Massachusetts, Estados Unidos",
+      "type": "Person",
+      "begin": "2001",
+      "genres": "art punk, dance-punk, noise pop, noise rock, slacker rock"
+    }
+  }
+]

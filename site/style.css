@@ -254,3 +254,6 @@ html.vinyl-recall-active{overflow:hidden;overscroll-behavior:none}
 .extra-record{border-top:1px solid var(--line);margin-top:10px;padding-top:7px}.extra-attribution{margin:4px 0;color:var(--muted)}.extra-attribution a{color:var(--accent)}
 
 .credit-attribution{display:block;font-size:10px;line-height:1.3;margin-top:3px;color:var(--muted)}.credit-attribution a{color:inherit;text-decoration:underline}
+
+/* v0.4.2: tracklist in the existing technical details dialog */
+.metadata-tracklist{margin:18px 0 6px}.metadata-tracklist h3{font-size:17px;margin:0 0 10px}.tracklist-rows{display:grid}.track-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.track-number,.track-time{opacity:.68;font-variant-numeric:tabular-nums}.track-time{text-align:right;white-space:nowrap}.track-disc{margin:15px 0 0}.metadata-tracklist>.note{margin-top:12px}

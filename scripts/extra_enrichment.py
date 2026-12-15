@@ -154,7 +154,7 @@ def manual_index(catalog,rows):
 
 def build(site,cache,budget,client=None,env=None,now=None,manual=None):
  client=client or Client();env=os.environ if env is None else env;now=int(time.time()) if now is None else now
- catalog=load(site/'data/catalog.json',[]);agenda=load(site/'data/agenda.json',{});allowed=set(re.split(r'[,\s]+',env.get('EXTRA_ENRICHMENT_PERMITTED_SOURCES','').lower()))
+ catalog=load(site/'data/catalog.json',[]);core=load(site/'core-metadata/index.json',{});agenda=load(site/'data/agenda.json',{});allowed=set(re.split(r'[,\s]+',env.get('EXTRA_ENRICHMENT_PERMITTED_SOURCES','').lower()))
  keys={'discogs':env.get('DISCOGS_TOKEN'),'fanart':env.get('FANART_API_KEY'),'theaudiodb':env.get('THEAUDIODB_API_KEY'),'lastfm':env.get('LASTFM_API_KEY')}
  enabled={p for p in PROVIDERS if p in allowed and keys[p]};st=load(cache,{'albums':{},'artists':{},'checked':{}});albums=st.get('albums',{});artists=st.get('artists',{});checked=st.get('checked',{})
  def prune(obj):return {id:{p:v for p,v in rec.items() if p in enabled and v.get('expires_at',0)>now} for id,rec in obj.items() if isinstance(rec,dict)}
@@ -166,7 +166,11 @@ def build(site,cache,budget,client=None,env=None,now=None,manual=None):
    v=fn();stats[p]+=1;checked[kind+'|'+id+'|'+p]=now+(TTL[p] if v else 86400)
    if v:target.setdefault(id,{})[p]={**v,'provider':p,'expires_at':now+TTL[p]}
   except Exception as e:fail[p]+=1;print('Extra enrichment:',p,id,str(e)[:80],flush=True)
- def profiles(a):return a.get('artist_profiles') or a.get('artist_fallback') or []
+ def profiles(a):
+  combined={artist_id(x):x for x in (a.get('artist_profiles') or a.get('artist_fallback') or []) if artist_id(x)}
+  for x in core.get(a['id'],{}).get('profiles',[]):
+   if artist_id(x):combined[artist_id(x)]={**combined.get(artist_id(x),{}),**x}
+  return list(combined.values())
  def missing(a):return any(p in enabled and due('album',a['id'],p) for p in ('discogs','lastfm')) or any(artist_id(x) and any(p in enabled and due('artist',artist_id(x),p) for p in ('fanart','theaudiodb')) for x in profiles(a))
  def next_due(a):
   times=[checked.get('album|'+a['id']+'|'+p,0) for p in ('discogs','lastfm') if p in enabled and due('album',a['id'],p)]
@@ -177,7 +181,7 @@ def build(site,cache,budget,client=None,env=None,now=None,manual=None):
  candidates=[a for a in catalog if missing(a)];candidates.sort(key=lambda a:(0 if prio.get(a['id'],99999)<=3 else 1,next_due(a),a['id']))
  for a in candidates[:budget]:
   for p,fn in [('discogs',discogs),('lastfm',lastfm)]:
-   if p in enabled and due('album',a['id'],p):task('album',a['id'],p,albums,lambda:fn(client,a,keys[p]))
+   if p in enabled and due('album',a['id'],p):task('album',a['id'],p,albums,lambda:fn(client,{**a,**core.get(a['id'],{}).get('fields',{})},keys[p]))
   for x in profiles(a)[:4]:
    aid=artist_id(x)
    if not aid:continue
