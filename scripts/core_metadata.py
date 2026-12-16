@@ -32,18 +32,19 @@ def mb_url(kind,id):return f'{MB}/{kind}/{id}'
 def exact(a,obj):return normal(a.get('title'))==normal(obj.get('title')) and normal(a.get('artist'))==normal(credit_name(obj))
 
 class Client:
- def __init__(self):self.stats=Counter();self.errors=Counter();self.blocked=set();self.last={};self.deadline=time.monotonic()+390;self.memo={}
+ def __init__(self):self.stats=Counter();self.errors=Counter();self.blocked=set();self.last={};self.deadline=time.monotonic()+390;self.memo={};self.block_reasons={}
  def get(self,url,payload=None):
   cache_key=(url,json.dumps(payload,sort_keys=True) if payload is not None else '')
   if cache_key in self.memo:return self.memo[cache_key]
   h=host(url)
   if not (h in ('musicbrainz.org','www.wikidata.org','api.listenbrainz.org') or h=='www.qobuz.com' and qobuz_enabled() or re.fullmatch(r'[a-z-]+\.wikipedia\.org',h)):raise ValueError('host')
   if not url_ok(url,{h}):raise ValueError('url')
-  if h in self.blocked or time.monotonic()>self.deadline or sum(self.stats.values())>=250:raise RuntimeError('deferred')
-  time.sleep(max(0,(1.15 if h in ('musicbrainz.org','api.listenbrainz.org') else .5)-(time.monotonic()-self.last.get(h,0))));self.last[h]=time.monotonic();self.stats[h]+=1
+  if h in self.blocked:raise RuntimeError(f'{h} suspended ({self.block_reasons.get(h, "provider error")})')
+  if time.monotonic()>self.deadline or sum(self.stats.values())>=250:raise RuntimeError(f'{h} deferred: batch budget')
+  time.sleep(max(0,(1.5 if h=='musicbrainz.org' else 1.15 if h=='api.listenbrainz.org' else .5)-(time.monotonic()-self.last.get(h,0))));self.last[h]=time.monotonic();self.stats[h]+=1
   try:
    contact=os.environ.get('GITHUB_SERVER_URL','https://github.com')+'/'+os.environ.get('GITHUB_REPOSITORY','needle')
-   headers={'User-Agent':'needle/0.4.5 (non-commercial album discovery; '+contact+')','Accept':'application/json'}
+   headers={'User-Agent':'needle/0.4.6 (non-commercial album discovery; '+contact+')','Accept':'application/json'}
    if h=='api.listenbrainz.org' and os.environ.get('LISTENBRAINZ_TOKEN'):headers['Authorization']='Token '+os.environ['LISTENBRAINZ_TOKEN']
    if h=='www.qobuz.com':headers['X-App-Id']=os.environ['QOBUZ_APP_ID']
    if payload is not None:headers['Content-Type']='application/json'
@@ -54,7 +55,8 @@ class Client:
   except HTTPError as e:
    self.errors[h+':'+str(e.code)]+=1
    if e.code==404:return {}
-   if e.code in (401,403,429,503):self.blocked.add(h)
+   if e.code in (401,403,429,503):
+    self.blocked.add(h);self.block_reasons[h]=f'HTTP {e.code}';print(f'::warning::{h} suspended for this run: HTTP {e.code}',flush=True)
    raise RuntimeError(f'{h} HTTP {e.code}') from None
   except Exception as e:self.errors[h+':request']+=1;raise RuntimeError(f'{h} unavailable') from e
  def mb(self,kind,id=None,**params):return self.get(MB+'/ws/2/'+kind+('/'+id if id else '')+'?'+urlencode({'fmt':'json',**params}))
@@ -336,7 +338,7 @@ def selection_ready(a,v):
  # Social accounts, audio resolution and detailed credits are optional, not invented.
  return bool(v.get('refresh_revision')==REFRESH_REVISION and valid_id(v.get('group')) and all(v.get('fields',{}).get(k) for k in ('label','duration','track_count')) and v.get('profiles') and all(p.get('bio') for p in v['profiles']))
 
-def build(site,cache,budget,client=None,now=None,seeds=None,restart_refresh=False):
+def build(site,cache,budget,client=None,now=None,seeds=None,restart_refresh=False,seen=None,summarize=True):
  c=client or Client();now=int(time.time()) if now is None else now
  catalog=load(site/'data/catalog.json',[]);agenda=load(site/'data/agenda.json',{});seeds=load(BASE/'scripts/core_verified.json',[]) if seeds is None else seeds
  old=load(cache,{});identities={a['id']:[normal(a.get('artist')),normal(a.get('title')),str(a.get('date',''))[:4]] for a in catalog};out={k:v for k,v in old.items() if isinstance(v,dict) and k in identities and v.get('identity')==identities[k]}
@@ -373,25 +375,57 @@ def build(site,cache,budget,client=None,now=None,seeds=None,restart_refresh=Fals
   # Past incomplete albums must not starve the genre pool or the rest of the catalog.
   tier=0 if rank<=1 else 1 if rank==3 else 2 if unvisited else 3
   return (tier,0 if unvisited else 1,rank if tier<2 else 0,int(v.get('checked',0)),age,a['id'])
- eligible=sorted((a for a in catalog if due(a)),key=order)
+ eligible=sorted((a for a in catalog if due(a) and (seen is None or a['id'] not in seen)),key=order)
  attempted=0
  for a in eligible[:budget]:
   if getattr(c,'deadline',float('inf'))<time.monotonic() or 'musicbrainz.org' in getattr(c,'blocked',set()) or sum(getattr(c,'stats',{}).values())>=250:break
   id=a['id'];attempted+=1
+  if seen is not None:seen.add(id)
   try:r=enrich(c,a,seed_for(a,seeds),out.get(id,{}))
   except Exception as e:
    r={**out.get(id,{}),'errors':['invalid provider response: '+type(e).__name__]};r.setdefault('fields',{});r.setdefault('profiles',[])
   r['checked']=now;r['identity']=identities[id];r['refresh_revision']=REFRESH_REVISION;r['audio_schema']=1 if r.get('fields',{}).get('release_formats') or not r.get('errors') else 0;out[id]=r
   print('Core metadata:',id,a.get('artist'),a.get('title'),json.dumps({'fields':sorted(r['fields']),'profiles':len(r['profiles']),'socials':sum(any(p.get(k) for k in SOCIAL.values()) for p in r['profiles']),'bio':sum(bool(p.get('bio')) for p in r['profiles']),'lb_tags':len(r.get('listenbrainz',{}).get('tags',[])),'digital_audio':{k:v for k,v in (r.get('digital_audio') or {}).items() if k in ('bits','khz','edition')},'release_formats':r.get('fields',{}).get('release_formats'),'cd_reference':bool(r.get('cd_source')),'errors':r['errors']},ensure_ascii=False),flush=True)
+  save(cache,out) # checkpoint after every album
  # Keep the cache intact across runs and publish the non-sensitive readiness flag.
  save(cache,out);by_id={a['id']:a for a in catalog};public={k:{**{f:v for f,v in r.items() if f not in ('errors','checked','identity','audio_schema','refresh_revision')},'selection_ready':selection_ready(by_id[k],r)} for k,r in out.items() if r.get('fields') or r.get('profiles') or r.get('listenbrainz')};save(site/'core-metadata/index.json',public)
- refreshed=sum(v.get('refresh_revision')==REFRESH_REVISION for v in out.values());ready=sum(bool(v.get('selection_ready')) for v in public.values());report={'total':len(catalog),'reviewed':refreshed,'pending':len(catalog)-refreshed,'ready':ready,'attempted_this_run':attempted,'blocked_sources':sorted(getattr(c,'blocked',set())),'reviewed_with_errors':sum(v.get('refresh_revision')==REFRESH_REVISION and bool(v.get('errors')) for v in out.values())}
+ refreshed=sum(v.get('refresh_revision')==REFRESH_REVISION for v in out.values());ready=sum(bool(v.get('selection_ready')) for v in public.values());report={'total':len(catalog),'reviewed':refreshed,'pending':len(catalog)-refreshed,'ready':ready,'attempted_this_run':attempted,'blocked_sources':sorted(getattr(c,'blocked',set())),'reviewed_with_errors':sum(v.get('refresh_revision')==REFRESH_REVISION and bool(v.get('errors')) for v in out.values()),'reviewed_without_match':sum(v.get('refresh_revision')==REFRESH_REVISION and not valid_id(v.get('group')) for v in out.values()),'provider_failures':dict(getattr(c,'errors',{})),'provider_requests':dict(getattr(c,'stats',{})),'block_reasons':dict(getattr(c,'block_reasons',{}))}
  save(cache.with_name('core-refresh-health.json'),report)
  print('Catalog refresh health:',json.dumps(report),flush=True)
- if os.getenv('GITHUB_STEP_SUMMARY'):
-  with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:f.write('\n## Revisão de metadados (catálogo comum)\n\n'+f"- Revistos/tentados: {refreshed}/{len(catalog)}; pendentes: {report['pending']}\n- Fichas com metadados essenciais e biografia: {ready}\n- Revistos com erros de fontes (nova tentativa automática): {report['reviewed_with_errors']}\n")
+ if summarize:write_summary(report)
  print('Core metadata health:',json.dumps({'catalog':len(catalog),'indexed':len(out),'requests':dict(getattr(c,'stats',{})),'failures':dict(getattr(c,'errors',{})),'qobuz_authorized':qobuz_enabled(),'with_digital_audio':sum(bool(r.get('digital_audio')) for r in out.values()),'with_release_formats':sum(bool(r.get('fields',{}).get('release_formats')) for r in out.values()),'with_cd_reference':sum(bool(r.get('cd_source')) for r in out.values()),'with_duration':sum(bool(r.get('fields',{}).get('duration')) for r in out.values()),'with_label':sum(bool(r.get('fields',{}).get('label')) for r in out.values()),'with_bio':sum(any(p.get('bio') for p in r.get('profiles',[])) for r in out.values()),'with_listenbrainz':sum(bool(r.get('listenbrainz')) for r in out.values())}),flush=True);return public
+def write_summary(report):
+ if not os.getenv('GITHUB_STEP_SUMMARY'):return
+ with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+  f.write('\n## Revisão de metadados (catálogo comum)\n\n')
+  f.write(f"- Revistos/tentados: {report['reviewed']}/{report['total']}; pendentes de primeira tentativa: {report['pending']}\n- Tentativas nesta execução: {report['attempted_this_run']}\n- Fichas com metadados essenciais e biografia: {report['ready']}\n- Revistos com erros de fontes (nova tentativa após intervalo): {report['reviewed_with_errors']}\n- Revistos sem identificação MusicBrainz confirmada: {report['reviewed_without_match']}\n")
+  if report.get('stop_reason'):f.write('- Motivo de término: '+report['stop_reason']+'\n')
+  f.write('- Pedidos por fornecedor: '+str(report['provider_requests'])+'\n- Falhas HTTP/rede: '+str(report['provider_failures'])+'\n- Fontes suspensas: '+str(report['block_reasons'])+'\n')
+
+def review_batches(site,cache,budget,batches,restart_refresh=False,client=None):
+ # A single client per workflow: share resolved requests and respect provider suspension across batches.
+ c=client or Client();seen=set();requests=Counter();failures=Counter();report={}
+ for i in range(batches):
+  print(f'Lote {i+1}/{batches}',flush=True)
+  c.deadline=time.monotonic()+390;c.stats=Counter();c.errors=Counter()
+  build(site,cache,budget,c,restart_refresh=restart_refresh and i==0,seen=seen,summarize=False)
+  report=load(cache.with_name('core-refresh-health.json'),{})
+  requests.update(c.stats);failures.update(c.errors)
+  if 'musicbrainz.org' in c.blocked:
+   reason='MusicBrainz suspenso; respeitar o limite/erro do fornecedor e retomar noutra execução';break
+  if not report['attempted_this_run']:
+   reason='Sem mais álbuns elegíveis nesta execução (inclui intervalo para novas tentativas)';break
+ else:reason='Limite de lotes atingido'
+ report.update(attempted_this_run=len(seen),provider_requests=dict(requests),provider_failures=dict(failures),stop_reason=reason)
+ save(cache.with_name('core-refresh-health.json'),report);write_summary(report)
+ print('Catalog review final:',json.dumps(report,ensure_ascii=False),flush=True)
+ return report
+
 class OfflineClient:
  def mb(self,*a,**k):raise RuntimeError('not queried')
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--budget',type=int,default=18);p.add_argument('--restart-refresh',action='store_true');a=p.parse_args();build(BASE/'site',BASE/'.needle-cache/core-metadata.json',min(40,max(0,a.budget)),restart_refresh=a.restart_refresh)
+ p=argparse.ArgumentParser();p.add_argument('--budget',type=int,default=18);p.add_argument('--restart-refresh',action='store_true');p.add_argument('--batches',type=int);a=p.parse_args()
+ if a.batches is not None and not 1<=a.batches<=8:p.error('--batches must be 1–8')
+ site=BASE/'site';cache=BASE/'.needle-cache/core-metadata.json';budget=min(40,max(0,a.budget))
+ if a.batches is not None:review_batches(site,cache,budget,a.batches,a.restart_refresh)
+ else:build(site,cache,budget,restart_refresh=a.restart_refresh)
