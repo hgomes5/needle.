@@ -1,0 +1,56 @@
+name: needle — revisão do catálogo
+on:
+  workflow_dispatch:
+    inputs:
+      batches:
+        description: 'Número de lotes de revisão (1–8, até 24 álbuns por lote)'
+        type: number
+        default: 4
+      restart_refresh:
+        description: 'Recomeçar a revisão desde o início (mantém dados confirmados)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: needle-pages
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recuperar cache de metadados essenciais
+        uses: actions/cache@v4
+        with:
+          path: .needle-cache/core-metadata.json
+          key: needle-core-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: needle-core-v1-
+      - name: Rever metadados em lotes, sem alterar catálogo ou agenda
+        env:
+          BATCHES: ${{ inputs.batches }}
+          RESTART_REFRESH: ${{ inputs.restart_refresh }}
+          LISTENBRAINZ_TOKEN: ${{ secrets.LISTENBRAINZ_TOKEN }}
+          QOBUZ_APP_ID: ${{ secrets.QOBUZ_APP_ID }}
+          QOBUZ_METADATA_AUTHORIZED: ${{ vars.QOBUZ_METADATA_AUTHORIZED }}
+        shell: bash
+        run: |
+          if [[ ! "$BATCHES" =~ ^[1-8]$ ]]; then echo 'Escolhe entre 1 e 8 lotes.'; exit 1; fi
+          for ((i=1; i<=BATCHES; i++)); do
+            echo "Lote $i/$BATCHES"
+            args=(--budget 24)
+            if [[ "$i" == "1" && "$RESTART_REFRESH" == "true" ]]; then args+=(--restart-refresh); fi
+            python -u scripts/core_metadata.py "${args[@]}"
+            if python -c 'import json; r=json.load(open(".needle-cache/core-refresh-health.json")); raise SystemExit(0 if r["pending"] == 0 or r["attempted_this_run"] == 0 or r.get("blocked_sources") else 1)'; then
+              echo 'Revisão inicial concluída, sem progresso disponível ou fornecedor temporariamente bloqueado. Os restantes campos serão revistos em futuras execuções.'
+              break
+            fi
+            sleep 15
+          done
+          echo 'Os dados da revisão ficam na cache partilhada. Executa needle — atualizar e publicar para publicar.' >> "$GITHUB_STEP_SUMMARY"
