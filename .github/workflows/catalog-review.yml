@@ -27,11 +27,17 @@ jobs:
         with:
           python-version: '3.12'
       - name: Recuperar cache de metadados essenciais
-        uses: actions/cache@v4
+        id: core_cache
+        uses: actions/cache/restore@v4
         with:
           path: .needle-cache/core-metadata.json
           key: needle-core-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: needle-core-v1-
+      - name: Confirmar cache recuperada
+        env:
+          MATCHED_CACHE: ${{ steps.core_cache.outputs.cache-matched-key }}
+        run: |
+          echo "Cache recuperada: ${MATCHED_CACHE:-nenhuma}" >> "$GITHUB_STEP_SUMMARY"
       - name: Rever metadados em lotes, sem alterar catálogo ou agenda
         env:
           BATCHES: ${{ inputs.batches }}
@@ -42,15 +48,13 @@ jobs:
         shell: bash
         run: |
           if [[ ! "$BATCHES" =~ ^[1-8]$ ]]; then echo 'Escolhe entre 1 e 8 lotes.'; exit 1; fi
-          for ((i=1; i<=BATCHES; i++)); do
-            echo "Lote $i/$BATCHES"
-            args=(--budget 24)
-            if [[ "$i" == "1" && "$RESTART_REFRESH" == "true" ]]; then args+=(--restart-refresh); fi
-            python -u scripts/core_metadata.py "${args[@]}"
-            if python -c 'import json; r=json.load(open(".needle-cache/core-refresh-health.json")); raise SystemExit(0 if r["pending"] == 0 or r["attempted_this_run"] == 0 or r.get("blocked_sources") else 1)'; then
-              echo 'Revisão inicial concluída, sem progresso disponível ou fornecedor temporariamente bloqueado. Os restantes campos serão revistos em futuras execuções.'
-              break
-            fi
-            sleep 15
-          done
+          args=(--budget 24 --batches "$BATCHES")
+          if [[ "$RESTART_REFRESH" == "true" ]]; then args+=(--restart-refresh); fi
+          python -u scripts/core_metadata.py "${args[@]}"
           echo 'Os dados da revisão ficam na cache partilhada. Executa needle — atualizar e publicar para publicar.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Guardar progresso da revisão
+        if: ${{ !cancelled() && hashFiles('.needle-cache/core-metadata.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .needle-cache/core-metadata.json
+          key: needle-core-v1-${{ github.run_id }}-${{ github.run_attempt }}
