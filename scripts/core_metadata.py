@@ -318,7 +318,17 @@ def enrich(c,a,seed,previous):
   if genres:fields['genre']=genres;sources['genre']=mb_url('release-group',gid)
   lb=lb_data(c,gid,errors)
   if lb.get('tags') or 'listens' in lb or 'listeners' in lb:result['listenbrainz']={**result.get('listenbrainz',{}),**{k:v for k,v in lb.items() if k!='tags' or v}}
- if not profiles and not g:
+ if not g:
+  # A previously matched artist or release-group remains usable when MB is unavailable.
+  from extra_enrichment import artist_id
+  known_profiles={artist_id(p):p for p in (a.get('artist_profiles') or a.get('artist_fallback') or [])+profiles if isinstance(p,dict) and artist_id(p)}
+  if known_profiles:
+   profiles=[artist_profile(c,{'id':aid,'name':p.get('name')},p,errors) for aid,p in list(known_profiles.items())[:6]]
+  gid=result.get('group') or a.get('release_group_mbid') or a.get('mbid')
+  if valid_id(gid):
+   lb=lb_data(c,gid,errors)
+   if lb.get('tags') or 'listens' in lb or 'listeners' in lb:result['listenbrainz']={**result.get('listenbrainz',{}),**{k:v for k,v in lb.items() if k!='tags' or v}}
+ if not profiles and not g and 'musicbrainz.org' not in getattr(c,'blocked',set()):
   hits=safe_get(lambda:c.mb('artist',query='artist:"'+str(a['artist']).replace('\\','\\\\').replace('"','\\"')+'"',limit=20).get('artists',[]),[],errors)
   matches=[x for x in hits if valid_id(x.get('id')) and normal(x.get('name'))==normal(a.get('artist'))]
   # Name alone does not establish identity for an album; require a matching existing artist MBID.
@@ -338,7 +348,7 @@ def selection_ready(a,v):
  # Social accounts, audio resolution and detailed credits are optional, not invented.
  return bool(v.get('refresh_revision')==REFRESH_REVISION and valid_id(v.get('group')) and all(v.get('fields',{}).get(k) for k in ('label','duration','track_count')) and v.get('profiles') and all(p.get('bio') for p in v['profiles']))
 
-def build(site,cache,budget,client=None,now=None,seeds=None,restart_refresh=False,seen=None,summarize=True):
+def build(site,cache,budget,client=None,now=None,seeds=None,restart_refresh=False,seen=None,summarize=True,target_ids=None):
  c=client or Client();now=int(time.time()) if now is None else now
  catalog=load(site/'data/catalog.json',[]);agenda=load(site/'data/agenda.json',{});seeds=load(BASE/'scripts/core_verified.json',[]) if seeds is None else seeds
  old=load(cache,{});identities={a['id']:[normal(a.get('artist')),normal(a.get('title')),str(a.get('date',''))[:4]] for a in catalog};out={k:v for k,v in old.items() if isinstance(v,dict) and k in identities and v.get('identity')==identities[k]}
@@ -375,10 +385,10 @@ def build(site,cache,budget,client=None,now=None,seeds=None,restart_refresh=Fals
   # Past incomplete albums must not starve the genre pool or the rest of the catalog.
   tier=0 if rank<=1 else 1 if rank==3 else 2 if unvisited else 3
   return (tier,0 if unvisited else 1,rank if tier<2 else 0,int(v.get('checked',0)),age,a['id'])
- eligible=sorted((a for a in catalog if due(a) and (seen is None or a['id'] not in seen)),key=order)
+ eligible=sorted((a for a in catalog if (a['id'] in target_ids if target_ids is not None else due(a)) and (seen is None or a['id'] not in seen)),key=order)
  attempted=0
  for a in eligible[:budget]:
-  if getattr(c,'deadline',float('inf'))<time.monotonic() or 'musicbrainz.org' in getattr(c,'blocked',set()) or sum(getattr(c,'stats',{}).values())>=250:break
+  if getattr(c,'deadline',float('inf'))<time.monotonic() or sum(getattr(c,'stats',{}).values())>=250:break
   id=a['id'];attempted+=1
   if seen is not None:seen.add(id)
   try:r=enrich(c,a,seed_for(a,seeds),out.get(id,{}))
@@ -411,8 +421,6 @@ def review_batches(site,cache,budget,batches,restart_refresh=False,client=None):
   build(site,cache,budget,c,restart_refresh=restart_refresh and i==0,seen=seen,summarize=False)
   report=load(cache.with_name('core-refresh-health.json'),{})
   requests.update(c.stats);failures.update(c.errors)
-  if 'musicbrainz.org' in c.blocked:
-   reason='MusicBrainz suspenso; respeitar o limite/erro do fornecedor e retomar noutra execução';break
   if not report['attempted_this_run']:
    reason='Sem mais álbuns elegíveis nesta execução (inclui intervalo para novas tentativas)';break
  else:reason='Limite de lotes atingido'

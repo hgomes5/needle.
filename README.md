@@ -1,23 +1,25 @@
-# needle. — v0.4.5 catalog review hotfix
+# needle. — v0.4.5 / Unified Metadata Pipeline
 
-Atualização incremental para a v0.4.5. Substituir `.github/workflows/catalog-review.yml` e `scripts/core_metadata.py`; o teste de regressão `scripts/test_review_batches.py` é opcional no repositório, e necessita dos testes anteriores. Não é uma alteração ao frontend. Não é necessário publicar o site para testar a revisão.
+O hotfix anterior corrigia a paragem por fonte complementar mas a revisão executava apenas `core_metadata.py`. Esta atualização substitui esse percurso por `scripts/metadata_pipeline.py`, invocado por ambos os workflows.
 
-## Problema confirmado no código
-O workflow interrompia os lotes quando `blocked_sources` não era vazio, incluindo quando apenas um fornecedor complementar estava suspenso. O cliente também era reiniciado a cada lote, perdendo a memória de pedidos e o estado de suspensão. O resumo anterior não indicava o motivo concreto da interrupção. A imagem enviada não permite identificar o fornecedor afetado nem saber se a cache anterior foi recuperada.
+## Instalação
 
-## Correções
-- Um cliente por execução, com memória de pedidos e suspensão por fornecedor partilhadas entre lotes. Limite de 250 pedidos e 390 segundos por lote, intervalo mínimo de 1,5 s entre pedidos MusicBrainz.
-- Fontes complementares suspensas não terminam a revisão. Uma suspensão do MusicBrainz termina a revisão de forma controlada, sem insistir no fornecedor. Erros transitórios continuam sujeitos à política de novas tentativas existente.
-- Checkpoint local após cada álbum e cache partilhada com o workflow principal, guardada em passo explícito também após falha não cancelada. Identificadores, revisão existente, dados confirmados e agenda preservados.
-- Resumo final com tentativas desta execução, pendentes de primeira tentativa, fichas completas, erros, álbuns sem identificação, pedidos, falhas HTTP/rede, motivos de suspensão e de término. Mostra a chave de cache recuperada (ou nenhuma).
+Substituir os ficheiros do ZIP nas mesmas pastas. Não apagar `site/data/catalog.json`, `site/data/agenda.json` ou caches. Não alterar secrets, variáveis ou Cloudflare. Executar primeiro **needle — revisão do catálogo** com `batches=4` e `restart_refresh=false`. O novo contador de passagem pelo pipeline é separado do contador core antigo, pelo que começa do zero sem eliminar factos previamente confirmados. Os workflows mantêm a execução manual/agendada (sem trigger `push`).
 
-## Utilização
-1. Substituir os dois ficheiros indicados em `main`. Manter os secrets e variáveis existentes.
-2. Executar `needle — revisão do catálogo` com `batches=4` e `restart_refresh=false`.
-3. Enviar o resumo da execução e, em caso de falha, as linhas `Core metadata:` e `Catalog review final:`. Não publicar até confirmar a progressão. Se MusicBrainz devolver HTTP 429/503, respeitar o período de recuperação do fornecedor e não lançar execuções consecutivas.
-4. Quando adequado, executar `needle — atualizar e publicar` para publicar os dados. Nenhuma alteração ao trigger do workflow principal.
+## O que é comum aos dois workflows
 
-Nota: 24 álbuns é um máximo por lote, não uma garantia. `pending` conta os álbuns ainda não tentados; fichas incompletas e erros podem permanecer após a primeira passagem. As fontes podem não ter todos os dados.
+1. `update.enrich_queue` — o enriquecimento original, incluindo relações, créditos e perfis.
+2. `core_metadata.build` — MusicBrainz, Wikipédia, Wikidata, ListenBrainz e Qobuz autorizado.
+3. `extra_enrichment.build` — Discogs, TheAudioDB, Fanart.tv e Last.fm (apenas se habilitados e com chaves).
 
-## Testes locais
-21 testes Python com respostas simuladas (18 existentes + 3 novos). Os novos testes verificam continuidade quando ListenBrainz é suspenso, paragem quando MusicBrainz é suspenso e ausência de pedidos adicionais a fornecedor suspenso. Não foram efetuadas chamadas reais às APIs nem executado GitHub Actions.
+A revisão fornece a mesma lista de IDs existentes às três etapas, sem importar novos álbuns nem mudar a agenda. Os limites de rede podem adiar tentativas de algumas etapas; estes casos ficam identificados para nova passagem. A publicação normal mantém as prioridades e orçamentos habituais de cada etapa. A revisão não executa pré-escutas, imagens de vinil nem deploy (processos diferentes da recolha de metadados).
+
+O circuito do MusicBrainz é partilhado entre o enriquecimento original e core dentro da execução. Um HTTP 503 não impede pedidos independentes. ListenBrainz e Wikimedia podem utilizar os IDs previamente associados; Fanart.tv e TheAudioDB usam IDs de artista confirmados. Sem ID de artista, não adivinhamos a identidade. Discogs pesquisa por título, artista e ano, independentemente do MusicBrainz. Qobuz continua a exigir autorização, chave e correspondência de edição. As credenciais nunca são escritas nos resultados.
+
+As caches existentes mantêm os mesmos caminhos e prefixos. O novo progresso usa a cache `needle-review-v1-`. A revisão guarda apenas `site/data/catalog.json` no repositório, para que os créditos do enriquecimento original sobrevivam; preserva os IDs, agenda, favoritos e avaliações. Os índices core e complementares são reconstruídos das caches no workflow de publicação. Os dados Discogs continuam sujeitos à regra anterior: não persistir os créditos na cache; são recolhidos novamente na publicação conforme as permissões e validade. Last.fm não é obrigatório.
+
+## Diagnóstico
+
+`Metadata pipeline batch:` por lote e `Metadata review health:` no final. O resumo distingue passagem pelas etapas (não equivale a sucesso), primeira passagem pendente, tentativas por fornecedor, falhas, fornecedores suspensos e fichas essenciais completas. Os registos com falhas ou incompletos voltam a ser elegíveis após 12 horas; não reiniciar a revisão repetidamente. Se não houver pedidos úteis, o workflow termina. Até 24 álbuns são selecionados por lote, não é uma garantia de 24 enriquecimentos completos. Depois da revisão, executar **needle — atualizar e publicar** para publicar as informações aproveitáveis.
+
+Testes: `python -m unittest test_core_metadata test_extra_enrichment test_catalog_refresh test_review_batches test_metadata_pipeline` a partir de `scripts/`. Respostas simuladas, incluindo MusicBrainz suspenso/503, execução das fontes independentes, recuperação de cache e igualdade das configurações dos dois workflows. Não foram executadas chamadas reais com as credenciais do utilizador, nem um deploy do repositório completo.

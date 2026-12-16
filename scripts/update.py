@@ -80,18 +80,18 @@ def migrate(catalog,day):
   if k and k!=a.get('kind'):a['kind']=k;n+=1
  return n
 
-def enrich_queue(catalog,agenda,day,client,budget=10):
+def enrich_queue(catalog,agenda,day,client,budget=10,target_ids=None):
  client.stage_limit('enrichment',24)
- completed=0;attempted=0
+ completed=0;attempted=0;attempted_ids=[];completed_ids=[]
  priority={v['id']:d for d,v in sorted(agenda.items(),reverse=True)}
  def order(a):
   d=priority.get(a['id']);age=abs((dt.date.fromisoformat(d)-day).days) if d else 99999
   return (0 if age<=3 else 1,0 if kind_for(a,day)=='recent' else 1,0 if not a.get('genre') else 1,0 if not a.get('metadata_checked') else 1,a.get('enrichment_attempt',''),a.get('metadata_checked',''),age,a['id'])
  def needs(a):
   last=a.get('metadata_checked','');return not last or not a.get('genre') or not a.get('profile_v4') or (not a.get('spotify') and last<=(day-dt.timedelta(days=7)).isoformat()) or last<=(day-dt.timedelta(days=30)).isoformat()
- for a in sorted([a for a in catalog if needs(a) and a.get('enrichment_attempt')!=day.isoformat()],key=order)[:budget]:
+ for a in sorted([a for a in catalog if (a['id'] in target_ids if target_ids is not None else needs(a) and a.get('enrichment_attempt')!=day.isoformat())],key=order)[:budget]:
   if 'musicbrainz.org' in client.blocked or client.stage_requests['enrichment']>=24:break
-  attempted+=1
+  attempted+=1;attempted_ids.append(a['id'])
   a['enrichment_attempt']=day.isoformat()
   try:
    gid=a.get('mbid')
@@ -102,12 +102,12 @@ def enrich_queue(catalog,agenda,day,client,budget=10):
    rich_enrich(a,g,client.mb,client.fetch,PROFILE_CACHE)
    listening_note(a)
    if 'musicbrainz.org' in client.blocked or client.stage_requests['enrichment']>=24:raise RuntimeError('enrichment partially completed; will resume')
-   a['metadata_checked']=day.isoformat();a['spotify_checked']=day.isoformat();a['spotify_v3_checked']=day.isoformat();completed+=1
+   a['metadata_checked']=day.isoformat();a['spotify_checked']=day.isoformat();a['spotify_v3_checked']=day.isoformat();completed+=1;completed_ids.append(a['id'])
   except Exception as e:print('::warning::Enrichment retry:',a['id'],e,flush=True)
   write('catalog.json',catalog)
  curated(catalog);write('catalog.json',catalog)
- report={'date':day.isoformat(),'attempted':attempted,'completed':completed,'classified':sum(bool(a.get('genre')) for a in catalog),'total':len(catalog),'requests':dict(client.requests),'blocked_hosts':sorted(client.blocked)}
- write('enrichment-health.json',report);print('Enrichment health:',json.dumps(report,ensure_ascii=False),flush=True)
+ report={'date':day.isoformat(),'attempted':attempted,'completed':completed,'attempted_ids':attempted_ids,'completed_ids':completed_ids,'classified':sum(bool(a.get('genre')) for a in catalog),'total':len(catalog),'requests':dict(client.requests),'blocked_hosts':sorted(client.blocked)}
+ write('enrichment-health.json',report);print('Enrichment health:',json.dumps(report,ensure_ascii=False),flush=True);return report
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--offline',action='store_true');p.add_argument('--day');p.add_argument('--phase',choices=['all','collect','enrich'],default='all');p.add_argument('--budget',type=int,default=180);args=p.parse_args();day=dt.date.fromisoformat(args.day) if args.day else dt.datetime.now(ZoneInfo('Europe/Lisbon')).date()
