@@ -1,0 +1,40 @@
+name: needle — validação v0.4.8
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: needle-pages
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar código isolado
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/needle048/scripts" "$RUNNER_TEMP/needle048/.github/workflows"
+          cp -a scripts/. "$RUNNER_TEMP/needle048/scripts/"
+          cp -a validation/v048/scripts/. "$RUNNER_TEMP/needle048/scripts/"
+          cp -a validation/v048/workflows/. "$RUNNER_TEMP/needle048/.github/workflows/"
+      - name: Testes locais de regressão
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/needle048/scripts"
+          python -m unittest test_catalog_refresh test_core_metadata test_direct_metadata test_extra_enrichment test_identity_recovery test_metadata_coverage test_metadata_pipeline test_metadata_resilience test_review_batches test_field_metadata
+      - name: Validação real das fontes
+        env:
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          FANART_API_KEY: ${{ secrets.FANART_API_KEY }}
+          THEAUDIODB_API_KEY: ${{ secrets.THEAUDIODB_API_KEY }}
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          EXTRA_ENRICHMENT_PERMITTED_SOURCES: ${{ vars.EXTRA_ENRICHMENT_PERMITTED_SOURCES }}
+          LISTENBRAINZ_TOKEN: ${{ secrets.LISTENBRAINZ_TOKEN }}
+          QOBUZ_APP_ID: ${{ secrets.QOBUZ_APP_ID }}
+          QOBUZ_METADATA_AUTHORIZED: ${{ vars.QOBUZ_METADATA_AUTHORIZED }}
+        run: python -u "$RUNNER_TEMP/needle048/scripts/metadata_acceptance.py" --catalog "$GITHUB_WORKSPACE/site/data/catalog.json"
