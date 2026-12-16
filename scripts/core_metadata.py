@@ -5,7 +5,7 @@ are queried by identity, not by guessing profile URLs. No scraping of RYM.
 import argparse, datetime as dt, json, os, re, time
 from collections import Counter
 from pathlib import Path
-from urllib.parse import urlencode, urlparse, unquote, quote
+from urllib.parse import urlencode, urlparse, unquote, quote, parse_qs
 from urllib.request import Request, build_opener
 from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
@@ -31,17 +31,30 @@ def mb_url(kind,id):return f'{MB}/{kind}/{id}'
 
 def exact(a,obj):return normal(a.get('title'))==normal(obj.get('title')) and normal(a.get('artist'))==normal(credit_name(obj))
 
+def mb_route(url):
+ if host(url)!='musicbrainz.org':return None
+ parsed=urlparse(url)
+ if 'query' in parse_qs(parsed.query):return 'search'
+ if re.fullmatch(r'/ws/2/[^/]+/[0-9a-fA-F-]{36}/?',parsed.path):return 'lookup'
+ return 'browse'
+
+def mb_blocked(c,route):
+ return 'musicbrainz.org' in getattr(c,'blocked',set()) or 'musicbrainz.org:'+route in getattr(c,'blocked',set())
+
 class Client:
- def __init__(self):self.stats=Counter();self.errors=Counter();self.blocked=set();self.last={};self.deadline=time.monotonic()+390;self.memo={};self.block_reasons={}
+ def __init__(self):self.stats=Counter();self.errors=Counter();self.blocked=set();self.last={};self.deadline=time.monotonic()+390;self.memo={};self.block_reasons={};self.mb_requests=Counter();self.mb_success=Counter();self.mb_failures=Counter()
  def get(self,url,payload=None):
   cache_key=(url,json.dumps(payload,sort_keys=True) if payload is not None else '')
   if cache_key in self.memo:return self.memo[cache_key]
   h=host(url)
   if not (h in ('musicbrainz.org','www.wikidata.org','api.listenbrainz.org') or h=='www.qobuz.com' and qobuz_enabled() or re.fullmatch(r'[a-z-]+\.wikipedia\.org',h)):raise ValueError('host')
   if not url_ok(url,{h}):raise ValueError('url')
+  route=mb_route(url);circuit=h+':'+route if route else h
+  if circuit in self.blocked:raise RuntimeError(f'{circuit} suspended ({self.block_reasons.get(circuit, "provider error")})')
   if h in self.blocked:raise RuntimeError(f'{h} suspended ({self.block_reasons.get(h, "provider error")})')
   if time.monotonic()>self.deadline or sum(self.stats.values())>=250:raise RuntimeError(f'{h} deferred: batch budget')
   time.sleep(max(0,(2.2 if h=='musicbrainz.org' else 1.15 if h=='api.listenbrainz.org' else .5)-(time.monotonic()-self.last.get(h,0))));self.last[h]=time.monotonic();self.stats[h]+=1
+  if route:self.mb_requests[route]+=1
   try:
    contact=os.environ.get('GITHUB_SERVER_URL','https://github.com')+'/'+os.environ.get('GITHUB_REPOSITORY','needle')
    headers={'User-Agent':'needle/0.4.6 (non-commercial album discovery; '+contact+')','Accept':'application/json'}
@@ -51,14 +64,23 @@ class Client:
    with build_opener(NoRedirect()).open(Request(url,data=json.dumps(payload).encode() if payload is not None else None,headers=headers),timeout=10) as r:
     body=r.read(8_000_001)
     if len(body)>8_000_000:raise ValueError('large response')
-    value=json.loads(body);self.memo[cache_key]=value;return value
+    value=json.loads(body);self.memo[cache_key]=value
+    if route:self.mb_success[route]+=1
+    return value
   except HTTPError as e:
    self.errors[h+':'+str(e.code)]+=1
+   if route:self.mb_failures[route+':'+str(e.code)]+=1
    if e.code==404:return {}
    if e.code in (401,403,429,503):
-    self.blocked.add(h);self.block_reasons[h]=f'HTTP {e.code}';print(f'::warning::{h} suspended for this run: HTTP {e.code}',flush=True)
+    # Explicit rate limiting/authorization or lookup failure stops the whole host.
+    # A search/browse 503 alone does not establish that lookup is down.
+    scope=circuit if route in ('search','browse') and e.code==503 and not (e.headers and e.headers.get('Retry-After')) else h
+    self.blocked.add(scope);self.block_reasons[scope]=f'HTTP {e.code}';print(f'::warning::{scope} suspended for this run: HTTP {e.code}',flush=True)
    raise RuntimeError(f'{h} HTTP {e.code}') from None
-  except Exception as e:self.errors[h+':request']+=1;raise RuntimeError(f'{h} unavailable') from e
+  except Exception as e:
+   self.errors[h+':request']+=1
+   if route:self.mb_failures[route+':request']+=1
+   raise RuntimeError(f'{h} unavailable') from e
  def mb(self,kind,id=None,**params):return self.get(MB+'/ws/2/'+kind+('/'+id if id else '')+'?'+urlencode({'fmt':'json',**params}))
 
 def safe_get(fn,default,errors):
@@ -66,16 +88,38 @@ def safe_get(fn,default,errors):
  except Exception as e:errors.append(str(e)[:120]);return default
 
 def hints(a,seed):
- for value in [seed.get('group'),a.get('release_group_mbid'),a.get('mbid'),a.get('id'),a.get('source'),a.get('mb_source'),a.get('musicbrainz')]:
+ for value in [seed.get('group'),a.get('release_group_mbid'),a.get('mbid'),a.get('id'),a.get('source'),a.get('mb_source'),a.get('musicbrainz'),a.get('metadata_source')]:
   if valid_id(value):yield value
   elif isinstance(value,str) and url_ok(value,{'musicbrainz.org'}):
    m=re.fullmatch(r'/release-group/([^/]+)/?',urlparse(value).path)
    if m and valid_id(m[1]):yield m[1]
 
+def recover_group_from_track(c,a,errors):
+ # The documented ListenBrainz mapping requires a real recording title and token;
+ # it is not an album-name search. No guessed tracks or unauthenticated requests.
+ if not os.environ.get('LISTENBRAINZ_TOKEN') or mb_blocked(c,'lookup'):return {}
+ tracks=a.get('tracks') or []
+ title=next((clean(t.get('title'),300) for t in tracks if isinstance(t,dict) and clean(t.get('title'),300)),None) if isinstance(tracks,list) else None
+ if not title:return {}
+ mapping=safe_get(lambda:c.get(LB+'/1/metadata/lookup/?'+urlencode({'artist_name':a['artist'],'recording_name':title,'release_name':a['title']})),{},errors)
+ if not isinstance(mapping,dict) or normal(mapping.get('artist_credit_name'))!=normal(a['artist']) or normal(mapping.get('release_name'))!=normal(a['title']) or normal(mapping.get('recording_name'))!=normal(title) or not valid_id(mapping.get('release_mbid')):return {}
+ rid=mapping['release_mbid']
+ r=safe_get(lambda:c.mb('release',rid,inc='artist-credits+release-groups'),{},errors)
+ gid=(r.get('release-group') or {}).get('id')
+ if r.get('id')!=rid or not exact(a,r) or not valid_id(gid):return {}
+ g=safe_get(lambda:c.mb('release-group',gid,inc='artist-credits+releases+genres+url-rels'),{},errors)
+ year=str(a.get('date',''))[:4]
+ if g.get('id')==gid and exact(a,g) and year.isdigit() and str(g.get('first-release-date',''))[:4]==year:return g
+ return {}
+
 def group(c,a,seed,errors):
+ if mb_blocked(c,'lookup'):return {}
  for gid in list(dict.fromkeys(hints(a,seed)))[:4]:
   r=safe_get(lambda:c.mb('release-group',gid,inc='artist-credits+releases+genres+url-rels'),{},errors)
   if exact(a,r) and r.get('id')==gid:return r
+ recovered=recover_group_from_track(c,a,errors)
+ if recovered:return recovered
+ if mb_blocked(c,'search') or mb_blocked(c,'lookup'):return {}
  # Exact title and full artist credit; never select ambiguous groups by score alone.
  esc=lambda x:str(x).replace('\\','\\\\').replace('"','\\"')
  q='releasegroup:"'+esc(a['title'])+'" AND artist:"'+esc(a['artist'])+'"'
@@ -186,7 +230,7 @@ def artist_profile(c,x,seed,errors):
  if not valid_id(aid):return {}
  p={'name':name,'source':mb_url('artist',aid),'social_source':mb_url('artist',aid)}
  if not seed.get('source') or seed.get('source')==p['source']:p.update(seed)
- d={} if 'musicbrainz.org' in getattr(c,'blocked',set()) else safe_get(lambda:c.mb('artist',aid,inc='url-rels+genres'),{},errors)
+ d={} if mb_blocked(c,'lookup') else safe_get(lambda:c.mb('artist',aid,inc='url-rels+genres'),{},errors)
  if d.get('id')==aid:
   for k,v in [('name',d.get('name')),('type',d.get('type')),('area',(d.get('begin-area') or d.get('area') or {}).get('name')),('begin',(d.get('life-span') or {}).get('begin')),('end',(d.get('life-span') or {}).get('end')),('genres',strings(x.get('name') for x in d.get('genres',[])[:8]))]:
    if v:p[k]=v
@@ -223,7 +267,11 @@ def lb_data(c,gid,errors,album=None):
  tags=[x for x in tags if isinstance(x,dict) and x.get('genre_mbid') and clean(x.get('tag'))]
  tags.sort(key=lambda x:x.get('count') if isinstance(x.get('count'),int) else 0,reverse=True)
  out={'tags':list(dict.fromkeys(clean(x['tag'],60) for x in tags))[:8],'source':'https://listenbrainz.org/album/'+gid+'/' }
- if album:out['_profiles']=lb_artist_seeds(album,r,gid)
+ if album:
+  out['_profiles']=lb_artist_seeds(album,r,gid)
+  if out['_profiles']:
+   # Cover-art release ID is an edition hint, never a verified tracklist.
+   out['_release_ids']=list(dict.fromkeys(x.get('caa_release_mbid') for x in (r.get('release') or {},r.get('release_group') or {}) if valid_id(x.get('caa_release_mbid'))))
  rows=safe_get(lambda:c.get(LB+'/1/popularity/release-group',{'release_group_mbids':[gid]}),[],errors)
  for row in rows if isinstance(rows,list) else []:
   if row.get('release_group_mbid')!=gid:continue
@@ -276,7 +324,7 @@ def qobuz_resolution(c,a,fields):
  return matches[0] if len(matches)==1 else None
 
 def enrich(c,a,seed,previous):
- errors=[];g=safe_get(lambda:group(c,{**a,**({'release_group_mbid':previous['group']} if valid_id(previous.get('group')) else {})},seed,errors),{},errors)
+ errors=[];g=safe_get(lambda:group(c,{**a,**({'tracks':previous['tracks']} if previous.get('tracks') else {}),**({'release_group_mbid':previous['group']} if valid_id(previous.get('group')) else {})},seed,errors),{},errors)
  # Preserve verified previous facts on transient failures, but never mix tracklists across editions.
  result=dict(previous)
  if not qobuz_enabled() and (result.get('digital_audio') or {}).get('method')=='qobuz_api':result.pop('digital_audio',None)
@@ -294,15 +342,23 @@ def enrich(c,a,seed,previous):
   for rel in g.get('relations',[]):
    u=(rel.get('url') or {}).get('resource')
    if url_ok(u,{'rateyourmusic.com'}):result['rym']=u;break
-  releases=safe_get(lambda:c.mb('release',**{'release-group':gid,'inc':'media+labels','limit':100}).get('releases',[]),[],errors)
-  if not releases:releases=g.get('releases',[])
+  # Group lookup already returns edition IDs; browse is optional for better ranking/formats.
+  releases=g.get('releases',[])
+  if not mb_blocked(c,'browse'):
+   browsed=safe_get(lambda:c.mb('release',**{'release-group':gid,'inc':'media+labels','limit':100}).get('releases',[]),[],errors)
+   if browsed:releases=list({r['id']:r for r in [*releases,*browsed] if valid_id(r.get('id'))}.values())
   release_formats(result,fields,sources,releases,gid)
   candidates=sorted([r for r in releases if valid_id(r.get('id')) and normal(r.get('title'))==normal(a['title'])],key=lambda r:release_rank(r,g.get('first-release-date')))
-  if seed.get('release'):candidates=[{'id':seed['release']},*[r for r in candidates if r['id']!=seed['release']]]
+  cached_release=(result.get('release_source') or '').rsplit('/',1)[-1]
+  preferred=[x for x in (seed.get('release'),cached_release) if valid_id(x)]
+  if not candidates and not preferred:
+   lb_hint=lb_data(c,gid,errors,a)
+   preferred=lb_hint.get('_release_ids',[])
+  if preferred:candidates=[*({'id':x} for x in dict.fromkeys(preferred)),*[r for r in candidates if r['id'] not in preferred]]
   chosen=None;best=-1
   for item in candidates[:4]:
    r=safe_get(lambda:c.mb('release',item['id'],inc='artist-credits+recordings+labels+release-groups+artist-rels+place-rels+url-rels+genres'),{},errors)
-   if not exact(a,r) or (r.get('release-group') or {}).get('id')!=gid:continue
+   if r.get('id')!=item['id'] or not exact(a,r) or (r.get('release-group') or {}).get('id')!=gid:continue
    if r.get('status') in ('Bootleg','Promotion','Pseudo-Release','Withdrawn','Cancelled'):continue
    rf,tracks=release_fields(r);src=mb_url('release',r['id'])
    if not rf:continue
@@ -341,7 +397,7 @@ def enrich(c,a,seed,previous):
   genres=strings(x.get('name') for x in g.get('genres',[])[:8]);
   if genres:fields['genre']=genres;sources['genre']=mb_url('release-group',gid)
   lb=lb_data(c,gid,errors,a)
-  lb.pop('_profiles',None)
+  lb.pop('_profiles',None);lb.pop('_release_ids',None)
   if lb.get('tags') or 'listens' in lb or 'listeners' in lb:result['listenbrainz']={**result.get('listenbrainz',{}),**{k:v for k,v in lb.items() if k!='tags' or v}}
  if not g:
   # A previously matched artist or release-group remains usable when MB is unavailable.
@@ -349,10 +405,10 @@ def enrich(c,a,seed,previous):
   known_profiles={artist_id(p):p for p in (a.get('artist_profiles') or [])+(a.get('artist_fallback') or [])+profiles if isinstance(p,dict) and artist_id(p)}
   if known_profiles:
    profiles=[artist_profile(c,{'id':aid,'name':p.get('name')},p,errors) for aid,p in list(known_profiles.items())[:6]]
-  gid=result.get('group') or a.get('release_group_mbid') or a.get('mbid')
+  gid=next(iter(dict.fromkeys(hints(a,{'group':result.get('group') or seed.get('group')}))),None)
   if valid_id(gid):
    lb=lb_data(c,gid,errors,a)
-   recovered=lb.pop('_profiles',[])
+   recovered=lb.pop('_profiles',[]);lb.pop('_release_ids',None)
    if recovered:
     old={p.get('source'):p for p in profiles}
     for p in recovered:
@@ -364,7 +420,7 @@ def enrich(c,a,seed,previous):
      old[p['source']]=merged
     profiles=list(old.values());result['group']=gid
    if lb.get('tags') or 'listens' in lb or 'listeners' in lb:result['listenbrainz']={**result.get('listenbrainz',{}),**{k:v for k,v in lb.items() if k!='tags' or v}}
- if not profiles and not g and 'musicbrainz.org' not in getattr(c,'blocked',set()):
+ if not profiles and not g and not mb_blocked(c,'search'):
   hits=safe_get(lambda:c.mb('artist',query='artist:"'+str(a['artist']).replace('\\','\\\\').replace('"','\\"')+'"',limit=20).get('artists',[]),[],errors)
   matches=[x for x in hits if valid_id(x.get('id')) and normal(x.get('name'))==normal(a.get('artist'))]
   # Name alone does not establish identity for an album; require a matching existing artist MBID.

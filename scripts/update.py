@@ -83,6 +83,9 @@ def migrate(catalog,day):
 def enrich_queue(catalog,agenda,day,client,budget=10,target_ids=None):
  client.stage_limit('enrichment',24)
  completed=0;attempted=0;attempted_ids=[];completed_ids=[]
+ from core_metadata import valid_id, exact
+ core_index_path=ROOT.parent/'core-metadata/index.json'
+ core_index=json.loads(core_index_path.read_text()) if core_index_path.is_file() else {}
  priority={v['id']:d for d,v in sorted(agenda.items(),reverse=True)}
  def order(a):
   d=priority.get(a['id']);age=abs((dt.date.fromisoformat(d)-day).days) if d else 99999
@@ -94,11 +97,13 @@ def enrich_queue(catalog,agenda,day,client,budget=10,target_ids=None):
   attempted+=1;attempted_ids.append(a['id'])
   a['enrichment_attempt']=day.isoformat()
   try:
-   gid=a.get('mbid')
+   gid=a.get('mbid') or core_index.get(a['id'],{}).get('group')
+   if not valid_id(gid):gid=None
    if not gid:
     g=query_group(client,a);gid=g['id'] if g else None
    if not gid:raise ValueError('release group not yet matched')
-   g=client.mb('release-group/'+gid,{'inc':'artist-credits+genres+url-rels'})
+   g=client.mb('release-group/'+gid,{'inc':'artist-credits+releases+genres+url-rels'})
+   if g.get('id')!=gid or not exact(a,g):raise ValueError('release group identity not confirmed')
    rich_enrich(a,g,client.mb,client.fetch,PROFILE_CACHE)
    listening_note(a)
    if 'musicbrainz.org' in client.blocked or client.stage_requests['enrichment']>=24:raise RuntimeError('enrichment partially completed; will resume')
@@ -127,7 +132,7 @@ def main():
   metadata=load_metadata(ROOT.parent.parent/'.needle-cache/core-metadata.json',{})
   if not isinstance(metadata,dict):metadata={}
   agenda=schedule(catalog,agenda,day,metadata=metadata);write('catalog.json',catalog);write('agenda.json',agenda)
-  report['requests']=dict(client.requests);write('discovery-health.json',report_health(catalog,agenda,day,report))
+  report['requests']=dict(client.requests);report['blocked_hosts']=sorted(client.blocked);report['mb_collection_block']=getattr(client,'mb_collection_block',None);write('discovery-health.json',report_health(catalog,agenda,day,report))
  if args.phase in ('all','enrich') and not args.offline:
   previous=read('discovery-health.json',{})
   if previous.get('date')==day.isoformat() and 'musicbrainz.org' in previous.get('blocked_hosts',[]):

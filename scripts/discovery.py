@@ -84,7 +84,7 @@ class BudgetReached(RuntimeError):pass
 class SourceClient:
  """Separate budgets, conservative rate limit, circuit breaker shared across workflow phases."""
  def __init__(self):
-  self.last=0;self.blocked=set();self.requests=Counter();self.stage='default';self.stage_requests=Counter();self.limits={};self.failures=Counter();self.retry_streak=Counter()
+  self.last=0;self.blocked=set();self.requests=Counter();self.stage='default';self.stage_requests=Counter();self.limits={};self.failures=Counter();self.retry_streak=Counter();self.mb_collection_block=None
  def stage_limit(self,stage,limit):self.stage=stage;self.limits[stage]=limit
  def fetch(self,url):
   host=(urllib.parse.urlparse(url).hostname or '').removeprefix('www.');is_mb=host=='musicbrainz.org'
@@ -113,11 +113,18 @@ class SourceClient:
     delay=max(8*2**attempt,server_delay)
     print(f'HTTP {e.code} {host}; stage={self.stage}; attempt {attempt+1}/3; failures={self.failures[host]}',flush=True)
     if attempt==2 or delay>60 or (is_mb and self.failures[host]>=5):
-     self.blocked.add(host);print('Circuit open:',host,flush=True);raise
+     self.blocked.add(host)
+     if is_mb:
+      from core_metadata import mb_route
+      self.mb_collection_block={'operation':mb_route(url),'status':e.code,'retry_after':bool(wait),'at':int(time.time())}
+     print('Circuit open:',host,flush=True);raise
     time.sleep(delay)
    except (urllib.error.URLError,TimeoutError) as e:
     self.failures[host]+=1;self.retry_streak[host]+=1
-    if attempt==2 or (is_mb and self.failures[host]>=5):self.blocked.add(host);raise
+    if attempt==2 or (is_mb and self.failures[host]>=5):
+     self.blocked.add(host)
+     if is_mb:self.mb_collection_block={'operation':'unknown','status':'network','at':int(time.time())}
+     raise
     time.sleep(8*2**attempt)
  def mb(self,path,params):
   return json.loads(self.fetch('https://musicbrainz.org/ws/2/'+path+'?'+urllib.parse.urlencode(dict(params,fmt='json'))))

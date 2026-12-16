@@ -1,21 +1,20 @@
-# needle. — Metadata Coverage (v0.4.5)
+# needle. v0.4.6 — Direct Metadata Recovery
 
-Requer a correção Identity Recovery já instalada. Substituir os dois scripts de produção e adicionar o teste. Não substituir workflows, catálogo, agenda, dados pessoais ou ficheiros do site. Os dois workflows continuam a executar metadata_pipeline.py.
+Atualização incremental sobre a v0.4.5 Metadata Coverage. Copiar os ficheiros da pasta scripts para o repositório, mantendo os restantes ficheiros. Não substituir nem apagar o catálogo, a agenda, as caches, a configuração Cloudflare ou os dados pessoais. Os workflows existentes continuam a executar o pipeline comum, sem trigger push.
 
-## O que muda
-- Core (edição, faixa, duração, biografia) passa antes do enriquecimento original, usando o mesmo circuito MusicBrainz e respeitando suspensões. As fontes complementares continuam mesmo se esse fornecedor estiver suspenso.
-- Discogs: recolhe número de faixas e duração de uma edição original identificada por artista, título e ano, sem contar cabeçalhos nem calcular duração a partir de uma lista com tempos incompletos. Não mistura contagens/durações incompatíveis com os valores existentes. Dados Discogs permanecem temporários e não passam para o catálogo ou a cache permanente; são consultados de novo na publicação. Hoje e amanhã são prioridades na publicação.
-- TheAudioDB: consulta também o álbum quando falta editora, através do release-group MBID. Requer correspondência de ID, artista, título e ano. Continua dependente de autorização e chave válida. Não assume que a fonte tenha todos os álbuns.
-- Resumo: mantém o indicador estrito core, acrescenta cobertura por campo, resultados úteis por fornecedor, fichas completas com dados guardados e fichas completas incluindo resultados Discogs temporários. Não confundir as duas últimas métricas. Os resultados Discogs temporários de todos os lotes desta execução são contabilizados em memória, não persistidos.
-- Sem alteração aos critérios de seleção, agendamento, cache de progresso ou identificação. O número de passagens a rever continua conservador enquanto existem erros/etapas incompletas.
+## Alterações
+- Operações MusicBrainz separadas: pesquisa textual, consulta direta por MBID, consulta de entidades relacionadas (browse). Um HTTP 503 sem Retry-After na pesquisa ou browse suspende apenas essa operação; um HTTP 503 no lookup, HTTP 401/403/429 ou uma resposta 503 com Retry-After suspende o host. Intervalo partilhado de 2,2 s entre pedidos MusicBrainz.
+- Reutilização do grupo de edição já conhecido no catálogo, no índice core e nas referências MusicBrainz. Se browse não estiver disponível, utilizar IDs de edições devolvidos pelo grupo, cache e, se necessário, o identificador de edição do ListenBrainz, validando a resposta da edição (título, artista, grupo e ID).
+- Se não existir MBID de grupo, a recuperação pelo endpoint de mapeamento do ListenBrainz só é tentada se existir uma faixa conhecida e LISTENBRAINZ_TOKEN já configurado. A correspondência é validada pelo artista, faixa, álbum, grupo e ano. Sem esses dados, não adivinhar IDs; tentar a pesquisa quando estiver operacional.
+- O enriquecimento original usa o mesmo cliente MusicBrainz do core, com memoização e limites partilhados de frequência, mantendo orçamento próprio. A recolha diária regista a operação que falhou para o pipeline comum poder respeitar a suspensão adequada.
+- A revisão preserva metadata-review.json (versão e chaves existentes). As fichas incompletas já tentadas, com grupo conhecido, podem ser selecionadas para uma nova tentativa imediata uma vez; parte da capacidade de cada lote é reservada para continuar a primeira passagem. As tentativas seguintes respeitam o intervalo existente.
+- Fontes complementares e restrições de autorização/persistência mantidas. Não altera a interface, links nativos, sorteio, sincronização ou PWA.
 
-## Como executar
-1. Substituir `scripts/extra_enrichment.py` e `scripts/metadata_pipeline.py`, adicionar `scripts/test_metadata_coverage.py`.
-2. Executar `needle — revisão do catálogo` uma vez, batches=4, restart_refresh desmarcado. Confirmar os novos indicadores antes de repetir. Os álbuns já tentados mantêm o intervalo de 12 horas antes de nova tentativa.
-3. Executar `needle — atualizar e publicar` para publicar e consultar os dados temporários necessários aos álbuns prioritários. Não apagar catálogo/caches.
+## Executar
+1. Substituir os quatro ficheiros de produção e adicionar o teste incluído.
+2. Executar `needle — revisão do catálogo` com `batches=4` e `restart_refresh=false`.
+3. Verificar no resumo `MusicBrainz — pedidos por operação`, `MusicBrainz — respostas bem-sucedidas por operação`, `MusicBrainz — falhas por operação` e `Cobertura por campo (dados guardados)`.
+4. Quando a cobertura estiver confirmada, executar o workflow habitual de publicação. Não ativar `refresh_catalog` nem reiniciar as caches.
 
-## Testes
-35 testes locais passaram (respostas simuladas, não chamadas reais). Executar a partir da pasta scripts:
-`python -m unittest test_core_metadata test_extra_enrichment test_catalog_refresh test_review_batches test_metadata_pipeline test_identity_recovery test_metadata_coverage`
-
-Não dispomos do catálogo real nem de credenciais em ambiente local. A disponibilidade e cobertura reais dos fornecedores ainda têm de ser validadas. Os 2 completos do relatório anterior referem-se ao core, não à interface. Esta correção não resolve uma indisponibilidade externa do MusicBrainz e não garante 505 fichas completas. A duração/contagem do Discogs continua temporária; não é uma solução de armazenamento permanente para todo o catálogo. Não se inferem bit depth ou sample rate das faixas.
+## Validação
+48 testes Python passaram localmente, incluindo os nove novos testes de recuperação direta. Testes com respostas HTTP simuladas; não foram efetuadas chamadas reais às APIs nem uma execução no repositório remoto. Os testes usam os módulos recuperados dos pacotes incrementais anteriores, não uma cópia integral do repositório publicado. A resposta HTTP 200 observada no computador do utilizador não garante disponibilidade do endpoint no GitHub Actions. Sem MBID ou faixa conhecida/token, o mapeamento ListenBrainz não resolve automaticamente todos os álbuns.
