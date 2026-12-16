@@ -1305,5 +1305,60 @@
     "album": "Red (Taylor’s version)",
     "artist": "Taylor Swift",
     "checked": "2026-12-16"
+  },
+  "688870a7-7717-4189-accf-aab360cebec4": {
+    "album": "Nothing Great About Britain",
+    "artist": "slowthai",
+    "checked": "2026-12-16"
+  },
+  "68f7ceb6-e159-4326-8ec1-90dddcb2342c": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/53/9e/c5539e72-5a79-65bf-b55e-d0c6447a40fa/mzaf_9700986466699028145.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/baghon-main-feat-darian-donovan-thomas/1598994270?i=1598994275&uo=4",
+    "title": "Baghon Main (feat. Darian Donovan Thomas)",
+    "album": "Vulture Prince",
+    "artist": "Arooj Aftab",
+    "checked": "2026-12-16"
+  },
+  "69a1fd25-ad5b-4b27-befc-24f0b464cabb": {
+    "album": "REST IN BASS",
+    "artist": "Che",
+    "checked": "2026-12-16"
+  },
+  "69d152ff-f6b3-4a91-b5f0-cb1289d40198": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/d4/5c/f5d45c1d-70da-0992-612b-2bc05c32800e/mzaf_8509108222970053083.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/lions-feat-vivian-wang/1468366932?i=1468366933&uo=4",
+    "title": "Lions (feat. Vivian Wang)",
+    "album": "The Practice of Love",
+    "artist": "Jenny Hval",
+    "checked": "2026-12-16"
+  },
+  "69d92c18-f4f8-4948-99fa-e6d0c6f98498": {
+    "album": "The Past Is Still Alive",
+    "artist": "Hurray for the Riff Raff",
+    "checked": "2026-12-16"
+  },
+  "6aa59603-9427-4519-926d-f62fdf145447": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bb/07/e8/bb07e8a2-f8a8-a9c3-0c4f-aa3f3722de88/mzaf_9724503445944637954.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/dirt-on-the-bed/1775785169?i=1775785172&uo=4",
+    "title": "Dirt on the Bed",
+    "album": "Pompeii",
+    "artist": "Cate Le Bon",
+    "checked": "2026-12-16"
+  },
+  "6b92862e-cd8f-44d8-a74c-c34b5f432452": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/db/01/d9/db01d9a5-d17f-7041-1eb5-b305aece6318/mzaf_3923628485638466856.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/world-of-light/1733926121?i=1733926122&uo=4",
+    "title": "World of Light",
+    "album": "The Healer",
+    "artist": "SUMAC",
+    "checked": "2026-12-16"
+  },
+  "6bafd58f-3bc0-401a-a514-7ce40145691e": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/0b/52/24/0b5224d4-b7c2-0d2f-8a9e-50c253dce700/mzaf_7259192936873823548.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/black-origami/1213597238?i=1213597335&uo=4",
+    "title": "Black Origami",
+    "album": "Black Origami",
+    "artist": "Jlin",
+    "checked": "2026-12-16"
   }
 }

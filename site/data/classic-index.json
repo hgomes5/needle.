@@ -12643,6 +12643,26 @@
       "title_only": true,
       "published": "2026-10-13",
       "last_attempt": "2026-12-16"
+    },
+    "url:https://pitchfork.com/reviews/albums/lex-walton-ultimate-love-forever": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/lex-walton-ultimate-love-forever/",
+      "headline": "Ultimate Love Forever",
+      "host": "pitchfork.com",
+      "title": "Ultimate Love Forever",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-09-03"
+    },
+    "url:https://stereogum.com/2510281/album-of-the-week-this-is-lorelei-the-singer-in-my-band/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2510281/album-of-the-week-this-is-lorelei-the-singer-in-my-band/reviews/album-of-the-week/",
+      "headline": "This Is Lorelei The Singer In My Band",
+      "host": "stereogum.com",
+      "title": "This Is Lorelei The Singer In My Band",
+      "artist": "",
+      "published": "2026-09-08",
+      "last_attempt": "2026-12-16"
     }
   },
   "rejected": {
