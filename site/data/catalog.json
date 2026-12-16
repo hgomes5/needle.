@@ -2007,7 +2007,25 @@
     "comment": "«ULTIMATE LOVE FOREVER», de Lex Walton, integra a seleção Pitchfork · Best New Album.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "genre_source": "MusicBrainz · géneros do artista (aproximação)"
+    "genre_source": "MusicBrainz · géneros do artista (aproximação)",
+    "enrichment_attempt": "2026-12-16",
+    "artist_profiles": [
+      {
+        "name": "Lex Walton",
+        "source": "https://musicbrainz.org/artist/b6799f5e-77dc-456a-b456-9177b92b195c",
+        "area": "Boston",
+        "type": "Artista individual",
+        "begin": "2001",
+        "genres": "art punk, dance-punk, noise pop, noise rock",
+        "website": "https://youthagainstsatan.com/",
+        "instagram": "https://www.instagram.com/full_life_consequences/",
+        "bio": "Artista individual · Boston · art punk, dance-punk, noise pop, noise rock",
+        "bio_source": "https://musicbrainz.org/artist/b6799f5e-77dc-456a-b456-9177b92b195c"
+      }
+    ],
+    "profile_v2": true,
+    "profile_v3": true,
+    "profile_v4": true
   },
   {
     "mbid": "d6429337-ab62-44d0-a57d-df816141f5a9",
@@ -2023,10 +2041,74 @@
     "color": "#687450",
     "cover": "https://coverartarchive.org/release-group/d6429337-ab62-44d0-a57d-df816141f5a9/front-500",
     "metadata_source": "https://musicbrainz.org/release-group/d6429337-ab62-44d0-a57d-df816141f5a9",
-    "comment": "«Punching the Clown», de Lambchop, integra a seleção Pitchfork · Best New Album.",
+    "comment": "«Punching the Clown», de Lambchop, integra a seleção Pitchfork · Best New Album. Uma oportunidade para explorar alternative country, chamber pop, country. Começa por «Just West of Nicollet» e compara a sua abordagem com «No Chicago»; ouve depois o disco na ordem original.",
     "comment_auto": true,
-    "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "genre_source": "MusicBrainz · géneros do artista (aproximação)"
+    "comment_mode": "Guia de escuta automático · baseado nos créditos e seleção editorial",
+    "genre_source": "MusicBrainz · géneros do artista (aproximação)",
+    "enrichment_attempt": "2026-12-16",
+    "artist_profiles": [
+      {
+        "name": "Lambchop",
+        "source": "https://musicbrainz.org/artist/f75150f0-d80d-4c34-903b-6acfb47b63ee",
+        "area": "Nashville",
+        "type": "Grupo",
+        "begin": "1986",
+        "genres": "alternative country, chamber pop, country, americana",
+        "twitter": "https://twitter.com/lambchopisaband",
+        "facebook": "https://www.facebook.com/lambchopisaband",
+        "instagram": "https://www.instagram.com/lambchopisaband/",
+        "wikidata": "https://www.wikidata.org/wiki/Q374679",
+        "bio": "Lambchop, chamada originalmente de Posterchild, é uma banda de Nashville, Tennessee. \nEles são por vezes associados ao gênero country alternativo. O website Allmusic faz referência ao grupo como sendo indiscutivelmente o grupo americano mais consistentemente brilhante e único a surgir na década de 1990. \nLambchop não possui uma formação tradicional.",
+        "bio_source": "https://pt.wikipedia.org/wiki/Lambchop",
+        "wiki": "https://pt.wikipedia.org/wiki/Lambchop",
+        "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores.",
+        "photo": {
+          "url": "https://commons.wikimedia.org/wiki/File:Lambchop_Dachau.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Lambchop_Dachau.jpg",
+          "license": "Direitos reservados · imagem externa"
+        }
+      }
+    ],
+    "profile_v2": true,
+    "profile_v3": true,
+    "profile_v4": true,
+    "credit_links": [
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/38238024"
+      },
+      {
+        "label": "Bandcamp · edição / créditos",
+        "url": "https://lambchop.bandcamp.com/album/punching-the-clown"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/38216853"
+      }
+    ],
+    "spotify": "https://open.spotify.com/album/6ZZiqP4T7teY9nwGxlkSTz",
+    "tidal": "https://tidal.com/album/514532178",
+    "audio_links": [
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/at-de/album/punching-the-clown-lambchop/kqppwoskbi0hl"
+      },
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://open.qobuz.com/album/kqppwoskbi0hl"
+      }
+    ],
+    "cd_source": "https://musicbrainz.org/release/9a00758b-d7b7-4357-b4b0-72146db9000d",
+    "release_formats": "CD, 12\" Vinyl, Digital Media",
+    "track_count": 12,
+    "sample_tracks": [
+      "Just West of Nicollet",
+      "No Chicago"
+    ],
+    "duration": "47 min 49 s",
+    "metadata_checked": "2026-12-16",
+    "spotify_checked": "2026-12-16",
+    "spotify_v3_checked": "2026-12-16"
   },
   {
     "mbid": "b9d32d7c-22e1-431f-921f-f13b264d9c1e",
@@ -11158,10 +11240,41 @@
     "color": "#687450",
     "cover": "https://coverartarchive.org/release-group/a1195085-9709-4b26-b212-531749ed4894/front-500",
     "metadata_source": "https://musicbrainz.org/release-group/a1195085-9709-4b26-b212-531749ed4894",
-    "comment": "«Able Baker», de Able Baker, integra a seleção Pitchfork · Best New Albums.",
+    "comment": "«Able Baker», de Able Baker, integra a seleção Pitchfork · Best New Albums. Começa por «All The Bars» e compara a sua abordagem com «Pitch Black»; ouve depois o disco na ordem original.",
     "comment_auto": true,
-    "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-16"
+    "comment_mode": "Guia de escuta automático · baseado nos créditos e seleção editorial",
+    "wikidata_genre_attempt": "2026-12-16",
+    "enrichment_attempt": "2026-12-16",
+    "artist_profiles": [
+      {
+        "name": "Able Baker",
+        "source": "https://musicbrainz.org/artist/71f2df5b-6d0c-4f82-addc-02f9608a8ef0",
+        "area": "Chicago",
+        "bio": "Chicago",
+        "bio_source": "https://musicbrainz.org/artist/71f2df5b-6d0c-4f82-addc-02f9608a8ef0"
+      }
+    ],
+    "profile_v2": true,
+    "profile_v3": true,
+    "profile_v4": true,
+    "spotify": "https://open.spotify.com/album/3ZYMBnTFSHFEywxYeW33gR",
+    "audio_links": [
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/gb-en/album/able-baker-able-baker/m2prfbztshwb3"
+      }
+    ],
+    "tidal": "https://tidal.com/album/552100342",
+    "release_formats": "Digital Media",
+    "track_count": 10,
+    "sample_tracks": [
+      "All The Bars",
+      "Pitch Black"
+    ],
+    "duration": "37 min 38 s",
+    "metadata_checked": "2026-12-16",
+    "spotify_checked": "2026-12-16",
+    "spotify_v3_checked": "2026-12-16"
   },
   {
     "mbid": "c3feda92-8bb2-4ebd-8933-ce2853568b93",
