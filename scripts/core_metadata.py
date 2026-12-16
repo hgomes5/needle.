@@ -42,8 +42,8 @@ def mb_blocked(c,route):
  return 'musicbrainz.org' in getattr(c,'blocked',set()) or 'musicbrainz.org:'+route in getattr(c,'blocked',set())
 
 class Client:
- def __init__(self):self.stats=Counter();self.errors=Counter();self.blocked=set();self.last={};self.deadline=time.monotonic()+390;self.memo={};self.block_reasons={};self.mb_requests=Counter();self.mb_success=Counter();self.mb_failures=Counter()
- def get(self,url,payload=None):
+ def __init__(self):self.stats=Counter();self.errors=Counter();self.blocked=set();self.last={};self.deadline=time.monotonic()+390;self.memo={};self.block_reasons={};self.mb_requests=Counter();self.mb_success=Counter();self.mb_failures=Counter();self.mb_retries=Counter();self.mb_recovered=Counter()
+ def get(self,url,payload=None,_retry=False):
   cache_key=(url,json.dumps(payload,sort_keys=True) if payload is not None else '')
   if cache_key in self.memo:return self.memo[cache_key]
   h=host(url)
@@ -57,7 +57,7 @@ class Client:
   if route:self.mb_requests[route]+=1
   try:
    contact=os.environ.get('GITHUB_SERVER_URL','https://github.com')+'/'+os.environ.get('GITHUB_REPOSITORY','needle')
-   headers={'User-Agent':'needle/0.4.6 (non-commercial album discovery; '+contact+')','Accept':'application/json'}
+   headers={'User-Agent':'needle/0.4.7 (non-commercial album discovery; '+contact+')','Accept':'application/json'}
    if h=='api.listenbrainz.org' and os.environ.get('LISTENBRAINZ_TOKEN'):headers['Authorization']='Token '+os.environ['LISTENBRAINZ_TOKEN']
    if h=='www.qobuz.com':headers['X-App-Id']=os.environ['QOBUZ_APP_ID']
    if payload is not None:headers['Content-Type']='application/json'
@@ -71,11 +71,23 @@ class Client:
    self.errors[h+':'+str(e.code)]+=1
    if route:self.mb_failures[route+':'+str(e.code)]+=1
    if e.code==404:return {}
-   if e.code in (401,403,429,503):
-    # Explicit rate limiting/authorization or lookup failure stops the whole host.
-    # A search/browse 503 alone does not establish that lookup is down.
-    scope=circuit if route in ('search','browse') and e.code==503 and not (e.headers and e.headers.get('Retry-After')) else h
-    self.blocked.add(scope);self.block_reasons[scope]=f'HTTP {e.code}';print(f'::warning::{scope} suspended for this run: HTTP {e.code}',flush=True)
+   explicit_limit=e.code==429 or (e.code==503 and bool(e.headers and e.headers.get('Retry-After')))
+   if route and e.code in (500,502,503,504) and not explicit_limit:
+    # Retry only once per request, at most three retries per route per process.
+    # All actual requests remain subject to the same host rate and batch budget.
+    delay=12
+    if not _retry and self.mb_retries[route]<3 and time.monotonic()+delay+11<self.deadline and sum(self.stats.values())<250:
+     self.mb_retries[route]+=1
+     print(f'::warning::MusicBrainz {route} HTTP {e.code}; retry after {delay}s',flush=True)
+     time.sleep(delay)
+     value=self.get(url,payload,_retry=True)
+     if cache_key in self.memo:self.mb_recovered[route]+=1
+     return value
+    # Persistent failure is isolated to the operation, not the whole host.
+    self.blocked.add(circuit);self.block_reasons[circuit]=f'HTTP {e.code}: retry exhausted or deferred'
+    print(f'::warning::{circuit} suspended for this run: HTTP {e.code}',flush=True)
+   elif e.code in (401,403,429,503):
+    self.blocked.add(h);self.block_reasons[h]=f'HTTP {e.code}';print(f'::warning::{h} suspended for this run: HTTP {e.code}',flush=True)
    raise RuntimeError(f'{h} HTTP {e.code}') from None
   except Exception as e:
    self.errors[h+':request']+=1
@@ -476,7 +488,9 @@ def build(site,cache,budget,client=None,now=None,seeds=None,restart_refresh=Fals
   # Today and tomorrow, then upcoming reserved days, then every unvisited entry.
   # Past incomplete albums must not starve the genre pool or the rest of the catalog.
   tier=0 if rank<=1 else 1 if rank==3 else 2 if unvisited else 3
-  return (tier,0 if unvisited else 1,rank if tier<2 else 0,int(v.get('checked',0)),age,a['id'])
+  essential_missing=not all(v.get('fields',{}).get(k) or a.get(k) for k in ('label','duration','track_count'))
+  direct=essential_missing and any(hints(a,{'group':v.get('group')}))
+  return (tier,0 if direct else 1,0 if unvisited else 1,rank if tier<2 else 0,int(v.get('checked',0)),age,a['id'])
  eligible=sorted((a for a in catalog if (a['id'] in target_ids if target_ids is not None else due(a)) and (seen is None or a['id'] not in seen)),key=order)
  attempted=0
  for a in eligible[:budget]:

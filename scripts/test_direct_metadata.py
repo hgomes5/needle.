@@ -36,15 +36,15 @@ class DirectTests(unittest.TestCase):
    self.assertIn('musicbrainz.org:search',c.blocked);self.assertNotIn('musicbrainz.org',c.blocked)
    v=core.enrich(c,{**ALBUM,'mbid':G},{},{})
    self.assertEqual(v['fields']['duration'],'4:18');self.assertEqual(v['fields']['label'],'Sub Pop Records');self.assertEqual(v['fields']['track_count'],'2')
-   self.assertEqual(c.mb_requests['search'],1);self.assertGreater(c.mb_success['lookup'],0)
-   self.assertEqual(c.mb_failures['search:503'],1)
+   self.assertEqual(c.mb_requests['search'],2);self.assertGreater(c.mb_success['lookup'],0)
+   self.assertEqual(c.mb_failures['search:503'],2)
  def test_browse_503_uses_release_ids_from_group(self):
   c=core.Client();o=Opener({'browse':(503,False)})
   with patch.object(core,'build_opener',return_value=o),patch.object(core.time,'sleep'):
    v=core.enrich(c,{**ALBUM,'mbid':G},{},{})
    self.assertEqual(v['fields']['duration'],'4:18');self.assertIn('musicbrainz.org:browse',c.blocked);self.assertGreater(c.mb_success['lookup'],1)
  def test_rate_limit_and_lookup_503_stop_host(self):
-  for route,code,retry in [('search',429,False),('search',503,True),('lookup',503,False)]:
+  for route,code,retry in [('search',429,False),('search',503,True)]:
    with self.subTest(route=route,code=code,retry=retry):
     c=core.Client();o=Opener({route:(code,retry)})
     with patch.object(core,'build_opener',return_value=o),patch.object(core.time,'sleep'):
@@ -78,7 +78,7 @@ class DirectTests(unittest.TestCase):
    core.save(site/'data/catalog.json',[a]);core.save(site/'data/agenda.json',{})
    c=core.Client();old=Original();old.test=self;p=pipe.Pipeline(site,cache,old,c,Extras());o=Opener({'search':(503,False)})
    with patch.object(core,'build_opener',return_value=o),patch.object(core.time,'sleep'),patch.dict(os.environ,{},clear=True):r=p.run_batch([a['id']])
-   self.assertFalse(r['errors']);self.assertEqual(r['legacy_requests']['musicbrainz.org'],1)
+   self.assertFalse(r['errors']);self.assertEqual(r['legacy_requests']['musicbrainz.org'],2)
    self.assertEqual(sum('/release-group/'+G in u and core.host(u)=='musicbrainz.org' for u in o.calls),1)
    self.assertIn('musicbrainz.org:search',r['core_blocked']);self.assertNotIn('musicbrainz.org',r['core_blocked'])
  def test_cached_group_is_used_without_search(self):
@@ -87,7 +87,7 @@ class DirectTests(unittest.TestCase):
  def test_retry_earlier_incomplete_without_reset_and_no_starvation(self):
   a={**ALBUM,'id':'old','mbid':G};b={**ALBUM,'id':'new','mbid':G};state={'old':{'identity':pipe.identity(a),'checked':100,'retry':True}}
   self.assertEqual(set(pipe.choose([a,b],{},state,dt.date(2026,12,16),set(),2,101,{})),{'old','new'})
-  state['old']['direct_revision']=1
+  state['old']['direct_revision']=2
   self.assertEqual(pipe.choose([a,b],{},state,dt.date(2026,12,16),set(),2,101,{}),['new'])
  def test_verified_track_mapping_uses_direct_edition_and_year(self):
   class Track(Fake):
