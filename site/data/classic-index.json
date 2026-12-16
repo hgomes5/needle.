@@ -12613,16 +12613,6 @@
       "published": "2026-10-01",
       "last_attempt": "2026-12-16"
     },
-    "url:https://pitchfork.com/reviews/albums/lex-walton-ultimate-love-forever": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/lex-walton-ultimate-love-forever/",
-      "headline": "Ultimate Love Forever",
-      "host": "pitchfork.com",
-      "title": "Ultimate Love Forever",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-09-03"
-    },
     "url:https://pitchfork.com/reviews/albums/lambchop-punching-the-clown": {
       "source": "Pitchfork · Best New Albums",
       "source_url": "https://pitchfork.com/reviews/albums/lambchop-punching-the-clown/",
@@ -12633,15 +12623,6 @@
       "title_only": true,
       "published": "2026-08-25"
     },
-    "url:https://stereogum.com/2510281/album-of-the-week-this-is-lorelei-the-singer-in-my-band/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2510281/album-of-the-week-this-is-lorelei-the-singer-in-my-band/reviews/album-of-the-week/",
-      "headline": "This Is Lorelei The Singer In My Band",
-      "host": "stereogum.com",
-      "title": "This Is Lorelei The Singer In My Band",
-      "artist": "",
-      "published": "2026-09-08"
-    },
     "url:https://stereogum.com/2509424/album-of-the-week-lily-seabird-lightspheres-on-their-way/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2509424/album-of-the-week-lily-seabird-lightspheres-on-their-way/reviews/album-of-the-week/",
@@ -12649,7 +12630,8 @@
       "host": "stereogum.com",
       "title": "Lily Seabird Lightspheres On Their Way",
       "artist": "",
-      "published": "2026-09-01"
+      "published": "2026-09-01",
+      "last_attempt": "2026-12-16"
     },
     "url:https://pitchfork.com/reviews/albums/jess-williamson-a-mile-south-of-heaven": {
       "source": "Pitchfork · Best New Albums",

@@ -1253,5 +1253,57 @@
     "album": "Almighty So 2",
     "artist": "Chief Keef",
     "checked": "2026-12-16"
+  },
+  "62cc7255-7e38-4214-badc-ce418a805414": {
+    "album": "Remind Me Tomorrow",
+    "artist": "Sharon Van Etten",
+    "checked": "2026-12-16"
+  },
+  "636bc236-13ec-4c2f-b9f7-54a64a2a3414": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/ce/04/b5ce0467-9939-c0be-11f7-6281c40df1ea/mzaf_3798766842334350072.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/club-der-ewigkeiten/1784316789?i=1784317012&uo=4",
+    "title": "Club der Ewigkeiten",
+    "album": "Knock Knock",
+    "artist": "DJ Koze",
+    "checked": "2026-12-16"
+  },
+  "63bb47be-dcfb-4db1-b28a-a4d819044491": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1f/d1/22/1fd122d5-d2ad-2acd-02c7-d56547ad3911/mzaf_11698508516823237145.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/entertainment/1548521653?i=1548521657&uo=4",
+    "title": "ENTERTAINMENT",
+    "album": "ENTERTAINMENT, DEATH",
+    "artist": "SPIRIT OF THE BEEHIVE",
+    "checked": "2026-12-16"
+  },
+  "65c2b18c-453b-4251-9899-3ee88176eeea": {
+    "album": "Glitch Princess",
+    "artist": "yeule",
+    "checked": "2026-12-16"
+  },
+  "668db76f-6d20-40fd-a719-f9e7d2d95192": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c0/48/bd/c048bdc6-d857-91ce-eca9-115742bfa994/mzaf_12066514138411077311.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/dark-spring/1345782392?i=1345782776&uo=4",
+    "title": "Dark Spring",
+    "album": "7",
+    "artist": "Beach House",
+    "checked": "2026-12-16"
+  },
+  "668e80e0-b35e-4471-9788-0a3d797fe42c": {
+    "album": "Melodrama",
+    "artist": "Lorde",
+    "checked": "2026-12-16"
+  },
+  "66d130fa-6fb5-469c-b02a-1b827ab9d8f5": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f1/d4/36/f1d4368e-e4d9-dda6-fc44-bbdf56fd2f49/mzaf_2091844103503803538.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/bel-deewee/1587361830?i=1587361833&uo=4",
+    "title": "Bel DEEWEE",
+    "album": "Topical Dancer",
+    "artist": "Charlotte Adigéry & Bolis Pupul",
+    "checked": "2026-12-16"
+  },
+  "67727253-f1c0-4243-9270-f9f1401c3b8c": {
+    "album": "Red (Taylor’s version)",
+    "artist": "Taylor Swift",
+    "checked": "2026-12-16"
   }
 }
