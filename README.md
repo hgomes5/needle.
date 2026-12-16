@@ -1,13 +1,21 @@
-# needle. — Identity Recovery (v0.4.5)
+# needle. — Metadata Coverage (v0.4.5)
 
-Incremental update over the Unified Metadata patch. Replace the three Python modules and add the regression test. The two workflows continue to call the same metadata pipeline. No changes to the site, scheduling, secrets, Cloudflare or user data.
+Requer a correção Identity Recovery já instalada. Substituir os dois scripts de produção e adicionar o teste. Não substituir workflows, catálogo, agenda, dados pessoais ou ficheiros do site. Os dois workflows continuam a executar metadata_pipeline.py.
 
-The existing ListenBrainz release-group request now asks for artist, release and tag metadata. When MusicBrainz release-group lookup fails, the response can restore artist MBIDs and linked social/Wikidata relations if album title, complete artist credit and year all match. Known verified profiles take precedence. No guessed identities. The recovered profiles feed the existing Wikipedia, Fanart.tv and TheAudioDB routines. Known identities are cached normally. This is not a replacement for full MusicBrainz release metadata (track count, duration and production credits may remain missing).
+## O que muda
+- Core (edição, faixa, duração, biografia) passa antes do enriquecimento original, usando o mesmo circuito MusicBrainz e respeitando suspensões. As fontes complementares continuam mesmo se esse fornecedor estiver suspenso.
+- Discogs: recolhe número de faixas e duração de uma edição original identificada por artista, título e ano, sem contar cabeçalhos nem calcular duração a partir de uma lista com tempos incompletos. Não mistura contagens/durações incompatíveis com os valores existentes. Dados Discogs permanecem temporários e não passam para o catálogo ou a cache permanente; são consultados de novo na publicação. Hoje e amanhã são prioridades na publicação.
+- TheAudioDB: consulta também o álbum quando falta editora, através do release-group MBID. Requer correspondência de ID, artista, título e ano. Continua dependente de autorização e chave válida. Não assume que a fonte tenha todos os álbuns.
+- Resumo: mantém o indicador estrito core, acrescenta cobertura por campo, resultados úteis por fornecedor, fichas completas com dados guardados e fichas completas incluindo resultados Discogs temporários. Não confundir as duas últimas métricas. Os resultados Discogs temporários de todos os lotes desta execução são contabilizados em memória, não persistidos.
+- Sem alteração aos critérios de seleção, agendamento, cache de progresso ou identificação. O número de passagens a rever continua conservador enquanto existem erros/etapas incompletas.
 
-The two MusicBrainz clients share the time of the last request inside the common pipeline and space requests at least 2.2 seconds apart; the existing suspension behavior remains. A shared GitHub runner or provider-wide limit can still return 503. Existing permissions and Discogs expiry/persistence policy are unchanged.
+## Como executar
+1. Substituir `scripts/extra_enrichment.py` e `scripts/metadata_pipeline.py`, adicionar `scripts/test_metadata_coverage.py`.
+2. Executar `needle — revisão do catálogo` uma vez, batches=4, restart_refresh desmarcado. Confirmar os novos indicadores antes de repetir. Os álbuns já tentados mantêm o intervalo de 12 horas antes de nova tentativa.
+3. Executar `needle — atualizar e publicar` para publicar e consultar os dados temporários necessários aos álbuns prioritários. Não apagar catálogo/caches.
 
-New summary fields count albums with known artist IDs and albums with identity recovered through ListenBrainz in the accumulated cache. The existing `ready_core` still measures core completeness only. Existing review state and caches are preserved.
+## Testes
+35 testes locais passaram (respostas simuladas, não chamadas reais). Executar a partir da pasta scripts:
+`python -m unittest test_core_metadata test_extra_enrichment test_catalog_refresh test_review_batches test_metadata_pipeline test_identity_recovery test_metadata_coverage`
 
-Run `needle — revisão do catálogo` with batches=4 and restart_refresh=false. Previously attempted incomplete albums remain eligible after their 12-hour retry interval. Publish with the normal workflow after review. Do not delete the catalogue.
-
-Local validation: 29 unit/regression tests passed using the recovered incremental code and mocked provider responses. No live API or production catalogue verification. Run the added test from scripts with `python -m unittest test_identity_recovery`; it uses existing test fixtures.
+Não dispomos do catálogo real nem de credenciais em ambiente local. A disponibilidade e cobertura reais dos fornecedores ainda têm de ser validadas. Os 2 completos do relatório anterior referem-se ao core, não à interface. Esta correção não resolve uma indisponibilidade externa do MusicBrainz e não garante 505 fichas completas. A duração/contagem do Discogs continua temporária; não é uma solução de armazenamento permanente para todo o catálogo. Não se inferem bit depth ou sample rate das faixas.

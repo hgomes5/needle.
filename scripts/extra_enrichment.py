@@ -5,6 +5,7 @@ Only explicit approvals (public use of API data/artwork) enable a provider.
 import argparse, datetime as dt, json, os, re, time, unicodedata
 from collections import Counter
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError
@@ -68,6 +69,30 @@ def discogs_match(d,a):
  if not y.isdigit() or str(d.get('year'))!=y:return False
  return True
 
+def duration_seconds(value):
+ if not isinstance(value,str) or not re.fullmatch(r'\d{1,3}:\d{2}(?::\d{2})?',value.strip()):return None
+ parts=list(map(int,value.strip().split(':')))
+ if any(x>=60 for x in parts[1:]):return None
+ seconds=0
+ for part in parts:seconds=seconds*60+part
+ return seconds if seconds>0 else None
+
+def duration_text(seconds):
+ return f'{seconds//3600}:{seconds//60%60:02}:{seconds%60:02}' if seconds>=3600 else f'{seconds//60}:{seconds%60:02}'
+
+def discogs_track_facts(d):
+ # Count actual tracks of this matched edition; never count headings or ambiguous suites.
+ rows=d.get('tracklist') or []
+ if not isinstance(rows,list):return {}
+ tracks=[x for x in rows if isinstance(x,dict) and x.get('type_')!='heading']
+ if not tracks or any(not isinstance(x,dict) for x in rows) or any(x.get('type_')!='track' or x.get('sub_tracks') or not clean(x.get('position')) or not clean(x.get('title')) for x in tracks):return {}
+ positions=[clean(x['position']).casefold() for x in tracks]
+ if len(set(positions))!=len(positions):return {}
+ out={'track_count':str(len(tracks))}
+ durations=[duration_seconds(x.get('duration')) for x in tracks]
+ if all(v is not None for v in durations):out['duration']=duration_text(sum(durations))
+ return out
+
 def discogs_fields(d):
  out={};roles={}
  def add(k,v):
@@ -82,7 +107,7 @@ def discogs_fields(d):
  for x in d.get('labels') or []:add('label',x.get('name'))
  for x in d.get('companies') or []:
   if str(x.get('entity_type_name','')).casefold()=='recorded at':add('studio',x.get('name'))
- return {k:', '.join(v[:8]) for k,v in roles.items() if v}
+ return {**{k:', '.join(v[:8]) for k,v in roles.items() if v},**discogs_track_facts(d)}
 
 def discogs(client,a,token):
  headers={'Authorization':'Discogs token='+token};ids=[]
@@ -95,7 +120,11 @@ def discogs(client,a,token):
  for rid in list(dict.fromkeys(ids))[:3]:
   d=client.get('discogs','https://api.discogs.com/releases/'+rid,headers)
   if not discogs_match(d,a):continue
-  fields={k:v for k,v in discogs_fields(d).items() if not a.get(k)}
+  raw=discogs_fields(d)
+  # Do not combine a different edition's duration and track count.
+  if (a.get('track_count') and str(a['track_count'])!=raw.get('track_count')) or (a.get('duration') and duration_seconds(str(a['duration']))!=duration_seconds(raw.get('duration'))):
+   raw.pop('duration',None);raw.pop('track_count',None)
+  fields={k:v for k,v in raw.items() if not a.get(k)}
   if fields:return {'source':'https://www.discogs.com/release/'+rid,'fields':fields,'edition':clean(d.get('title'))+' · '+str(d.get('year'))}
  return None
 
@@ -130,6 +159,16 @@ def audiodb(client,p,key):
   return result if fields or bio or result.get('photo') else None
  return None
 
+def audiodb_album(client,a,key):
+ gid=a.get('release_group_mbid') or a.get('mbid') or a.get('id')
+ if not ID.fullmatch(str(gid)):return None
+ d=client.get('theaudiodb','https://www.theaudiodb.com/api/v1/json/'+key+'/album-mb.php?'+urlencode({'i':gid}))
+ matches=[r for r in d.get('album') or [] if isinstance(r,dict) and str(r.get('strMusicBrainzID','')).lower()==gid.lower() and normal(r.get('strArtist'))==normal(a.get('artist')) and normal(r.get('strAlbum'))==normal(a.get('title')) and str(r.get('intYearReleased'))==str(a.get('date',''))[:4] and str(r.get('idAlbum','')).isdigit()]
+ if len(matches)!=1:return None
+ r=matches[0];fields={k:clean(r.get(src)) for k,src in [('label','strLabel'),('genre','strGenre')] if not a.get(k) and clean(r.get(src))}
+ if not fields:return None
+ return {'source':'https://www.theaudiodb.com/album/'+str(r['idAlbum']),'fields':fields,'edition':clean(r.get('strAlbum'))+' · '+str(r.get('intYearReleased'))}
+
 def lastfm(client,a,key):
  gid=a.get('mbid') or a.get('id');params={'method':'album.getinfo','api_key':key,'format':'json','artist':a['artist'],'album':a['title'],'autocorrect':0}
  if ID.fullmatch(str(gid)):params['mbid']=gid
@@ -159,7 +198,10 @@ def build(site,cache,budget,client=None,env=None,now=None,manual=None,target_ids
  keys={'discogs':env.get('DISCOGS_TOKEN'),'fanart':env.get('FANART_API_KEY'),'theaudiodb':env.get('THEAUDIODB_API_KEY'),'lastfm':env.get('LASTFM_API_KEY')}
  enabled={p for p in PROVIDERS if p in allowed and keys[p]};st=load(cache,{'albums':{},'artists':{},'checked':{}});albums=st.get('albums',{});artists=st.get('artists',{});checked=st.get('checked',{})
  def prune(obj):return {id:{p:v for p,v in rec.items() if p in enabled and v.get('expires_at',0)>now} for id,rec in obj.items() if isinstance(rec,dict)}
- albums=prune(albums);artists=prune(artists);stats=Counter();fail=Counter();date=dt.datetime.fromtimestamp(now,dt.timezone.utc).date().isoformat();prio={v['id']:abs((dt.date.fromisoformat(d)-dt.date.fromisoformat(date)).days) for d,v in agenda.items() if v.get('id') and re.fullmatch(r'\d{4}-\d{2}-\d{2}',d)}
+ albums=prune(albums);artists=prune(artists);stats=Counter();fail=Counter();hits=Counter();date=dt.datetime.fromtimestamp(now,ZoneInfo('Europe/Lisbon')).date();prio={}
+ for d,v in agenda.items():
+  try:delta=(dt.date.fromisoformat(d)-date).days;rank=(0 if delta==0 else 1 if delta==1 else 2 if 1<delta<=3 else 3 if -3<=delta<0 else 4,abs(delta));prio[v['id']]=min(prio.get(v['id'],(5,99999)),rank)
+  except (ValueError,TypeError,KeyError):continue
  # Each provider has independent due state. Missing sources retry after 1 day, transient errors next run.
  def due(kind,id,p):
   return p not in getattr(client,'blocked',set()) and (p=='discogs' and p not in albums.get(id,{}) or checked.get(kind+'|'+id+'|'+p,0)<=now)
@@ -168,24 +210,28 @@ def build(site,cache,budget,client=None,env=None,now=None,manual=None,target_ids
    v=fn();stats[p]+=1
    # Review-only Discogs results are not published or persisted. Do not suppress the next publication lookup.
    if not (target_ids is not None and p=='discogs'):checked[kind+'|'+id+'|'+p]=now+(TTL[p] if v else 86400)
-   if v:target.setdefault(id,{})[p]={**v,'provider':p,'expires_at':now+TTL[p]}
+   if v:target.setdefault(id,{})[p]={**v,'provider':p,'expires_at':now+TTL[p]};hits[kind+'|'+p]+=1
   except Exception as e:fail[p]+=1;print('Extra enrichment:',p,id,type(e).__name__,flush=True)
  def profiles(a):
   combined={artist_id(x):x for x in (a.get('artist_profiles') or [])+(a.get('artist_fallback') or []) if isinstance(x,dict) and artist_id(x)}
   for x in core.get(a['id'],{}).get('profiles',[]):
    if artist_id(x):combined[artist_id(x)]={**combined.get(artist_id(x),{}),**x}
   return list(combined.values())
- def missing(a):return any(p in enabled and due('album',a['id'],p) for p in ('discogs','lastfm')) or any(artist_id(x) and any(p in enabled and due('artist',artist_id(x),p) for p in ('fanart','theaudiodb')) for x in profiles(a))
+ def album_data(a):
+  c=core.get(a['id'],{});return {**a,**c.get('fields',{}),**({'release_group_mbid':c['group']} if c.get('group') else {})}
+ def missing(a):return any(p in enabled and due('album',a['id'],p) for p in ('discogs','lastfm')) or ('theaudiodb' in enabled and not album_data(a).get('label') and due('album',a['id'],'theaudiodb')) or any(artist_id(x) and any(p in enabled and due('artist',artist_id(x),p) for p in ('fanart','theaudiodb')) for x in profiles(a))
  def next_due(a):
   times=[checked.get('album|'+a['id']+'|'+p,0) for p in ('discogs','lastfm') if p in enabled and due('album',a['id'],p)]
   for x in profiles(a):
    aid=artist_id(x)
    if aid:times.extend(checked.get('artist|'+aid+'|'+p,0) for p in ('fanart','theaudiodb') if p in enabled and due('artist',aid,p))
   return min(times or [0])
- candidates=[a for a in catalog if (a['id'] in target_ids if target_ids is not None else missing(a))];candidates.sort(key=lambda a:(0 if prio.get(a['id'],99999)<=3 else 1,next_due(a),a['id']))
+ candidates=[a for a in catalog if (a['id'] in target_ids if target_ids is not None else missing(a))];candidates.sort(key=lambda a:(prio.get(a['id'],(5,99999)),next_due(a),a['id']))
  for a in candidates[:budget]:
   for p,fn in [('discogs',discogs),('lastfm',lastfm)]:
-   if p in enabled and (due('album',a['id'],p) or target_ids is not None and p not in getattr(client,'blocked',set())):task('album',a['id'],p,albums,lambda:fn(client,{**a,**core.get(a['id'],{}).get('fields',{})},keys[p]))
+   if p in enabled and (due('album',a['id'],p) or target_ids is not None and p not in getattr(client,'blocked',set())):task('album',a['id'],p,albums,lambda:fn(client,album_data(a),keys[p]))
+  if 'theaudiodb' in enabled and not album_data(a).get('label') and due('album',a['id'],'theaudiodb'):
+   task('album',a['id'],'theaudiodb',albums,lambda:audiodb_album(client,album_data(a),keys['theaudiodb']))
   for x in profiles(a)[:4]:
    aid=artist_id(x)
    if not aid:continue
@@ -196,7 +242,7 @@ def build(site,cache,budget,client=None,env=None,now=None,manual=None,target_ids
  public={'albums':albums,'artists':artists,'manual':manual_index(catalog,manual if manual is not None else load(BASE/'scripts/extra_verified.json',[]))}
  save(site/'enrichment-extra/index.json',public)
  save(cache,{'albums':{k:{p:v for p,v in r.items() if p!='discogs'} for k,r in albums.items()},'artists':artists,'checked':{k:v for k,v in checked.items() if v>now-30*86400}})
- if diagnostics is not None:diagnostics.update(enabled=sorted(enabled),attempted_ids=[a['id'] for a in candidates[:budget]],requests=dict(getattr(client,'stats',{})),failures=dict(fail),http_failures=dict(getattr(client,'errors',{})),blocked=sorted(getattr(client,'blocked',set())),without_artist_id=sum(not profiles(a) for a in candidates[:budget]))
+ if diagnostics is not None:diagnostics.update(enabled=sorted(enabled),attempted_ids=[a['id'] for a in candidates[:budget]],requests=dict(getattr(client,'stats',{})),failures=dict(fail),http_failures=dict(getattr(client,'errors',{})),blocked=sorted(getattr(client,'blocked',set())),without_artist_id=sum(not profiles(a) for a in candidates[:budget]),hits=dict(hits))
  print('Extra enrichment health:',json.dumps({'enabled':sorted(enabled),'attempted':min(budget,len(candidates)),'requests':dict(getattr(client,'stats',{})),'checked':dict(stats),'failures':dict(fail),'albums':{p:sum(p in r for r in albums.values()) for p in PROVIDERS},'artists':{p:sum(p in r for r in artists.values()) for p in PROVIDERS}},ensure_ascii=False),flush=True);return public
 
 if __name__=='__main__':
