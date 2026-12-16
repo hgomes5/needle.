@@ -1,17 +1,33 @@
-# needle. v0.4.7 — Metadata Resilience
+# needle. v0.5.0 — The Listening Experience
 
-Atualização incremental sobre a v0.4.6. Copiar os ficheiros scripts/ para o repositório, mantendo os workflows, secrets, catálogo e caches existentes.
+Base: v0.4.7 (interface v0.4.5). Não instalar sobre a pasta candidata 02-ATUALIZAR da v0.4.8, que não foi aprovada.
 
-## Comportamento
-- MusicBrainz: HTTP 500/502/503/504 sem indicação explícita de limitação permite uma única repetição por pedido após 12 segundos, com máximo de três repetições por operação durante a execução. Respeita a cadência de 2,2 segundos, o prazo e o orçamento de pedidos do cliente.
-- Falha persistente suspende a operação afetada (search, lookup ou browse), não os restantes percursos. HTTP 429, 401/403 ou HTTP 503 com Retry-After suspendem o fornecedor durante a execução. As restantes fontes continuam independentes.
-- A revisão dá nova prioridade limitada a fichas incompletas com MBID conhecido, sem apagar a contagem anterior. Os álbuns do dia e seguinte mantêm prioridade; dentro da seleção core são favorecidas fichas sem editora, duração ou número de faixas com identificadores disponíveis. A recolha de edição antecede a do artista.
-- Novos indicadores: MusicBrainz — novas tentativas e MusicBrainz — recuperações após erro (por operação).
+## Instalar
+1. Extrair o ZIP e copiar as pastas `site` e `tests` para a raiz do repositório, mantendo os restantes ficheiros. A pasta `tests` é opcional para a publicação.
+2. Executar manualmente o workflow habitual `needle — atualizar e publicar` ou aguardar a publicação diária. Não executar a revisão intensiva do catálogo. O ficheiro needle.yml permanece inalterado.
+3. Reabrir a PWA depois da publicação; o service worker passa para `needle-v0.5.0` e pré-carrega os novos recursos.
 
-## Executar
-1. Substituir os ficheiros incluídos no ZIP.
-2. Executar needle — revisão do catálogo com batches=4 e restart_refresh desmarcado.
-3. Verificar os novos indicadores, a cobertura guardada e as fontes suspensas. A publicação continua a ser feita pelo workflow habitual.
+Não há novos secrets, APIs, alterações à Cloudflare, migrações, reset de catálogo, nem alterações ao sorteio ou enriquecimento. Os dados pessoais e IDs mantêm-se. `native-links.js` não é substituído.
 
-## Validação
-53 testes locais passaram (`cd scripts && python -m unittest discover -p 'test_*.py'`) na árvore reconstruída da v0.4.6, incluindo cinco novos testes com respostas simuladas. Não foram efetuadas chamadas reais às APIs nem testado o catálogo de produção. Nenhuma alteração à interface, à sincronização, aos links nativos ou às permissões das fontes. Esta atualização não garante a disponibilidade do MusicBrainz nem preenche automaticamente a resolução de áudio sem fonte autorizada. Os dados temporários do Discogs mantêm as restrições de persistência anteriores.
+## Audiofilia
+- Quinto item de navegação, antes de Wrapped; 5 colunas em mobile, com toda a largura útil.
+- Ligação «Como ouvir este disco» abaixo de «Partilhar»; também acessível na ficha dos discos anteriores. Abre a recomendação para o álbum selecionado e permite regressar à ficha. A secção não revela discos antes da revelação diária.
+- 12 modelos definidos pelo utilizador, 2 IEMs e 2 headphones por assinatura. Corrigida apenas a grafia ZERO: RED.
+- Filtros de assinatura e tipo; ficha individual com características, variantes de referência, pontos fortes, limitações, especificações confirmadas quando disponíveis, gama de preço indicativa e referências.
+- Motor determinístico local, em `audiophile.js`. Usa os géneros existentes no catálogo, os metadados core e as tags ListenBrainz, e termos em contexto/comentário editorial com URL de origem. Não descarrega novas críticas. Os termos são apenas indícios editoriais, não análise acústica ou interpretação semântica integral. As regras e os vetores ordinais são ajustáveis no ficheiro; não correspondem a medições em dB. Com dados insuficientes, sugere escuta de referência. Recomenda um IEM e um headphone independentemente, podendo pertencer a assinaturas diferentes.
+- Sem percentagens, níveis de confiança, anúncios ou links de afiliados. Não apresenta as reproduções/ouvintes ListenBrainz nem a nota correspondente na ficha do álbum. A integração ListenBrainz e respetivas atribuições continuam nas fontes.
+
+## Referências e limitações
+Squiglink (bases GadgetryTech e TheAudioStore) e RTINGS são as referências principais; GraphWorks e avaliações com medições complementam os modelos não cobertos. LETSHUOER D02: análise Headfonics e ficha oficial; não se confirmou uma curva Squiglink independente nesta execução. Os links individuais estão no catálogo JS. Os dados técnicos não são recolhidos diariamente.
+
+Para não reproduzir fotografias ou curvas sem permissão confirmada, as fichas usam ilustrações vetoriais genéricas originais e remetem às fontes externas para as fotografias e medições. Os gráficos das três assinaturas são conceptuais. Preços são estimativas editoriais em euros, não cotações atuais; faltam valores técnicos onde a unidade ou especificação não foi confirmada. Não se comparam diretamente dB de rigs diferentes. Não há análise de gravações integrais nem prova da intenção do engenheiro de som.
+
+## Testes locais
+Executados sobre a base reconstruída dos ZIPs anteriormente entregues:
+
+```
+node --test tests/test-audiophile.cjs tests/test-native-links.cjs tests/test-sync.mjs tests/test-sync-qr.cjs tests/test-core-metadata.cjs
+python tests/test-audiophile-browser.py
+```
+
+27 testes Node passaram. Teste de integração Chromium com fetch simulado passou em 1920×1080, 1366×768, 390×844, 320×640. Abrange filtros, modal e Escape, ausência de revelação prematura, recomendações para hoje e histórico, posição do link, retorno à ficha, remoção das estatísticas e ausência de overflow horizontal. Atualizado o teste antigo de estatísticas para verificar a sua remoção e preservação de referências. Sem testes no GitHub Pages real, dispositivos físicos ou chamadas a APIs; o teste Chromium não exercita o ciclo real do service worker. Não são incluídos os dados de catálogo antigos usados nos testes.
