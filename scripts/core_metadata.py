@@ -11,6 +11,7 @@ from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
 from extra_enrichment import normal, clean, load, save, ID, url_ok, NoRedirect
 BASE=Path(__file__).resolve().parents[1]
+REFRESH_REVISION=2
 MB='https://musicbrainz.org'; LB='https://api.listenbrainz.org'
 SOCIAL={'instagram.com':'instagram','facebook.com':'facebook','twitter.com':'twitter','x.com':'twitter','youtube.com':'youtube','youtu.be':'youtube','tiktok.com':'tiktok','bsky.app':'bluesky','soundcloud.com':'soundcloud','bandcamp.com':'bandcamp'}
 ROLE={'producer':'producers','co-producer':'producers','recording':'engineer','recording engineer':'engineer','engineer':'engineer','mix':'mixing','mixing':'mixing','mastering':'mastering'}
@@ -42,7 +43,7 @@ class Client:
   time.sleep(max(0,(1.15 if h in ('musicbrainz.org','api.listenbrainz.org') else .5)-(time.monotonic()-self.last.get(h,0))));self.last[h]=time.monotonic();self.stats[h]+=1
   try:
    contact=os.environ.get('GITHUB_SERVER_URL','https://github.com')+'/'+os.environ.get('GITHUB_REPOSITORY','needle')
-   headers={'User-Agent':'needle/0.4.3 (non-commercial album discovery; '+contact+')','Accept':'application/json'}
+   headers={'User-Agent':'needle/0.4.5 (non-commercial album discovery; '+contact+')','Accept':'application/json'}
    if h=='api.listenbrainz.org' and os.environ.get('LISTENBRAINZ_TOKEN'):headers['Authorization']='Token '+os.environ['LISTENBRAINZ_TOKEN']
    if h=='www.qobuz.com':headers['X-App-Id']=os.environ['QOBUZ_APP_ID']
    if payload is not None:headers['Content-Type']='application/json'
@@ -330,10 +331,17 @@ def enrich(c,a,seed,previous):
  result.update({'fields':fields,'sources':sources,'profiles':profiles,'errors':errors})
  return result
 
-def build(site,cache,budget,client=None,now=None,seeds=None):
+def selection_ready(a,v):
+ # A checked, identified album with basic edition facts and documented artist biography.
+ # Social accounts, audio resolution and detailed credits are optional, not invented.
+ return bool(v.get('refresh_revision')==REFRESH_REVISION and valid_id(v.get('group')) and all(v.get('fields',{}).get(k) for k in ('label','duration','track_count')) and v.get('profiles') and all(p.get('bio') for p in v['profiles']))
+
+def build(site,cache,budget,client=None,now=None,seeds=None,restart_refresh=False):
  c=client or Client();now=int(time.time()) if now is None else now
  catalog=load(site/'data/catalog.json',[]);agenda=load(site/'data/agenda.json',{});seeds=load(BASE/'scripts/core_verified.json',[]) if seeds is None else seeds
  old=load(cache,{});identities={a['id']:[normal(a.get('artist')),normal(a.get('title')),str(a.get('date',''))[:4]] for a in catalog};out={k:v for k,v in old.items() if isinstance(v,dict) and k in identities and v.get('identity')==identities[k]}
+ if restart_refresh:
+  for v in out.values():v.pop('refresh_revision',None)
  date=dt.datetime.fromtimestamp(now,ZoneInfo('Europe/Lisbon')).date();priority={}
  for d,v in agenda.items():
   try:
@@ -354,22 +362,36 @@ def build(site,cache,budget,client=None,now=None,seeds=None):
     out[a['id']].setdefault('fields',{}).setdefault(k,v);out[a['id']].setdefault('sources',{}).setdefault(k,seed.get('field_sources',{}).get(k,seed['release_source']))
  def due(a):
   v=out.get(a['id'],{});
-  if v.get('audio_schema')!=1:return True
+  if v.get('refresh_revision')!=REFRESH_REVISION:return True
+  if v.get('audio_schema')!=1:return now-int(v.get('checked',0))>=12*3600
   if qobuz_enabled() and not v.get('digital_audio') and now-int(v.get('checked',0))>=12*3600:return True
   incomplete=not all(v.get('fields',{}).get(k) or a.get(k) for k in ('label','duration','track_count')) or not v.get('profiles') or any(not p.get('bio') or not any(p.get(k) for k in SOCIAL.values()) for p in v.get('profiles',[])) or not v.get('listenbrainz')
   return now-int(v.get('checked',0))>=(12*3600 if incomplete or v.get('errors') else 24*3600 if priority.get(a['id'],(5,999))[0]<=1 else 14*86400)
- eligible=[a for a in catalog if due(a)];eligible.sort(key=lambda a:(priority.get(a['id'],(5,999))[0],out.get(a['id'],{}).get('checked',0),priority.get(a['id'],(5,999))[1],a['id']))
+ def order(a):
+  v=out.get(a['id'],{});rank,age=priority.get(a['id'],(5,999));unvisited=v.get('refresh_revision')!=REFRESH_REVISION
+  # Today and tomorrow, then upcoming reserved days, then every unvisited entry.
+  # Past incomplete albums must not starve the genre pool or the rest of the catalog.
+  tier=0 if rank<=1 else 1 if rank==3 else 2 if unvisited else 3
+  return (tier,0 if unvisited else 1,rank if tier<2 else 0,int(v.get('checked',0)),age,a['id'])
+ eligible=sorted((a for a in catalog if due(a)),key=order)
+ attempted=0
  for a in eligible[:budget]:
-  if getattr(c,'deadline',float('inf'))<time.monotonic():break
-  id=a['id']
+  if getattr(c,'deadline',float('inf'))<time.monotonic() or 'musicbrainz.org' in getattr(c,'blocked',set()) or sum(getattr(c,'stats',{}).values())>=250:break
+  id=a['id'];attempted+=1
   try:r=enrich(c,a,seed_for(a,seeds),out.get(id,{}))
   except Exception as e:
    r={**out.get(id,{}),'errors':['invalid provider response: '+type(e).__name__]};r.setdefault('fields',{});r.setdefault('profiles',[])
-  r['checked']=now;r['identity']=identities[id];r['audio_schema']=1 if r.get('fields',{}).get('release_formats') or not r.get('errors') else 0;out[id]=r
+  r['checked']=now;r['identity']=identities[id];r['refresh_revision']=REFRESH_REVISION;r['audio_schema']=1 if r.get('fields',{}).get('release_formats') or not r.get('errors') else 0;out[id]=r
   print('Core metadata:',id,a.get('artist'),a.get('title'),json.dumps({'fields':sorted(r['fields']),'profiles':len(r['profiles']),'socials':sum(any(p.get(k) for k in SOCIAL.values()) for p in r['profiles']),'bio':sum(bool(p.get('bio')) for p in r['profiles']),'lb_tags':len(r.get('listenbrainz',{}).get('tags',[])),'digital_audio':{k:v for k,v in (r.get('digital_audio') or {}).items() if k in ('bits','khz','edition')},'release_formats':r.get('fields',{}).get('release_formats'),'cd_reference':bool(r.get('cd_source')),'errors':r['errors']},ensure_ascii=False),flush=True)
- save(cache,out);public={k:{f:v for f,v in r.items() if f not in ('errors','checked','identity','audio_schema')} for k,r in out.items() if r.get('fields') or r.get('profiles') or r.get('listenbrainz')};save(site/'core-metadata/index.json',public)
+ # Keep the cache intact across runs and publish the non-sensitive readiness flag.
+ save(cache,out);by_id={a['id']:a for a in catalog};public={k:{**{f:v for f,v in r.items() if f not in ('errors','checked','identity','audio_schema','refresh_revision')},'selection_ready':selection_ready(by_id[k],r)} for k,r in out.items() if r.get('fields') or r.get('profiles') or r.get('listenbrainz')};save(site/'core-metadata/index.json',public)
+ refreshed=sum(v.get('refresh_revision')==REFRESH_REVISION for v in out.values());ready=sum(bool(v.get('selection_ready')) for v in public.values());report={'total':len(catalog),'reviewed':refreshed,'pending':len(catalog)-refreshed,'ready':ready,'attempted_this_run':attempted,'blocked_sources':sorted(getattr(c,'blocked',set())),'reviewed_with_errors':sum(v.get('refresh_revision')==REFRESH_REVISION and bool(v.get('errors')) for v in out.values())}
+ save(cache.with_name('core-refresh-health.json'),report)
+ print('Catalog refresh health:',json.dumps(report),flush=True)
+ if os.getenv('GITHUB_STEP_SUMMARY'):
+  with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:f.write('\n## Revisão de metadados (catálogo comum)\n\n'+f"- Revistos/tentados: {refreshed}/{len(catalog)}; pendentes: {report['pending']}\n- Fichas com metadados essenciais e biografia: {ready}\n- Revistos com erros de fontes (nova tentativa automática): {report['reviewed_with_errors']}\n")
  print('Core metadata health:',json.dumps({'catalog':len(catalog),'indexed':len(out),'requests':dict(getattr(c,'stats',{})),'failures':dict(getattr(c,'errors',{})),'qobuz_authorized':qobuz_enabled(),'with_digital_audio':sum(bool(r.get('digital_audio')) for r in out.values()),'with_release_formats':sum(bool(r.get('fields',{}).get('release_formats')) for r in out.values()),'with_cd_reference':sum(bool(r.get('cd_source')) for r in out.values()),'with_duration':sum(bool(r.get('fields',{}).get('duration')) for r in out.values()),'with_label':sum(bool(r.get('fields',{}).get('label')) for r in out.values()),'with_bio':sum(any(p.get('bio') for p in r.get('profiles',[])) for r in out.values()),'with_listenbrainz':sum(bool(r.get('listenbrainz')) for r in out.values())}),flush=True);return public
 class OfflineClient:
  def mb(self,*a,**k):raise RuntimeError('not queried')
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--budget',type=int,default=18);a=p.parse_args();build(BASE/'site',BASE/'.needle-cache/core-metadata.json',min(40,max(0,a.budget)))
+ p=argparse.ArgumentParser();p.add_argument('--budget',type=int,default=18);p.add_argument('--restart-refresh',action='store_true');a=p.parse_args();build(BASE/'site',BASE/'.needle-cache/core-metadata.json',min(40,max(0,a.budget)),restart_refresh=a.restart_refresh)

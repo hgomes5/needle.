@@ -296,3 +296,13 @@ html.vinyl-recall-active{overflow:hidden;overscroll-behavior:none}
  .album-layout>.details .facts div{padding:9px 0}
  .album-layout>.details{margin-top:24px;padding-top:20px}
 }
+
+/* 0.4.5 — full-width mobile navigation; header action group remains right aligned. */
+.top-actions{justify-self:end;justify-content:flex-end;min-width:0}
+@media(max-width:767px){
+ .top{padding-inline:0;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;row-gap:10px}
+ .top .brand{margin-inline-start:max(14px,env(safe-area-inset-left));min-width:0}
+ .top-actions{margin-inline-end:max(14px,env(safe-area-inset-right));max-width:calc(100vw - 112px)}
+ .top nav{grid-column:1/-1;grid-row:2;justify-self:stretch;width:100%;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:center;padding-inline:0;flex-wrap:nowrap}
+ .top nav button{width:100%;min-width:0;padding:12px 2px;white-space:nowrap;text-align:center}
+}

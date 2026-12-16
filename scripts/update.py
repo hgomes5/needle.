@@ -19,7 +19,7 @@ def eligible(a,day,kind):
  # "kind" is recalculated from release date for new picks; existing agenda entries remain unchanged.
  return kind_for(a,day)==kind
 
-def schedule(catalog,agenda,day,horizon=2,fallback=True):
+def schedule(catalog,agenda,day,horizon=2,fallback=True,metadata=None):
  used={x['id'] for x in agenda.values()};start=dt.date(2026,11,30)
  for delta in range(horizon+1):
   d=day+dt.timedelta(days=delta);s=d.isoformat()
@@ -32,6 +32,10 @@ def schedule(catalog,agenda,day,horizon=2,fallback=True):
    actual='classic' if wanted=='recent' else 'recent';pool=[a for a in catalog if a['id'] not in used and eligible(a,d,actual)]
   if not pool:print('::warning::No unused album for',s,'requested',wanted);continue
   # Never choose an album with unknown date/type; seed and import require original album or live type.
+  if metadata:
+   from core_metadata import selection_ready
+   preferred=[a for a in pool if selection_ready(a,metadata.get(a['id'],{})) and metadata[a['id']].get('identity')==[norm(a.get('artist')),norm(a.get('title')),str(a.get('date',''))[:4]]]
+   if preferred:pool=preferred
   pool.sort(key=lambda a:a['id']);pick=random.Random('needle-album-v1:'+s).choice(pool)
   agenda[s]={'id':pick['id'],'kind':actual};used.add(pick['id'])
   if actual!=wanted:
@@ -119,7 +123,10 @@ def main():
     write('catalog.json',catalog);write('classic-index.json',s)
    try:collect(catalog,day,client,state,report,checkpoint,budget=max(0,min(args.budget,350)))
    except Exception as e:print('::warning::Discovery interrupted; retaining partial imports:',e);report['sources'].append({'source':'Discovery','status':'error','error':str(e)})
-  agenda=schedule(catalog,agenda,day);write('catalog.json',catalog);write('agenda.json',agenda)
+  from extra_enrichment import load as load_metadata
+  metadata=load_metadata(ROOT.parent.parent/'.needle-cache/core-metadata.json',{})
+  if not isinstance(metadata,dict):metadata={}
+  agenda=schedule(catalog,agenda,day,metadata=metadata);write('catalog.json',catalog);write('agenda.json',agenda)
   report['requests']=dict(client.requests);write('discovery-health.json',report_health(catalog,agenda,day,report))
  if args.phase in ('all','enrich') and not args.offline:
   previous=read('discovery-health.json',{})
