@@ -11784,6 +11784,7 @@
     "c3084620-1577-457e-893c-6ef5d6d1aea1",
     "c3160c68-cba9-427b-a37f-c677e18627f9",
     "c35d3885-e1a2-4959-81ff-9c005c319b22",
+    "c3feda92-8bb2-4ebd-8933-ce2853568b93",
     "c3fefa72-7a38-4f32-ab53-a10aa8b05ce1",
     "c51761fc-9f1b-486e-9ff2-74aafb5b70ea",
     "c5f84905-0f9c-4e2b-8a56-b2ff60464a76",
@@ -11897,6 +11898,7 @@
     "f66c9888-b308-4768-8049-826ecabab459",
     "f71e145d-6dfe-4748-9d68-a8e774ca5b20",
     "f7479a73-66a7-41be-9f77-9e70828a5809",
+    "f87f5a13-c17d-4d0c-a36c-1e2b639466db",
     "f88a09d7-52cb-4ea0-8eaf-1e247dc5cc62",
     "f8994372-9e73-4241-9ec5-672707f01738",
     "f8c51f7d-b7d0-4e82-8197-36169fc1db90",
@@ -11996,26 +11998,6 @@
       "title_only": true,
       "published": "2026-09-30",
       "last_attempt": "2026-12-11"
-    },
-    "url:https://pitchfork.com/reviews/albums/lex-walton-ultimate-love-forever": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/lex-walton-ultimate-love-forever/",
-      "headline": "Ultimate Love Forever",
-      "host": "pitchfork.com",
-      "title": "Ultimate Love Forever",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-09-03"
-    },
-    "url:https://pitchfork.com/reviews/albums/lambchop-punching-the-clown": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/lambchop-punching-the-clown/",
-      "headline": "Punching the Clown",
-      "host": "pitchfork.com",
-      "title": "Punching the Clown",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-08-25"
     },
     "url:https://pitchfork.com/reviews/albums/lrain-fata-morgana": {
       "source": "Pitchfork · Best New Albums",
@@ -12177,24 +12159,6 @@
       "published": "2026-09-15",
       "last_attempt": "2026-12-15"
     },
-    "url:https://stereogum.com/2510281/album-of-the-week-this-is-lorelei-the-singer-in-my-band/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2510281/album-of-the-week-this-is-lorelei-the-singer-in-my-band/reviews/album-of-the-week/",
-      "headline": "This Is Lorelei The Singer In My Band",
-      "host": "stereogum.com",
-      "title": "This Is Lorelei The Singer In My Band",
-      "artist": "",
-      "published": "2026-09-08"
-    },
-    "url:https://stereogum.com/2509424/album-of-the-week-lily-seabird-lightspheres-on-their-way/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2509424/album-of-the-week-lily-seabird-lightspheres-on-their-way/reviews/album-of-the-week/",
-      "headline": "Lily Seabird Lightspheres On Their Way",
-      "host": "stereogum.com",
-      "title": "Lily Seabird Lightspheres On Their Way",
-      "artist": "",
-      "published": "2026-09-01"
-    },
     "url:https://stereogum.com/2509250/album-of-the-week-maripool-rotten-luck/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2509250/album-of-the-week-maripool-rotten-luck/reviews/album-of-the-week/",
@@ -12202,7 +12166,8 @@
       "host": "stereogum.com",
       "title": "Maripool Rotten Luck",
       "artist": "",
-      "published": "2026-08-25"
+      "published": "2026-08-25",
+      "last_attempt": "2026-12-16"
     },
     "url:https://stereogum.com/2508517/album-of-the-week-westside-cowboy-it-goes-on/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",

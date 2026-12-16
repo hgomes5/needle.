@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "added_seed": 0,
-  "added_online": 0,
+  "added_online": 2,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -41,7 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Pitchfork · Best New Albums",
+      "source": "Stereogum · Album of the Week",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -52,11 +52,13 @@
     }
   ],
   "reclassified": 0,
-  "added_online_by_kind": {},
+  "added_online_by_kind": {
+    "recent": 2
+  },
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 74,
+  "pending_feed": 70,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,10 +69,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 6
+    "recent_feeds": 12
   },
   "http_failures": {
-    "musicbrainz.org": 3
+    "musicbrainz.org": 5
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,14 +82,15 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 6
+    "musicbrainz.org": 12,
+    "query.wikidata.org": 1
   },
-  "total": 503,
+  "total": 505,
   "counts": {
-    "recent": 51,
+    "recent": 53,
     "classic": 452,
     "available_classic": 446,
-    "available_recent": 39
+    "available_recent": 40
   },
   "genres": {
     "Afrobeat": 1,
@@ -309,8 +312,8 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 18,
-    "missing_genre": 38
+    "reserved_or_past": 19,
+    "missing_genre": 39
   },
   "classified": 464,
   "missing_days": [],
@@ -319,8 +322,6 @@
     "recent": 500
   },
   "warnings": [
-    "No online albums added this run (see source diagnostics).",
-    "Low recent-album reserve (<42; about 60 days at 70%).",
-    "No new recent albums collected this run."
+    "Low recent-album reserve (<42; about 60 days at 70%)."
   ]
 }

@@ -161,7 +161,7 @@
   "d6429337-ab62-44d0-a57d-df816141f5a9": {
     "album": "Punching the Clown",
     "artist": "Lambchop",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "d896b75c-554a-41bf-b747-06c756705e11": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/0e/51/180e51b3-7702-0600-96cd-2e6bca41d90d/mzaf_16869868260591806839.plus.aac.p.m4a",
@@ -237,7 +237,7 @@
   "01921d99-9d15-3fce-8734-46e58327cfb7": {
     "album": "It Takes a Nation of Millions to Hold Us Back",
     "artist": "Public Enemy",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "02926e8c-e861-4c8a-9060-0d5dd401d568": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/ae/af/bcaeaff4-2c3e-946c-3026-7ed387ef2e96/mzaf_7061221233639147864.plus.aac.p.m4a",
@@ -1091,5 +1091,63 @@
     "album": "Isolation",
     "artist": "Kali Uchis",
     "checked": "2026-12-15"
+  },
+  "a1195085-9709-4b26-b212-531749ed4894": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/62/29/38622973-4c79-e4a1-1f63-c7c137730246/mzaf_15183092634240081149.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/all-the-bars/6801188705?i=6801188707&uo=4",
+    "title": "All The Bars",
+    "album": "Able Baker",
+    "artist": "Able Baker",
+    "checked": "2026-12-16"
+  },
+  "5768576a-679d-4ae4-a04d-e41da4998aa1": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/b4/b6/bcb4b634-b8ce-d95d-39a3-6bef45de4b6d/mzaf_3446055208443861237.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/over/1586490468?i=1586490473&uo=4",
+    "title": "Over",
+    "album": "Turn Out the Lights",
+    "artist": "Julien Baker",
+    "checked": "2026-12-16"
+  },
+  "57c12332-a6e9-413a-86ee-2eb0507e44c7": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/c1/c7/3bc1c7be-51c7-774f-e186-c6932543c28c/mzaf_5832384536900141228.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/inspirit/1511008796?i=1511008797&uo=4",
+    "title": "Inspirit",
+    "album": "Healing Is a Miracle",
+    "artist": "Julianna Barwick",
+    "checked": "2026-12-16"
+  },
+  "57d84f17-7b18-4800-b7c2-15833b468637": {
+    "album": "Hive Mind",
+    "artist": "The Internet",
+    "checked": "2026-12-16"
+  },
+  "580b7c85-e72c-4e2e-accb-286c18c60de2": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8a/2a/5e/8a2a5e26-3393-8303-4ec3-6d4558ccb298/mzaf_11439385175191971108.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/target-practice/1866890640?i=1866890644&uo=4",
+    "title": "Target Practice",
+    "album": "My New Band Believe",
+    "artist": "My New Band Believe",
+    "checked": "2026-12-16"
+  },
+  "5879cfca-e1d0-3ef4-8014-3b284832ed18": {
+    "album": "The Shape of Jazz to Come",
+    "artist": "Ornette Coleman",
+    "checked": "2026-12-16"
+  },
+  "591e3145-737f-4765-95b3-297ea7ceb0e2": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/fe/f0/1efef086-38ac-8cc8-5d66-4167869f63ae/mzaf_8452752138087332953.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/funeral-for-justice/1729579938?i=1729580070&uo=4",
+    "title": "Funeral for Justice",
+    "album": "Funeral for Justice",
+    "artist": "Mdou Moctar",
+    "checked": "2026-12-16"
+  },
+  "5b8d6b45-e0a2-4846-8ce3-1f2d9fc9340d": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5f/39/2a/5f392aeb-7925-f7f3-3c08-a163c406be0f/mzaf_4932915640040056134.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/intro/1328551614?i=1328551616&uo=4",
+    "title": "Intro",
+    "album": "Freedom",
+    "artist": "Amen Dunes",
+    "checked": "2026-12-16"
   }
 }
