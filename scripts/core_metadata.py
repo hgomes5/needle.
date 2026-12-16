@@ -41,7 +41,7 @@ class Client:
   if not url_ok(url,{h}):raise ValueError('url')
   if h in self.blocked:raise RuntimeError(f'{h} suspended ({self.block_reasons.get(h, "provider error")})')
   if time.monotonic()>self.deadline or sum(self.stats.values())>=250:raise RuntimeError(f'{h} deferred: batch budget')
-  time.sleep(max(0,(1.5 if h=='musicbrainz.org' else 1.15 if h=='api.listenbrainz.org' else .5)-(time.monotonic()-self.last.get(h,0))));self.last[h]=time.monotonic();self.stats[h]+=1
+  time.sleep(max(0,(2.2 if h=='musicbrainz.org' else 1.15 if h=='api.listenbrainz.org' else .5)-(time.monotonic()-self.last.get(h,0))));self.last[h]=time.monotonic();self.stats[h]+=1
   try:
    contact=os.environ.get('GITHUB_SERVER_URL','https://github.com')+'/'+os.environ.get('GITHUB_REPOSITORY','needle')
    headers={'User-Agent':'needle/0.4.6 (non-commercial album discovery; '+contact+')','Accept':'application/json'}
@@ -186,7 +186,7 @@ def artist_profile(c,x,seed,errors):
  if not valid_id(aid):return {}
  p={'name':name,'source':mb_url('artist',aid),'social_source':mb_url('artist',aid)}
  if not seed.get('source') or seed.get('source')==p['source']:p.update(seed)
- d=safe_get(lambda:c.mb('artist',aid,inc='url-rels+genres'),{},errors)
+ d={} if 'musicbrainz.org' in getattr(c,'blocked',set()) else safe_get(lambda:c.mb('artist',aid,inc='url-rels+genres'),{},errors)
  if d.get('id')==aid:
   for k,v in [('name',d.get('name')),('type',d.get('type')),('area',(d.get('begin-area') or d.get('area') or {}).get('name')),('begin',(d.get('life-span') or {}).get('begin')),('end',(d.get('life-span') or {}).get('end')),('genres',strings(x.get('name') for x in d.get('genres',[])[:8]))]:
    if v:p[k]=v
@@ -194,12 +194,36 @@ def artist_profile(c,x,seed,errors):
  if not p.get('bio') or p.get('bio_license') or p.get('bio_source')==p.get('source'):wiki_bio(c,p,errors)
  return p
 
-def lb_data(c,gid,errors):
- d=safe_get(lambda:c.get(LB+'/1/metadata/release_group/?'+urlencode({'release_group_mbids':gid,'inc':'tag'})),{},errors)
+def lb_artist_seeds(a,r,gid):
+ # ListenBrainz exposes the MusicBrainz identity and relations from its metadata cache.
+ # Do not accept artist-name-only matches or a different release-group/year.
+ group=r.get('release_group') or {};credit=r.get('artist') or {}
+ if normal(group.get('name'))!=normal(a.get('title')) or normal(credit.get('name'))!=normal(a.get('artist')):return []
+ year=str(a.get('date',''))[:4]
+ if not year.isdigit() or str(group.get('date',''))[:4]!=year:return []
+ rows=credit.get('artists') or []
+ if not isinstance(rows,list) or not rows or len(rows)>6:return []
+ if any(not isinstance(x,dict) or not valid_id(x.get('artist_mbid')) or not clean(x.get('name')) for x in rows):return []
+ if normal(''.join(x['name']+(x.get('join_phrase') or '') for x in rows))!=normal(a.get('artist')):return []
+ out=[]
+ for x in rows:
+  aid=x['artist_mbid'];src=LB+'/1/metadata/release_group/?'+urlencode({'release_group_mbids':gid,'inc':'artist release tag'})
+  p={'name':x['name'],'source':mb_url('artist',aid),'identity_source':src,'social_source':src}
+  for k,v in [('area',x.get('area')),('type',x.get('type')),('begin',str(x['begin_year']) if isinstance(x.get('begin_year'),int) else None)]:
+   if v:p[k]=v
+  rels=x.get('rels') or {}
+  if isinstance(rels,dict):
+   url_relations(p,[{'type':k,'url':{'resource':v}} for k,values in rels.items() for v in (values if isinstance(values,list) else [values]) if isinstance(v,str)])
+  out.append(p)
+ return out
+
+def lb_data(c,gid,errors,album=None):
+ d=safe_get(lambda:c.get(LB+'/1/metadata/release_group/?'+urlencode({'release_group_mbids':gid,'inc':'artist release tag'})),{},errors)
  r=d.get(gid,{}) if isinstance(d,dict) else {};tags=(r.get('tag') or {}).get('release_group') or []
  tags=[x for x in tags if isinstance(x,dict) and x.get('genre_mbid') and clean(x.get('tag'))]
  tags.sort(key=lambda x:x.get('count') if isinstance(x.get('count'),int) else 0,reverse=True)
  out={'tags':list(dict.fromkeys(clean(x['tag'],60) for x in tags))[:8],'source':'https://listenbrainz.org/album/'+gid+'/' }
+ if album:out['_profiles']=lb_artist_seeds(album,r,gid)
  rows=safe_get(lambda:c.get(LB+'/1/popularity/release-group',{'release_group_mbids':[gid]}),[],errors)
  for row in rows if isinstance(rows,list) else []:
   if row.get('release_group_mbid')!=gid:continue
@@ -316,17 +340,29 @@ def enrich(c,a,seed,previous):
    if p:profiles.append(p)
   genres=strings(x.get('name') for x in g.get('genres',[])[:8]);
   if genres:fields['genre']=genres;sources['genre']=mb_url('release-group',gid)
-  lb=lb_data(c,gid,errors)
+  lb=lb_data(c,gid,errors,a)
+  lb.pop('_profiles',None)
   if lb.get('tags') or 'listens' in lb or 'listeners' in lb:result['listenbrainz']={**result.get('listenbrainz',{}),**{k:v for k,v in lb.items() if k!='tags' or v}}
  if not g:
   # A previously matched artist or release-group remains usable when MB is unavailable.
   from extra_enrichment import artist_id
-  known_profiles={artist_id(p):p for p in (a.get('artist_profiles') or a.get('artist_fallback') or [])+profiles if isinstance(p,dict) and artist_id(p)}
+  known_profiles={artist_id(p):p for p in (a.get('artist_profiles') or [])+(a.get('artist_fallback') or [])+profiles if isinstance(p,dict) and artist_id(p)}
   if known_profiles:
    profiles=[artist_profile(c,{'id':aid,'name':p.get('name')},p,errors) for aid,p in list(known_profiles.items())[:6]]
   gid=result.get('group') or a.get('release_group_mbid') or a.get('mbid')
   if valid_id(gid):
-   lb=lb_data(c,gid,errors)
+   lb=lb_data(c,gid,errors,a)
+   recovered=lb.pop('_profiles',[])
+   if recovered:
+    old={p.get('source'):p for p in profiles}
+    for p in recovered:
+     existing=old.get(p['source'],{})
+     # Known verified data wins; use the fallback to fill gaps only.
+     merged={**p,**{k:v for k,v in existing.items() if v}}
+     if not existing or any(not existing.get(k) and merged.get(k) for k in ('wiki','wikidata','website','instagram')):
+      merged=artist_profile(c,{'id':p['source'].split('/')[-1],'name':p['name']},merged,errors)
+     old[p['source']]=merged
+    profiles=list(old.values());result['group']=gid
    if lb.get('tags') or 'listens' in lb or 'listeners' in lb:result['listenbrainz']={**result.get('listenbrainz',{}),**{k:v for k,v in lb.items() if k!='tags' or v}}
  if not profiles and not g and 'musicbrainz.org' not in getattr(c,'blocked',set()):
   hits=safe_get(lambda:c.mb('artist',query='artist:"'+str(a['artist']).replace('\\','\\\\').replace('"','\\"')+'"',limit=20).get('artists',[]),[],errors)

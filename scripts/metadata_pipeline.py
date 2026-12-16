@@ -46,6 +46,9 @@ class Pipeline:
   if 'musicbrainz.org' in self.core_client.blocked:self.legacy_client.blocked.add('musicbrainz.org')
   previous=load(self.site/'data/discovery-health.json',{})
   if ids is None and previous.get('date')==self.day.isoformat() and 'musicbrainz.org' in previous.get('blocked_hosts',[]):self.legacy_client.blocked.add('musicbrainz.org')
+  # A single conservative MusicBrainz interval across the two client implementations.
+  if hasattr(self.legacy_client,'last') and hasattr(self.core_client,'last'):
+   self.legacy_client.last=max(self.legacy_client.last,self.core_client.last.get('musicbrainz.org',0))
   self.legacy_client.stage_requests['enrichment']=0
   legacy_before=Counter(getattr(self.legacy_client,'requests',{}));legacy_failures_before=Counter(getattr(self.legacy_client,'failures',{}))
   try:
@@ -55,6 +58,8 @@ class Pipeline:
   if 'musicbrainz.org' in self.legacy_client.blocked:
    self.core_client.blocked.add('musicbrainz.org');self.core_client.block_reasons.setdefault('musicbrainz.org','Suspended by original enrichment/collection')
   # Same current core enrichment; continue Wiki, ListenBrainz and Qobuz on known IDs.
+  if hasattr(self.legacy_client,'last') and hasattr(self.core_client,'last'):
+   self.core_client.last['musicbrainz.org']=max(self.core_client.last.get('musicbrainz.org',0),self.legacy_client.last)
   self.core_client.deadline=time.monotonic()+390;self.core_client.stats=Counter();self.core_client.errors=Counter();visited=set()
   try:
    core.build(self.site,self.cache/'core-metadata.json',size if size is not None else 24,self.core_client,restart_refresh=restart,seen=visited,summarize=False,target_ids=selected)
@@ -86,12 +91,12 @@ def review(pipeline,batches,budget,restart=False):
   save(path,{'version':VERSION,'albums':state})
   # If no independent source can do useful work, stop rather than churn through the catalogue.
   if not actual_work:break
- entries=load(cache/'core-metadata.json',{});summary={'total':len(catalog),'passed_pipeline':len(state),'pending_first_pass':len(catalog)-len(state),'retry':sum(bool(v.get('retry')) for v in state.values()),'selected_this_run':len(seen),'ready_core':sum(core.selection_ready(a,entries.get(a['id'],{})) for a in catalog),'legacy_attempted':legacy_count,'legacy_requests':dict(legacy_requests),'legacy_failures':dict(legacy_failures),'without_artist_id_in_batches':no_artist,'core_and_extra_requests':dict(requests),'failures':dict(failures),'last_batch':reports[-1] if reports else {}}
+ entries=load(cache/'core-metadata.json',{});summary={'total':len(catalog),'passed_pipeline':len(state),'pending_first_pass':len(catalog)-len(state),'retry':sum(bool(v.get('retry')) for v in state.values()),'selected_this_run':len(seen),'ready_core':sum(core.selection_ready(a,entries.get(a['id'],{})) for a in catalog),'artist_identity_known':sum(any(extra.artist_id(p) for p in (a.get('artist_profiles') or [])+(a.get('artist_fallback') or [])+entries.get(a['id'],{}).get('profiles',[]) if isinstance(p,dict)) for a in catalog),'artist_identity_from_lb':sum(any('api.listenbrainz.org' in p.get('identity_source','') for p in entries.get(a['id'],{}).get('profiles',[])) for a in catalog),'legacy_attempted':legacy_count,'legacy_requests':dict(legacy_requests),'legacy_failures':dict(legacy_failures),'without_artist_id_in_batches':no_artist,'core_and_extra_requests':dict(requests),'failures':dict(failures),'last_batch':reports[-1] if reports else {}}
  save(path,{'version':VERSION,'albums':state});print('Metadata review health:',json.dumps(summary,ensure_ascii=False),flush=True)
  if os.getenv('GITHUB_STEP_SUMMARY'):
   with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
    f.write('\n## Revisão pelo pipeline comum\n\n')
-   for k,label in [('total','Catálogo'),('passed_pipeline','Passaram pelas etapas core e complementares (não significa sucesso)'),('pending_first_pass','Pendentes de primeira passagem'),('retry','Passagens a rever (falhas ou dados essenciais incompletos)'),('selected_this_run','Selecionados nesta execução'),('ready_core','Fichas essenciais completas (core)'),('legacy_attempted','Tentativas do enriquecimento original'),('legacy_requests','Pedidos do enriquecimento original por host'),('legacy_failures','Falhas do enriquecimento original'),('without_artist_id_in_batches','Fichas sem ID de artista nas etapas complementares'),('core_and_extra_requests','Pedidos core + complementares por fornecedor'),('failures','Falhas core + complementares')]:f.write(f'- {label}: {summary[k]}\n')
+   for k,label in [('total','Catálogo'),('passed_pipeline','Passaram pelas etapas core e complementares (não significa sucesso)'),('pending_first_pass','Pendentes de primeira passagem'),('retry','Passagens a rever (falhas ou dados essenciais incompletos)'),('selected_this_run','Selecionados nesta execução'),('ready_core','Fichas essenciais completas (core)'),('artist_identity_known','Álbuns com ID de artista conhecido (catálogo completo)'),('artist_identity_from_lb','Álbuns com identificação recuperada via ListenBrainz (cache acumulada)'),('legacy_attempted','Tentativas do enriquecimento original'),('legacy_requests','Pedidos do enriquecimento original por host'),('legacy_failures','Falhas do enriquecimento original'),('without_artist_id_in_batches','Fichas sem ID de artista nas etapas complementares'),('core_and_extra_requests','Pedidos core + complementares por fornecedor'),('failures','Falhas core + complementares')]:f.write(f'- {label}: {summary[k]}\n')
    last=summary['last_batch'];f.write(f"- Fontes complementares ativas: {last.get('extra',{}).get('enabled',[])}\n- Fontes suspensas: {last.get('core_blocked',{})}; {last.get('extra',{}).get('blocked',[])}\n- Erros de etapas: {last.get('errors',{})}\n")
  return summary
 

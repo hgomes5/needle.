@@ -1,25 +1,13 @@
-# needle. — v0.4.5 / Unified Metadata Pipeline
+# needle. — Identity Recovery (v0.4.5)
 
-O hotfix anterior corrigia a paragem por fonte complementar mas a revisão executava apenas `core_metadata.py`. Esta atualização substitui esse percurso por `scripts/metadata_pipeline.py`, invocado por ambos os workflows.
+Incremental update over the Unified Metadata patch. Replace the three Python modules and add the regression test. The two workflows continue to call the same metadata pipeline. No changes to the site, scheduling, secrets, Cloudflare or user data.
 
-## Instalação
+The existing ListenBrainz release-group request now asks for artist, release and tag metadata. When MusicBrainz release-group lookup fails, the response can restore artist MBIDs and linked social/Wikidata relations if album title, complete artist credit and year all match. Known verified profiles take precedence. No guessed identities. The recovered profiles feed the existing Wikipedia, Fanart.tv and TheAudioDB routines. Known identities are cached normally. This is not a replacement for full MusicBrainz release metadata (track count, duration and production credits may remain missing).
 
-Substituir os ficheiros do ZIP nas mesmas pastas. Não apagar `site/data/catalog.json`, `site/data/agenda.json` ou caches. Não alterar secrets, variáveis ou Cloudflare. Executar primeiro **needle — revisão do catálogo** com `batches=4` e `restart_refresh=false`. O novo contador de passagem pelo pipeline é separado do contador core antigo, pelo que começa do zero sem eliminar factos previamente confirmados. Os workflows mantêm a execução manual/agendada (sem trigger `push`).
+The two MusicBrainz clients share the time of the last request inside the common pipeline and space requests at least 2.2 seconds apart; the existing suspension behavior remains. A shared GitHub runner or provider-wide limit can still return 503. Existing permissions and Discogs expiry/persistence policy are unchanged.
 
-## O que é comum aos dois workflows
+New summary fields count albums with known artist IDs and albums with identity recovered through ListenBrainz in the accumulated cache. The existing `ready_core` still measures core completeness only. Existing review state and caches are preserved.
 
-1. `update.enrich_queue` — o enriquecimento original, incluindo relações, créditos e perfis.
-2. `core_metadata.build` — MusicBrainz, Wikipédia, Wikidata, ListenBrainz e Qobuz autorizado.
-3. `extra_enrichment.build` — Discogs, TheAudioDB, Fanart.tv e Last.fm (apenas se habilitados e com chaves).
+Run `needle — revisão do catálogo` with batches=4 and restart_refresh=false. Previously attempted incomplete albums remain eligible after their 12-hour retry interval. Publish with the normal workflow after review. Do not delete the catalogue.
 
-A revisão fornece a mesma lista de IDs existentes às três etapas, sem importar novos álbuns nem mudar a agenda. Os limites de rede podem adiar tentativas de algumas etapas; estes casos ficam identificados para nova passagem. A publicação normal mantém as prioridades e orçamentos habituais de cada etapa. A revisão não executa pré-escutas, imagens de vinil nem deploy (processos diferentes da recolha de metadados).
-
-O circuito do MusicBrainz é partilhado entre o enriquecimento original e core dentro da execução. Um HTTP 503 não impede pedidos independentes. ListenBrainz e Wikimedia podem utilizar os IDs previamente associados; Fanart.tv e TheAudioDB usam IDs de artista confirmados. Sem ID de artista, não adivinhamos a identidade. Discogs pesquisa por título, artista e ano, independentemente do MusicBrainz. Qobuz continua a exigir autorização, chave e correspondência de edição. As credenciais nunca são escritas nos resultados.
-
-As caches existentes mantêm os mesmos caminhos e prefixos. O novo progresso usa a cache `needle-review-v1-`. A revisão guarda apenas `site/data/catalog.json` no repositório, para que os créditos do enriquecimento original sobrevivam; preserva os IDs, agenda, favoritos e avaliações. Os índices core e complementares são reconstruídos das caches no workflow de publicação. Os dados Discogs continuam sujeitos à regra anterior: não persistir os créditos na cache; são recolhidos novamente na publicação conforme as permissões e validade. Last.fm não é obrigatório.
-
-## Diagnóstico
-
-`Metadata pipeline batch:` por lote e `Metadata review health:` no final. O resumo distingue passagem pelas etapas (não equivale a sucesso), primeira passagem pendente, tentativas por fornecedor, falhas, fornecedores suspensos e fichas essenciais completas. Os registos com falhas ou incompletos voltam a ser elegíveis após 12 horas; não reiniciar a revisão repetidamente. Se não houver pedidos úteis, o workflow termina. Até 24 álbuns são selecionados por lote, não é uma garantia de 24 enriquecimentos completos. Depois da revisão, executar **needle — atualizar e publicar** para publicar as informações aproveitáveis.
-
-Testes: `python -m unittest test_core_metadata test_extra_enrichment test_catalog_refresh test_review_batches test_metadata_pipeline` a partir de `scripts/`. Respostas simuladas, incluindo MusicBrainz suspenso/503, execução das fontes independentes, recuperação de cache e igualdade das configurações dos dois workflows. Não foram executadas chamadas reais com as credenciais do utilizador, nem um deploy do repositório completo.
+Local validation: 29 unit/regression tests passed using the recovered incremental code and mocked provider responses. No live API or production catalogue verification. Run the added test from scripts with `python -m unittest test_identity_recovery`; it uses existing test fixtures.

@@ -171,7 +171,7 @@ def build(site,cache,budget,client=None,env=None,now=None,manual=None,target_ids
    if v:target.setdefault(id,{})[p]={**v,'provider':p,'expires_at':now+TTL[p]}
   except Exception as e:fail[p]+=1;print('Extra enrichment:',p,id,type(e).__name__,flush=True)
  def profiles(a):
-  combined={artist_id(x):x for x in (a.get('artist_profiles') or a.get('artist_fallback') or []) if artist_id(x)}
+  combined={artist_id(x):x for x in (a.get('artist_profiles') or [])+(a.get('artist_fallback') or []) if isinstance(x,dict) and artist_id(x)}
   for x in core.get(a['id'],{}).get('profiles',[]):
    if artist_id(x):combined[artist_id(x)]={**combined.get(artist_id(x),{}),**x}
   return list(combined.values())
