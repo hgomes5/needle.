@@ -3174,10 +3174,70 @@
     "color": "#687450",
     "cover": "https://coverartarchive.org/release-group/2b86bcf2-220b-44d3-9ba1-75e1983e0684/front-500",
     "metadata_source": "https://musicbrainz.org/release-group/2b86bcf2-220b-44d3-9ba1-75e1983e0684",
-    "comment": "«Headlights», de Alex G, integra a seleção Pitchfork · Best New Album.",
+    "comment": "«Headlights», de Alex G, integra a seleção Pitchfork · Best New Album. Uma oportunidade para explorar americana. Ouve a sequência completa antes de escolher uma faixa favorita.",
     "comment_auto": true,
-    "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "genre_source": "MusicBrainz · géneros do álbum"
+    "comment_mode": "Guia de escuta automático · baseado nos créditos e seleção editorial",
+    "genre_source": "MusicBrainz · géneros do álbum",
+    "enrichment_attempt": "2026-12-16",
+    "credit_links": [
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/master/3912172"
+      },
+      {
+        "label": "Discogs · edição / créditos",
+        "url": "https://www.discogs.com/release/34573912"
+      },
+      {
+        "label": "Bandcamp · edição / créditos",
+        "url": "https://sandy.bandcamp.com/album/headlights"
+      }
+    ],
+    "artist_profiles": [
+      {
+        "name": "Alex G",
+        "source": "https://musicbrainz.org/artist/7df4c4de-3181-4a69-bd36-9d663970cebb",
+        "area": "Havertown",
+        "type": "Artista individual",
+        "begin": "1993-02-03",
+        "genres": "indie rock, bedroom pop, indie folk, lo-fi",
+        "website": "https://www.sandyalexg.com/",
+        "twitter": "https://twitter.com/sandyalexg",
+        "facebook": "https://www.facebook.com/sandyalexg",
+        "instagram": "https://www.instagram.com/sandyalexg/",
+        "tiktok": "https://www.tiktok.com/@sandyalexg",
+        "wikidata": "https://www.wikidata.org/wiki/Q20709155",
+        "youtube": "https://www.youtube.com/channel/UCKFGhhRzkJOpCy8RLje_kdg",
+        "bio": "Alexander Giannascoli (3 de fevereiro de 1993), mais conhecido por seu nome artístico Alex G ou, anteriormente, (Sandy) Alex G, é um músico, produtor, cantor e compositor americano. Ele começou sua carreira com lançamentos feitos de forma independente em uma plataforma chamada Bandcamp, e começou a construir um público com a estreia do álbum DSU (2014), lançado pela Orchid Tapes e aclamado pela crítica. Posteriormente, ele assinou um contrato com a Lucky Number, que relançou seus lançamentos, Rules and Trick (2012). Em 2015, ele assinou com a Domino Recording Company e lançou seu sexto álbum, Beach Music.",
+        "bio_source": "https://pt.wikipedia.org/wiki/Alex_G",
+        "wiki": "https://pt.wikipedia.org/wiki/Alex_G",
+        "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores."
+      }
+    ],
+    "profile_v2": true,
+    "profile_v3": true,
+    "profile_v4": true,
+    "album_context": "Headlights is the tenth studio album by American musician Alex G, released on July 18, 2025 on RCA Records. Marking his major-label debut, the album was co-produced by Alex G and Unknown Mortal Orchestra bass guitarist Jacob Portrait, and was preceded by three singles, \"Afterlife\", \"June Guitar\", and \"Oranges\".",
+    "context_source": "https://en.wikipedia.org/wiki/Headlights_(Alex_G_album)",
+    "spotify": "https://open.spotify.com/album/6txHM80BKWlp4UdqLpWXRZ",
+    "audio_links": [
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/fr-fr/album/headlights-alex-g/cb1t0st1a6gpb"
+      },
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/us-en/album/headlights-alex-g/cb1t0st1a6gpb"
+      },
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://open.qobuz.com/album/cb1t0st1a6gpb"
+      }
+    ],
+    "tidal": "https://tidal.com/album/448228623",
+    "cd_source": "https://musicbrainz.org/release/0143d277-37ec-49ee-bf98-9ab0bdb6031f",
+    "release_formats": "CD, 12\" Vinyl, Digital Media",
+    "label": "RCA"
   },
   {
     "mbid": "f0d65e07-618b-4e52-adb1-481e734ac926",
@@ -9983,10 +10043,45 @@
     "color": "#687450",
     "cover": "https://coverartarchive.org/release-group/3122dd7c-570b-4f48-b07c-9dd7585080c6/front-500",
     "metadata_source": "https://musicbrainz.org/release-group/3122dd7c-570b-4f48-b07c-9dd7585080c6",
-    "comment": "«Mount Marci II», de Roc Marciano, integra a seleção Stereogum · Album of the Week.",
+    "comment": "«Mount Marci II», de Roc Marciano, integra a seleção Stereogum · Album of the Week. Começa por «Tarred & Feathered» e compara a sua abordagem com «Year to Spare»; ouve depois o disco na ordem original.",
     "comment_auto": true,
-    "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-16"
+    "comment_mode": "Guia de escuta automático · baseado nos créditos e seleção editorial",
+    "wikidata_genre_attempt": "2026-12-16",
+    "enrichment_attempt": "2026-12-16",
+    "artist_profiles": [
+      {
+        "name": "Roc Marciano",
+        "source": "https://musicbrainz.org/artist/9b14ef6d-119b-47b8-9d06-fc72901451e2",
+        "area": "New York",
+        "type": "Artista individual",
+        "begin": "1978-02-11",
+        "genres": "hip hop",
+        "twitter": "https://twitter.com/rocmarci",
+        "facebook": "https://www.facebook.com/MarcianoReloaded",
+        "instagram": "https://www.instagram.com/rocmarci/",
+        "wikidata": "https://www.wikidata.org/wiki/Q7353659",
+        "youtube": "https://www.youtube.com/channel/UCdPBATTQFkYuqlCtvteKtXw",
+        "bio": "Rahkeim Calief Meyer (born February 11, 1978), better known by his stage name Roc Marciano (), is an American rapper and record producer. He is known for his intricate internal rhymes and wordplay detailing mafioso and pimp themes over sample based production. He has been called the \"Godfather of the Underground\" for pioneering the resurgence of gritty, lyrical rap and use of drumless sample loops in the early 2010s with his highly influential debut album Marcberg (2010).\nMarciano has gone on to release 13 studio albums and a variety of mixtapes and EPs, most of which are almost entirely produced by Marciano himself with the notable exceptions of the DJ Muggs-produced Kaos (2018), the Alchemist-produced  The Elephant Man's Bones (2022) as well as The Skeleton Key (2024), and the  DJ Premier-produced The Coldest Profession (2025).",
+        "bio_source": "https://en.wikipedia.org/wiki/Roc_Marciano",
+        "soundcloud": "https://soundcloud.com/roc-marciano-1",
+        "wiki": "https://en.wikipedia.org/wiki/Roc_Marciano",
+        "bio_license": "Excerto da Wikipédia, CC BY-SA 4.0; consultar artigo e histórico de autores."
+      }
+    ],
+    "profile_v2": true,
+    "profile_v3": true,
+    "profile_v4": true,
+    "release_formats": "Digital Media",
+    "label": "Pimpire Records",
+    "track_count": 12,
+    "sample_tracks": [
+      "Tarred & Feathered",
+      "Year to Spare"
+    ],
+    "duration": "35 min 45 s",
+    "metadata_checked": "2026-12-16",
+    "spotify_checked": "2026-12-16",
+    "spotify_v3_checked": "2026-12-16"
   },
   {
     "mbid": "408a0912-a005-454b-a2a8-fb16fff5b195",
@@ -10176,10 +10271,48 @@
     "color": "#687450",
     "cover": "https://coverartarchive.org/release-group/2feec2bb-d6bd-466e-89e2-20a34b25e8d6/front-500",
     "metadata_source": "https://musicbrainz.org/release-group/2feec2bb-d6bd-466e-89e2-20a34b25e8d6",
-    "comment": "«Star’s Revenge II», de Star’s Revenge, integra a seleção Stereogum · Album of the Week.",
+    "comment": "«Star’s Revenge II», de Star’s Revenge, integra a seleção Stereogum · Album of the Week. Começa por «Clean» e compara a sua abordagem com «Something Missing»; ouve depois o disco na ordem original.",
     "comment_auto": true,
-    "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-16"
+    "comment_mode": "Guia de escuta automático · baseado nos créditos e seleção editorial",
+    "wikidata_genre_attempt": "2026-12-16",
+    "enrichment_attempt": "2026-12-16",
+    "artist_profiles": [
+      {
+        "name": "Star’s Revenge",
+        "source": "https://musicbrainz.org/artist/fc81d467-1a9f-4f6e-898b-60d17f7b581a",
+        "type": "Grupo",
+        "instagram": "https://www.instagram.com/starsrevengeband/",
+        "wikidata": "https://www.wikidata.org/wiki/Q138663558",
+        "bio": "American rock band",
+        "bio_source": "https://www.wikidata.org/wiki/Q138663558"
+      }
+    ],
+    "profile_v2": true,
+    "profile_v3": true,
+    "profile_v4": true,
+    "credit_links": [
+      {
+        "label": "Bandcamp · edição / créditos",
+        "url": "https://starsrevenge.bandcamp.com/album/stars-revenge-ii"
+      }
+    ],
+    "tidal": "https://tidal.com/album/572647850",
+    "audio_links": [
+      {
+        "label": "Qobuz · consultar edição",
+        "url": "https://www.qobuz.com/gb-en/album/stars-revenge-ii-stars-revenge/q6jbar7er0jy7"
+      }
+    ],
+    "release_formats": "Digital Media",
+    "track_count": 11,
+    "sample_tracks": [
+      "Clean",
+      "Something Missing"
+    ],
+    "duration": "32 min 31 s",
+    "metadata_checked": "2026-12-16",
+    "spotify_checked": "2026-12-16",
+    "spotify_v3_checked": "2026-12-16"
   },
   {
     "mbid": "a133c1a6-3d47-4aaa-aab6-63314e5fa048",
