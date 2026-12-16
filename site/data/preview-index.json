@@ -1201,5 +1201,57 @@
     "album": "MAGDALENE",
     "artist": "FKA twigs",
     "checked": "2026-12-16"
+  },
+  "5db2a448-b0a0-45d1-ab3b-d02a333bb754": {
+    "album": "Dedicated to Bobby Jameson",
+    "artist": "Ariel Pink",
+    "checked": "2026-12-16"
+  },
+  "5ee717bb-5c0a-40aa-af0d-29e0a0be2de1": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/25/36/8d2536a7-1cbd-91bb-c5ff-0c5b44b5cef3/mzaf_9598088116800541616.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/long-pond-lily/1794429092?i=1794429097&uo=4",
+    "title": "Long Pond Lily",
+    "album": "I’ll Be Waving as You Drive Away",
+    "artist": "Hayden Pedigo",
+    "checked": "2026-12-16"
+  },
+  "5f27805c-1491-4524-acf7-2293b0d79cf5": {
+    "album": "Plunge",
+    "artist": "Fever Ray",
+    "checked": "2026-12-16"
+  },
+  "5f4f9024-9a51-4835-868a-728ce3977f33": {
+    "album": "Burnover",
+    "artist": "Greg Freeman",
+    "checked": "2026-12-16"
+  },
+  "5ffb8574-d60c-4f72-88c0-36ffe1d39387": {
+    "album": "MUDBOY",
+    "artist": "Sheck Wes",
+    "checked": "2026-12-16"
+  },
+  "60db66ba-34f8-4a1d-b91a-67e85cfcb269": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/7a/11/1d7a1179-0a2d-7e26-7f5a-2f9d27516488/mzaf_3633580314978400895.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/real-house/1721534468?i=1721534474&uo=4",
+    "title": "Real House",
+    "album": "Bright Future",
+    "artist": "Adrianne Lenker",
+    "checked": "2026-12-16"
+  },
+  "6185f276-4eb1-4175-9de2-f617845b6ded": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ea/3a/7d/ea3a7d26-340d-c99c-e806-15e6af3ca401/mzaf_7525446615719338415.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/miami/1775766209?i=1775766213&uo=4",
+    "title": "Miami",
+    "album": "Reward",
+    "artist": "Cate Le Bon",
+    "checked": "2026-12-16"
+  },
+  "6232bcb9-4179-4216-b316-f1a922a10a22": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/e8/e6/9ee8e670-cbb9-6f79-2a4d-3d0a786eb946/mzaf_12419189284019616455.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/almighty-intro/1750095820?i=1750096053&uo=4",
+    "title": "Almighty (Intro)",
+    "album": "Almighty So 2",
+    "artist": "Chief Keef",
+    "checked": "2026-12-16"
   }
 }

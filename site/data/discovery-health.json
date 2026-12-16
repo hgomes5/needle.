@@ -56,7 +56,7 @@
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 75,
+  "pending_feed": 76,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -70,7 +70,7 @@
     "recent_feeds": 5
   },
   "http_failures": {
-    "musicbrainz.org": 3
+    "musicbrainz.org": 4
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,14 +80,13 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 5,
-    "query.wikidata.org": 1
+    "musicbrainz.org": 5
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1797431701
+    "at": 1797437256
   },
   "total": 505,
   "counts": {
