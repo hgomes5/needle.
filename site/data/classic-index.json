@@ -11508,6 +11508,7 @@
     "331a7ba1-fae2-4881-b434-554f46c13746",
     "34ef3688-9601-41ed-8ade-7fa557d42581",
     "362e059b-f4d8-4031-87d6-9118fdb5867f",
+    "36d20388-aa02-4569-8330-b45cf2d820a8",
     "38b46e05-894f-432a-97cb-a3a1219c14bd",
     "38d0e2a3-06a0-4c2e-ac5d-faf1b2d7e563",
     "39530af1-9537-463a-a5f7-0f2f8d72365b",
@@ -12007,7 +12008,8 @@
       "title": "fata morgana",
       "artist": "",
       "title_only": true,
-      "published": "2026-08-14"
+      "published": "2026-08-14",
+      "last_attempt": "2026-12-17"
     },
     "url:https://pitchfork.com/reviews/albums/phoebe-bridgers-lost-weekend": {
       "source": "Pitchfork · Best New Albums",
@@ -12168,15 +12170,6 @@
       "artist": "",
       "published": "2026-08-25",
       "last_attempt": "2026-12-16"
-    },
-    "url:https://stereogum.com/2508517/album-of-the-week-westside-cowboy-it-goes-on/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2508517/album-of-the-week-westside-cowboy-it-goes-on/reviews/album-of-the-week/",
-      "headline": "Westside Cowboy It Goes On",
-      "host": "stereogum.com",
-      "title": "Westside Cowboy It Goes On",
-      "artist": "",
-      "published": "2026-08-18"
     },
     "url:https://stereogum.com/2507540/album-of-the-week-lrain-fata-morgana/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
@@ -12613,16 +12606,6 @@
       "published": "2026-10-01",
       "last_attempt": "2026-12-16"
     },
-    "url:https://pitchfork.com/reviews/albums/lambchop-punching-the-clown": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/lambchop-punching-the-clown/",
-      "headline": "Punching the Clown",
-      "host": "pitchfork.com",
-      "title": "Punching the Clown",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-08-25"
-    },
     "url:https://stereogum.com/2509424/album-of-the-week-lily-seabird-lightspheres-on-their-way/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2509424/album-of-the-week-lily-seabird-lightspheres-on-their-way/reviews/album-of-the-week/",
@@ -12643,16 +12626,6 @@
       "title_only": true,
       "published": "2026-10-13",
       "last_attempt": "2026-12-16"
-    },
-    "url:https://pitchfork.com/reviews/albums/lex-walton-ultimate-love-forever": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/lex-walton-ultimate-love-forever/",
-      "headline": "Ultimate Love Forever",
-      "host": "pitchfork.com",
-      "title": "Ultimate Love Forever",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-09-03"
     },
     "url:https://stereogum.com/2510281/album-of-the-week-this-is-lorelei-the-singer-in-my-band/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",

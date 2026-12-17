@@ -237,7 +237,7 @@
   "01921d99-9d15-3fce-8734-46e58327cfb7": {
     "album": "It Takes a Nation of Millions to Hold Us Back",
     "artist": "Public Enemy",
-    "checked": "2026-12-16"
+    "checked": "2026-12-17"
   },
   "02926e8c-e861-4c8a-9060-0d5dd401d568": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/ae/af/bcaeaff4-2c3e-946c-3026-7ed387ef2e96/mzaf_7061221233639147864.plus.aac.p.m4a",
@@ -1360,5 +1360,62 @@
     "album": "Black Origami",
     "artist": "Jlin",
     "checked": "2026-12-16"
+  },
+  "d5bb1a21-115c-4b6a-aa86-5a5fea8f5836": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c1/6c/3e/c16c3e11-bbb6-149b-e31d-3dacb57e15d3/mzaf_14661594573479955435.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/%E5%BD%B1%E5%85%89%E6%A5%BD-eikouraku/6829827673?i=6829827677&uo=4",
+    "title": "影光楽 Eikouraku",
+    "album": "崩れた記録 Kuzureta Kiroku",
+    "artist": "Scotch Rolex",
+    "checked": "2026-12-17"
+  },
+  "6bbb582d-a671-4a16-8b2d-0f46eb344712": {
+    "album": "Every Bad",
+    "artist": "Porridge Radio",
+    "checked": "2026-12-17"
+  },
+  "6c0afe0a-904c-4072-a5c4-f068b719eaa0": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/83/ed/8c/83ed8c51-a825-14a9-123c-ca3157947336/mzaf_16441097411419711937.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/days-pt-1/6770565446?i=6770565447&uo=4",
+    "title": "Days pt. 1",
+    "album": "Goodness",
+    "artist": "feeo",
+    "checked": "2026-12-17"
+  },
+  "6c2b5cf7-8897-4cf2-be53-b9301932dd27": {
+    "album": "ULTRAPOP",
+    "artist": "The Armed",
+    "checked": "2026-12-17"
+  },
+  "6dad7139-7cd5-41bc-b7fc-6bf20fc1155a": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/a7/05/b9a70577-26cc-cd17-e7d8-41e3793a0ea6/mzaf_1831743641954188887.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/chismiten/1586464398?i=1586464402&uo=4",
+    "title": "Chismiten",
+    "album": "Afrique victime",
+    "artist": "Mdou Moctar",
+    "checked": "2026-12-17"
+  },
+  "6dcdf820-c5c5-4f30-97fb-f4eee66a74f4": {
+    "album": "No Home Record",
+    "artist": "Kim Gordon",
+    "checked": "2026-12-17"
+  },
+  "6ee668b0-8d9b-490b-bdf2-1c68cf197891": {
+    "album": "The Ooz",
+    "artist": "King Krule",
+    "checked": "2026-12-17"
+  },
+  "6f46d5e4-1e46-4480-b120-d04b37145f7f": {
+    "album": "Honey",
+    "artist": "Robyn",
+    "checked": "2026-12-17"
+  },
+  "6f6b2682-b458-4560-9fa9-73a6b6302e32": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/56/b6/27/56b6278d-5d6d-9872-d5ef-4e345afa6bfb/mzaf_457962300850627313.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/no-woman/1093890670?i=1093890751&uo=4",
+    "title": "No Woman",
+    "album": "Light Upon the Lake",
+    "artist": "Whitney",
+    "checked": "2026-12-17"
   }
 }
