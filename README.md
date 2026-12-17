@@ -1,14 +1,16 @@
-# needle. v0.6.1 — Interface e coleção
+# needle. v0.6.2 — Native Links & Sharing
 
-Atualização incremental para a v0.6.0. Extrair na raiz do repositório, substituir os ficheiros e executar o workflow habitual de atualização e publicação. Não requer alterações ao catálogo, secrets, Cloudflare ou workflows.
+Atualização incremental sobre a v0.6.1. Copiar os ficheiros para os caminhos correspondentes no repositório e executar o workflow habitual de atualização e publicação. Não substituir nem apagar o catálogo, as imagens, a configuração de sincronização ou os workflows.
 
-- Removido o texto introdutório da modal A minha coleção.
-- Todas as oito modais HTML usam a mesma regra de fecho por clique: o gesto tem de começar e acabar fora do retângulo real da modal. Os botões X e a tecla Escape continuam funcionais.
-- As 12 fotografias existentes, incluindo as miniaturas WebP da v0.5.3, são reutilizadas na coleção, recomendações e fichas. Para os restantes modelos mantêm-se os dois vetores genéricos.
-- Nova hierarquia: O meu próximo equipamento, Assinaturas sonoras e Propostas de equipamentos.
-- Carregamento de imagens com n. animado suavemente; após falha definitiva ou ausência de imagem, n. estático. Respeita a preferência por movimento reduzido. Abrange capas, fotografias de artistas e equipamentos, pré-visualização de partilha e a etiqueta da revelação. Sem alterações aos conteúdos gráficos existentes.
-- Fontes centrado dentro do footer.
-- Como disfrutar deste disco centrado verticalmente entre Partilhar e personal, mantendo o ícone e a tipografia.
-- Cache PWA v0.6.1. Os originais e miniaturas já existentes não são reenviados.
+## Alterações
+- Spotify e TIDAL: tentar abrir o álbum diretamente na app se existir ID; caso contrário, tentar a pesquisa nativa, com fallback HTTPS. Reconhece também URIs de álbum e formatos web válidos; preserva o comportamento de cliques modificados. O suporte de pesquisa depende das apps e o browser não consegue confirmar com fiabilidade a instalação ou a resolução do destino. Não foram testadas apps reais. A pesquisa TIDAL por URI é tentativa experimental; Android Chromium usa intents com fallback; restantes browsers usam o mecanismo temporal existente.
+- Partilha disponível em Hoje, Histórico e Favoritos para os álbuns já acessíveis. Apenas o álbum do dia revelado recebe a legenda «álbum do dia» no PNG e a referência ao dia no texto partilhado. Mantém o layout e a resolução 1080 × 1920. Se a capa original falhar, pode usar a miniatura local validada.
+- Pré-visualização da partilha centrada, com a mesma largura e altura da imagem.
+- Ícone de informação do glossário junto ao subtítulo «Assinaturas sonoras».
+- Versão da cache e URLs de recursos atualizadas para 0.6.2.
 
-Validação local: 13 testes unitários de Audiofilia e sincronização da coleção; testes Chromium em 1920×1080, 390×844, 320×640, incluindo cliques dentro/fora de todas as modais nativas, gesto iniciado dentro e terminado fora, fotografia ou vetor conforme modelo, ficha sobre coleção, centragem do footer e ligação, e estados de carregamento/erro/sucesso. As chamadas de rede são simuladas e a sincronização remota, o workflow publicado e a PWA instalada não foram testados. O teste de miniaturas compara os ficheiros originais e derivados. Nenhuma alteração ao motor de recomendações ou à camada de sincronização.
+## Testes locais
+- `node --test tests/test-native-links-062.cjs`: 9 testes passaram (URIs, intents, fallback, validação de hosts e sinais de foco/visibilidade simulados).
+- `python tests/test-share-062.py`: 1920×1080, 390×844, 320×640; partilha do dia/anterior via Histórico/Favoritos, legenda PNG e texto, dimensões, glossário.
+- `python tests/test-ui-061.py`: as mesmas três resoluções; regressão de modais, coleção, imagens, footer e alinhamento.
+- Testes Python requerem checkout completo (incluindo recursos existentes), Playwright e Chromium em `/usr/bin/chromium`. Rede simulada; sem validação do GitHub Pages publicado, PWA offline ou apps Spotify/TIDAL reais.

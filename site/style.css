@@ -332,3 +332,7 @@ footer .footer-links{justify-self:start;min-width:0}
 footer .sources-strip{justify-self:center;padding:0;line-height:1}
 footer .footer-version{justify-self:end;white-space:nowrap}
 @media(max-width:380px){footer{padding-inline:12px;gap:4px}footer .sources-strip button{padding-inline:5px}footer .footer-links button{font-size:11px}}
+
+/* Share canvas is 1080 x 1920: the preview must fit that exact aspect. */
+#share-preview{width:min(100%,26.4375dvh);aspect-ratio:9/16;min-height:0;margin:12px auto;display:grid;place-items:center}
+#share-preview img{width:100%;height:auto;max-width:100%;max-height:none;display:block}

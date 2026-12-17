@@ -14,3 +14,6 @@
 .album-layout .actions>.audio-link{padding:0;min-height:clamp(40px,6.1dvh,62px);align-items:center;justify-content:center;line-height:1.35}
 .album-layout .hero-info:has(.audio-link)>.personal{margin-top:0}
 .audio-proposals-title{font-size:16px;margin:0 0 8px}
+
+/* Keep the glossary beside its own subtitle. */
+.audio-signature-heading{display:flex;align-items:center;gap:8px;margin:0 0 8px}.audio-signature-heading .audio-proposals-title{margin:0}.audio-signature-heading .audio-glossary-button{padding:0 4px;line-height:1.2}
