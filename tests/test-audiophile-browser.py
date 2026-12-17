@@ -35,7 +35,7 @@ with sync_playwright() as pw:
         def check_photo(img,model):
             info=img.evaluate("""i=>({url:i.currentSrc,render:getComputedStyle(i).imageRendering,width:i.getBoundingClientRect().width,srcset:i.srcset})""")
             expected=512 if info['width']*dpr>256 else 256
-            assert info['url'].endswith(f'/{model}-{expected}.webp?v=0.5.3'),info
+            assert info['url'].endswith(f'/{model}-{expected}.webp?v=0.6.0'),info
             assert info['render']=='auto' and '256w' in info['srcset'] and '512w' in info['srcset'],info
         def check_title():
             p.wait_for_timeout(150)
@@ -51,7 +51,33 @@ with sync_playwright() as pw:
                 b.click();mi=p.locator('#audio-gear-head img');mi.evaluate('(i)=>i.decode()');check_photo(mi,model);check_square(mi);p.keyboard.press('Escape')
         assert len(seen)==12
         p.locator('[data-audio-signature="balanced"]').click();assert p.locator('#audio-gear-grid [data-audio-gear]').count()==4;p.locator('[data-audio-type="iem"]').click();assert p.locator('#audio-gear-grid [data-audio-gear]').count()==2;p.locator('#audio-gear-grid [data-audio-gear]').first.click();assert p.locator('#audio-gear-dialog').evaluate('(d)=>d.open');p.keyboard.press('Escape');assert not p.locator('#audio-gear-dialog').evaluate('(d)=>d.open')
-        p.evaluate('''([d,o])=>{personal=clean({revealed:{[d]:'lex'},albums:{jazz:{favorite:true,heard:true,rating:4}}});localStorage.setItem('needle.personal.v1',JSON.stringify(personal));location.hash='today'}''',[today,old]);p.locator('#audio-listen').wait_for();check_title();assert p.locator('#audio-listen svg').count()==1;assert p.locator('#audio-listen').inner_text()=='Como ouvir este disco';assert p.locator('#audio-listen').evaluate('(b)=>getComputedStyle(b).fontSize')=='14px';assert p.locator('#share-open').count()==1;assert p.locator('#share-open').bounding_box()['y'] < p.locator('#audio-listen').bounding_box()['y'];assert '3148' not in p.locator('#main').inner_text();assert '294 ouvintes' not in p.locator('#main').inner_text();p.locator('#audio-listen').click();p.locator('.audio-rec-grid').wait_for();assert expected_title in p.locator('#audio-rec-title').inner_text();assert p.locator('.audio-rec-grid [data-audio-gear]').count()==2;assert p.locator('.audio-rec-grid img').count()==2;[check_square(i) for i in p.locator('.audio-rec-grid img').all()];p.locator('#audio-back').click();p.locator('#audio-listen').wait_for();p.locator('[data-tab="history"]').click();p.locator('.list-item').filter(has_text='Kind of Blue').click();p.locator('#audio-listen').click();p.locator('.audio-rec-grid').wait_for();assert 'Kind of Blue' in p.locator('#audio-rec-title').inner_text();p.locator('#audio-back').click();p.locator('.album-title').wait_for();assert 'Kind of Blue' in p.locator('.album-title').inner_text();check_title();p.locator('[data-tab="audiofilia"]').click();p.locator('.audio-page').wait_for();assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1');assert not errors,errors
+        # Manage the real modal; the main page must never expose the unrevealed album.
+        assert p.locator('.audio-empty').count()==1
+        p.locator('#audio-collection-open').click()
+        search=p.locator('#audio-collection-search')
+        def add_model(query,id):
+            search.fill(query);p.locator(f'[data-add-gear="{id}"]').click()
+            assert p.locator(f'[data-owned-detail="{id}"]').count()==1
+        add_model('Truthear Zero RED','zero-red');add_model('FiiO JT1','jt1');add_model('Moondrop KATO','moondrop-kato')
+        assert 'Por caracterizar' in p.locator('#audio-owned-grid').inner_text()
+        search.fill('Truthear Zero RED');assert p.locator('[data-add-gear="zero-red"]').is_disabled()
+        p.locator('[data-remove-gear="moondrop-kato"]').click()
+        assert p.locator('[data-owned-detail="moondrop-kato"]').count()==0
+        p.locator('[data-owned-detail="jt1"]').click();assert p.locator('#audio-gear-dialog').evaluate('(d)=>d.open');p.keyboard.press('Escape')
+        assert p.locator('#audio-collection-dialog').evaluate('(d)=>d.open')
+        p.locator('#close-audio-collection').click()
+        assert p.evaluate("JSON.parse(localStorage.getItem('needle.personal.v1')).collection['zero-red']")
+        assert expected_title not in p.locator('#main').inner_text()
+        p.locator('.audio-glossary-button').click();assert p.locator('.audio-glossary').is_visible()
+        p.locator('#sync-open').click()
+        p.locator('#import').set_input_files({'name':'test-backup.json','mimeType':'application/json','buffer':b'{"collection":{"hexa":true,"jt1":false}}'})
+        p.wait_for_function("JSON.parse(localStorage.getItem('needle.personal.v1')).collection.hexa===true")
+        assert p.evaluate("JSON.parse(localStorage.getItem('needle.personal.v1')).collection.jt1===false")
+        # Preserve the headphone for the existing navigation test.
+        p.evaluate("personal.collection.jt1=true;save()")
+        p.keyboard.press('Escape')
+
+        p.evaluate('''([d,o])=>{personal=clean({revealed:{[d]:'lex'},albums:{jazz:{favorite:true,heard:true,rating:4}},collection:personal.collection});localStorage.setItem('needle.personal.v1',JSON.stringify(personal));location.hash='today'}''',[today,old]);p.locator('#audio-listen').wait_for();check_title();assert p.locator('#audio-listen svg').count()==1;assert p.locator('#audio-listen').inner_text()=='Como ouvir este disco';assert p.locator('#audio-listen').evaluate('(b)=>getComputedStyle(b).fontSize')=='14px';assert p.locator('#share-open').count()==1;assert p.locator('#share-open').bounding_box()['y'] < p.locator('#audio-listen').bounding_box()['y'];assert '3148' not in p.locator('#main').inner_text();assert '294 ouvintes' not in p.locator('#main').inner_text();p.locator('#audio-listen').click();p.locator('.audio-rec-grid').wait_for();assert expected_title in p.locator('#audio-rec-title').inner_text();assert p.locator('.audio-rec-grid [data-audio-gear]').count()==2;assert p.locator('.audio-rec-grid .audio-vector').count()==2;assert p.locator('.audio-rec-grid img').count()==0;p.locator('#audio-back').click();p.locator('#audio-listen').wait_for();p.locator('[data-tab="history"]').click();p.locator('.list-item').filter(has_text='Kind of Blue').click();p.locator('#audio-listen').click();p.locator('.audio-rec-grid').wait_for();assert 'Kind of Blue' in p.locator('#audio-rec-title').inner_text();p.locator('#audio-back').click();p.locator('.album-title').wait_for();assert 'Kind of Blue' in p.locator('.album-title').inner_text();check_title();p.locator('[data-tab="audiofilia"]').click();p.locator('.audio-page').wait_for();assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1');assert not errors,errors
         print(f'PASS {w}x{h} DPR {dpr}: no leak, filters, modal, today/history/back, share position, no counts, square cover, title hierarchy, no horizontal overflow',flush=True)
         if w==1920:p.screenshot(path='/tmp/needle-audio-desktop.png',full_page=True)
         if w==390:p.screenshot(path='/tmp/needle-audio-mobile.png',full_page=True)

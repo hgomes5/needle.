@@ -13,8 +13,8 @@ for model in models:
         assert ImageChops.difference(thumb.convert('RGB'),target).getbbox() is None,path
 print('PASS: 24 square WebP thumbnails match Lanczos reference pixel-for-pixel')
 sw=(site/'sw.js').read_text()
-assert "needle-v0.5.3" in sw
+assert "needle-v0.6.0" in sw
 for model in models:
     for size in (256,512):
-        assert f"'./audio-gear/{model}-{size}.webp?v=0.5.3'" in sw
+        assert f"'./audio-gear/{model}-{size}.webp?v=0.6.0'" in sw
 print('PASS: all 24 assets present in versioned PWA pre-cache manifest')

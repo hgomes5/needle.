@@ -1,0 +1,6 @@
+const test=require('node:test'),assert=require('node:assert/strict'),C=require('../site/sync-core');
+test('old backups remain unchanged; invalid keys and values discarded',()=>{assert.equal(C.clean({}).collection,undefined);assert.deepEqual(C.clean({collection:JSON.parse('{"hexa":true,"jt1":false,"__proto__":true,"a/b":true,"wrong":1}')}).collection,{hexa:true,jt1:false})});
+test('independent edits combine and removals are kept',()=>{const b={collection:{hexa:true,jt1:true}},r={collection:{hexa:true,jt1:false,'zero-red':true}},l={collection:{hexa:false,jt1:true,k361:true}};assert.deepEqual(C.merge(r,b,l).collection,{hexa:false,jt1:false,'zero-red':true,k361:true})});
+test('join preserves remote removals and adds local models',()=>{assert.deepEqual(C.join({collection:{hexa:false}},{collection:{hexa:true,jt1:true}}).collection,{hexa:false,jt1:true})});
+test('old snapshot without collection recovers known base',()=>{assert.deepEqual(C.merge({}, {collection:{hexa:true,jt1:false}}, {collection:{hexa:true,jt1:false,k361:true}}).collection,{hexa:true,jt1:false,k361:true})});
+test('encrypted roundtrip',async()=>{const k=C.random(),x={collection:{hexa:true,jt1:false}};assert.deepEqual(await C.decrypt(k,await C.encrypt(k,x)),C.clean(x))});
