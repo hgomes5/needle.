@@ -312,3 +312,23 @@ html.vinyl-recall-active{overflow:hidden;overscroll-behavior:none}
 .album-layout .hero-info .album-title{display:block;width:100%;max-width:100%;font-size:clamp(38px,10.5vw,68px)}
 @media(min-width:768px){.album-layout .hero-info .album-title{font-size:clamp(40px,6.1vw,84px)}}
 @media(min-width:1000px){.album-layout .hero-info .album-title{font-size:clamp(40px,min(6.2vw,8.5dvh),88px)}}
+
+/* v0.6.1 — consistent image loading and footer layout */
+.needle-image-slot{position:relative;isolation:isolate;container-type:inline-size}
+.needle-image-slot:not([data-image-state="ready"])::before{content:'n.';position:absolute;inset:0;display:grid;place-content:center;color:var(--muted);font-size:clamp(16px,24cqw,76px);font-weight:800;letter-spacing:-.095em;line-height:1;pointer-events:none;z-index:1;opacity:.65}
+.needle-image-slot[data-image-state="loading"]::before,.reveal-label:has(img[hidden]):not(.no-art) .reveal-label-fallback{animation:needle-image-shimmer 1.8s ease-in-out infinite}
+.needle-image-slot:not([data-image-state="ready"]) img{visibility:hidden}
+@keyframes needle-image-shimmer{0%,100%{opacity:.34}50%{opacity:.9}}
+.artist-photo-image{min-height:130px;border-radius:12px;background:#ffffff09;overflow:hidden;display:grid;place-items:center}
+.artist-photo-image:not([data-image-state="ready"]){height:180px}
+.artist-photo-image[data-image-state="ready"]{min-height:0;background:transparent}
+.artist-photo-image img{display:block}
+.artist-photo figcaption:empty{display:none}
+.share-preview.needle-image-slot[aria-busy="true"]::before{content:'n.';padding:0;font-size:clamp(16px,24cqw,76px)}
+.is-docking .reveal-label.no-art .reveal-label-fallback{font-weight:800;letter-spacing:-.1em;font-size:clamp(17px,5dvh,47px)}
+@media(prefers-reduced-motion:reduce){.needle-image-slot[data-image-state="loading"]::before,.reveal-label:has(img[hidden]) .reveal-label-fallback{animation:none}}
+footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;flex-wrap:initial}
+footer .footer-links{justify-self:start;min-width:0}
+footer .sources-strip{justify-self:center;padding:0;line-height:1}
+footer .footer-version{justify-self:end;white-space:nowrap}
+@media(max-width:380px){footer{padding-inline:12px;gap:4px}footer .sources-strip button{padding-inline:5px}footer .footer-links button{font-size:11px}}
