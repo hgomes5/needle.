@@ -11622,6 +11622,7 @@
     "6f6b2682-b458-4560-9fa9-73a6b6302e32",
     "6fb334a7-c230-4cab-8b64-92e21c2a284e",
     "6ff1710b-20ac-4923-983c-fce06c3dabce",
+    "706578f8-fb48-47f2-806d-a047dc408332",
     "70a7a8bb-73b7-456d-828f-7bf3d162802b",
     "71376977-e4e5-487d-9c1d-2cb6b5f95a7d",
     "722e378e-a922-436a-b3ad-2419b27f971b",
@@ -11670,6 +11671,7 @@
     "8a3eeb03-79a7-4624-8f84-ef8b1efa1092",
     "8a7706e4-ef89-4a74-8ef6-80e55a1c39b5",
     "8b47a40d-5eea-494a-a226-7433efa790f3",
+    "8ba1896b-8940-4891-a3a4-0818df5746f2",
     "8c0b866c-0a74-4dba-9de0-a6d15a90da47",
     "8dfa6a22-8718-4cc8-b4e1-d9085bd61f9f",
     "8f15d44a-5ee7-442e-ab53-e99b6d45adb3",
@@ -11773,6 +11775,7 @@
     "bb525db3-81e4-4c05-b529-23fa05f35c12",
     "bbce0087-d386-4246-a51d-dbcdfdbe8fb2",
     "bc8868e9-dda3-477d-ab89-b62d82cd7ea7",
+    "bcfaf0af-fb12-4449-8d89-4938d78a3cdb",
     "bd166f52-cc11-4554-8045-ada94e6b2911",
     "bdb2b277-e53e-4e47-9f9a-d3b09a36d49d",
     "be0be4fa-52d4-4cb8-b22e-6acbe0b60990",
@@ -12011,26 +12014,6 @@
       "published": "2026-08-14",
       "last_attempt": "2026-12-17"
     },
-    "url:https://pitchfork.com/reviews/albums/phoebe-bridgers-lost-weekend": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/phoebe-bridgers-lost-weekend/",
-      "headline": "Lost Weekend",
-      "host": "pitchfork.com",
-      "title": "Lost Weekend",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-08-13"
-    },
-    "url:https://pitchfork.com/reviews/albums/nino-paid-somewhere-over-the-rainbow": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/nino-paid-somewhere-over-the-rainbow/",
-      "headline": "Somewhere Over the Rainbow",
-      "host": "pitchfork.com",
-      "title": "Somewhere Over the Rainbow",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-08-12"
-    },
     "url:https://pitchfork.com/reviews/albums/picture-uuuuuuuu": {
       "source": "Pitchfork · Best New Albums",
       "source_url": "https://pitchfork.com/reviews/albums/picture-uuuuuuuu/",
@@ -12039,7 +12022,8 @@
       "title": "Uuuuuuuu",
       "artist": "",
       "title_only": true,
-      "published": "2026-07-27"
+      "published": "2026-07-27",
+      "last_attempt": "2026-12-17"
     },
     "url:https://pitchfork.com/reviews/albums/charli-xcx-music-fashion-film": {
       "source": "Pitchfork · Best New Albums",
@@ -12178,25 +12162,8 @@
       "host": "stereogum.com",
       "title": "L’Rain fata morgana",
       "artist": "",
-      "published": "2026-08-11"
-    },
-    "url:https://stereogum.com/2506867/album-of-the-week-ceremony-tell-me-your-dream/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2506867/album-of-the-week-ceremony-tell-me-your-dream/reviews/album-of-the-week/",
-      "headline": "Ceremony Tell Me Your Dream",
-      "host": "stereogum.com",
-      "title": "Ceremony Tell Me Your Dream",
-      "artist": "",
-      "published": "2026-08-04"
-    },
-    "url:https://stereogum.com/2506443/album-of-the-week-mallory-hawk-chinook/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2506443/album-of-the-week-mallory-hawk-chinook/reviews/album-of-the-week/",
-      "headline": "Mallory Hawk Chinook",
-      "host": "stereogum.com",
-      "title": "Mallory Hawk Chinook",
-      "artist": "",
-      "published": "2026-07-28"
+      "published": "2026-08-11",
+      "last_attempt": "2026-12-17"
     },
     "url:https://stereogum.com/2505329/album-of-the-week-nick-hakim-i-can-see/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
