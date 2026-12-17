@@ -12663,6 +12663,17 @@
       "artist": "",
       "published": "2026-08-18",
       "last_attempt": "2026-12-17"
+    },
+    "url:https://pitchfork.com/reviews/albums/lambchop-punching-the-clown": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/lambchop-punching-the-clown/",
+      "headline": "Punching the Clown",
+      "host": "pitchfork.com",
+      "title": "Punching the Clown",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-08-25",
+      "last_attempt": "2026-12-17"
     }
   },
   "rejected": {
