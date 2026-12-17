@@ -306,3 +306,9 @@ html.vinyl-recall-active{overflow:hidden;overscroll-behavior:none}
  .top nav{grid-column:1/-1;grid-row:2;justify-self:stretch;width:100%;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:center;padding-inline:0;flex-wrap:nowrap}
  .top nav button{width:100%;min-width:0;padding:12px 2px;white-space:nowrap;text-align:center}
 }
+
+/* v0.5.2 — album title hierarchy; all metadata styles remain unchanged. */
+.album-layout .hero-info{min-width:0;width:100%}
+.album-layout .hero-info .album-title{display:block;width:100%;max-width:100%;font-size:clamp(38px,10.5vw,68px)}
+@media(min-width:768px){.album-layout .hero-info .album-title{font-size:clamp(40px,6.1vw,84px)}}
+@media(min-width:1000px){.album-layout .hero-info .album-title{font-size:clamp(40px,min(6.2vw,8.5dvh),88px)}}

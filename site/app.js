@@ -103,7 +103,16 @@ function spotifyAlbum(a){try{const u=new URL(coreInfo(a).links?.spotify||a.spoti
 function spotifyLink(a){const direct=spotifyAlbum(a);return {url:direct||'https://open.spotify.com/search/'+encodeURIComponent(a.artist+' '+a.title),label:'Ouvir no Spotify'}}
 // Fit the actual content, not a guessed album length. Keep one-line titles on all screens.
 let fitFrame=0,dailyReveal=null;
-function fitTitle(){const title=main.querySelector('.album-title');if(!title)return;const text=title.firstElementChild;title.style.fontSize='';const max=parseFloat(getComputedStyle(title).fontSize);const available=title.clientWidth;if(!available||!max)return;const fits=()=>text.getBoundingClientRect().width<=title.getBoundingClientRect().width+.05;if(fits())return;let low=1,high=max;for(let i=0;i<16;i++){const mid=(low+high)/2;title.style.fontSize=mid+'px';if(fits())low=mid;else high=mid}title.style.fontSize=Math.max(1,low-.1)+'px'}
+function fitTitle(){
+ const title=main.querySelector('.album-title'),text=title?.firstElementChild,artist=main.querySelector('.hero-info .artist-name');if(!title||!text)return;
+ title.style.fontSize='';if(artist)artist.style.fontSize='';
+ const max=parseFloat(getComputedStyle(title).fontSize),available=title.getBoundingClientRect().width;if(!available||!max)return;
+ // Measure the rendered line in the same coordinate system as its container (including zoom).
+ const fits=()=>text.getBoundingClientRect().width<=title.getBoundingClientRect().width+.05;
+ if(!fits()){let low=1,high=max;for(let i=0;i<18;i++){const mid=(low+high)/2;title.style.fontSize=mid+'px';if(fits())low=mid;else high=mid}title.style.fontSize=Math.max(1,low-.04)+'px';}
+ // Preserve the signature font and its variant; only reduce its actual size.
+ if(artist){const original=parseFloat(getComputedStyle(artist).fontSize),fitted=parseFloat(getComputedStyle(title).fontSize);if(original&&fitted)artist.style.fontSize=Math.min(original*.90,fitted*.80)+'px';}
+}
 function alignHeroCover(){const hero=main.querySelector('.album-layout .hero'),info=hero?.querySelector('.hero-info'),controls=info?.querySelector('.personal-controls');if(!hero||!info||!controls)return;hero.style.removeProperty('--aligned-cover');hero.style.removeProperty('--aligned-art');if(!matchMedia('(min-width:1000px)').matches)return;const gap=parseFloat(getComputedStyle(hero).columnGap)||0,available=hero.clientWidth-gap,max=Math.max(0,available-330);if(max<180)return;const target=()=>{const t=info.querySelector('.eyebrow');const scale=hero.getBoundingClientRect().width/hero.offsetWidth||1;return (controls.getBoundingClientRect().bottom-(t||info).getBoundingClientRect().top)/scale};let w=Math.min(max,Math.max(180,target()));for(let i=0;i<8;i++){hero.style.setProperty('--aligned-cover',w+'px');fitTitle();const h=target();if(Math.abs(h-w)<1)break;const next=Math.min(max,Math.max(180,h));if(Math.abs(next-w)<.5)break;w=next;}hero.style.setProperty('--aligned-cover',w+'px');fitTitle();const h=target();hero.style.setProperty('--aligned-art',Math.max(1,Math.min(w,h))+'px');}
 function finalCoverAlignment(){const hero=main.querySelector('.album-layout .hero'),cover=hero?.querySelector('.hero-cover'),top=hero?.querySelector('.hero-info .eyebrow'),bottom=hero?.querySelector('.personal-controls');if(!hero||!cover||!top||!bottom)return;const scale=hero.getBoundingClientRect().width/hero.offsetWidth||1,w=parseFloat(hero.style.getPropertyValue('--aligned-cover'));if(!w)return;const h=(bottom.getBoundingClientRect().bottom-top.getBoundingClientRect().top)/scale;hero.style.setProperty('--aligned-art',Math.max(1,Math.min(w,h))+'px');}
 function fitAlbum(){
@@ -114,7 +123,7 @@ function fitAlbum(){
  // Measure actual content, not a fixed album template. Never hide technical facts.
  function attempt(){layout.style.removeProperty('--album-zoom');alignHeroCover();const natural=layout.getBoundingClientRect().height;if(natural<=0)return true;
  let scale=Math.min(1,Math.max(.82,(available-4)/natural));layout.style.setProperty('--album-zoom',String(scale));
- for(let i=0;i<5;i++){const height=layout.getBoundingClientRect().height;if(height<=available-1||scale<=.82)break;scale=Math.max(.82,scale*(available-4)/height);layout.style.setProperty('--album-zoom',String(scale));}
+ fitTitle();for(let i=0;i<5;i++){const height=layout.getBoundingClientRect().height;if(height<=available-1||scale<=.82)break;scale=Math.max(.82,scale*(available-4)/height);layout.style.setProperty('--album-zoom',String(scale));fitTitle();}
  finalCoverAlignment();return layout.getBoundingClientRect().height<=available+1;}
  if(attempt())return;main.classList.add('album-compact-description');if(attempt())return;main.classList.add('album-overflow');
 }

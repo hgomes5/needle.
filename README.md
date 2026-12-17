@@ -1,31 +1,11 @@
-# needle. v0.5.1 — Audiofilia / fotografias
+# needle. v0.5.2 — Ajustes visuais
 
-Atualização incremental para a v0.5.0. Copiar o conteúdo do ZIP para a raiz do repositório, mantendo os restantes ficheiros. Executar o workflow habitual de atualização e publicação. Não executar a revisão do catálogo.
+Atualização incremental sobre a v0.5.1. Extrair na raiz do repositório, mantendo os outros ficheiros (incluindo os 12 WebP em `site/audio-gear/`). Executar o workflow habitual de atualização e publicação.
 
-- 12 fotografias WebP fornecidas pelo utilizador, copiadas sem alteração nem recompressão, uma por modelo, em `site/audio-gear/`.
-- Fotografias nos cartões de recomendações, no catálogo de Audiofilia e nas fichas individuais. Enquadramento integral sem recorte (`object-fit: contain`).
-- «Como ouvir este disco»: ícone de headphones em vez da seta, texto de 14 px (antes 12 px), mesma posição abaixo de Partilhar.
-- Removida a frase «Curvas ilustrativas, relativas a uma referência neutra. Não são medições dos equipamentos.»; as curvas continuam a ser genéricas, não medições.
-- Cache PWA versionada: imagens locais incluídas no precache, sem alterar a cache das capas dos discos.
-- Sem alterações ao motor de recomendações, dados pessoais, sincronização, APIs, catálogo, workflows ou links nativos.
+- Audiofilia: os contentores das fotografias mantêm proporção 1:1 e as imagens preenchem todo o interior (`object-fit: cover`), sem deformar. As fotografias originais não são modificadas; as extremidades podem ser recortadas na apresentação. Enquadramento vertical afinado para ATH-R30x e SHP9500.
+- Ficha do álbum: título a utilizar a largura disponível de `.hero-info`, com limite tipográfico superior e nova medição após a escala desktop. A assinatura do artista mantém a fonte e o estilo, com tamanho até 80% do título efetivamente apresentado. O título continua numa linha; títulos muito longos em ecrãs estreitos reduzem o tamanho para caber.
+- Metadata: conteúdo, estilos, cores e tamanho original mantidos. Nenhuma alteração ao motor de recomendações, recolha, catálogo, sincronização ou links nativos. Cache da PWA versionada para 0.5.2. Não é necessário alterar workflows ou secrets.
 
-## Correspondência das imagens
+## Validação local
 
-| Modelo | Ficheiro |
-|---|---|
-| Truthear HEXA | hexa.webp |
-| LETSHUOER D02 | d02.webp |
-| SIMGOT EW300 | ew300.webp |
-| Truthear ZERO: RED | zero-red.webp |
-| SIMGOT EA500 LM | ea500lm.webp |
-| Kefine Delci | delci.webp |
-| Philips SHP9500 | shp9500.webp |
-| Audio-Technica ATH-R30x | r30x.webp |
-| AKG K361 | k361.webp |
-| FiiO JT1 | jt1.webp |
-| Audio-Technica ATH-M40x | m40x.webp |
-| Samson SR850 | sr850.webp |
-
-## Validação
-
-Testes em cópia local reconstruída dos pacotes anteriores, com catálogo simulado e imagens reais do pacote: 11 testes Node e quatro dimensões Chromium (1920×1080, 1366×768, 390×844, 320×640). O site publicado não foi alterado. O precache depende da instalação bem-sucedida do service worker após publicação.
+Cinco testes Node do motor de recomendações passaram. O teste de navegador Chromium passou com dois cenários (Lex Walton e Public Enemy), em quatro resoluções (1920×1080, 1366×768, 390×844, 320×640), incluindo 12 fotografias, fichas, recomendações, título numa linha, hierarquia tipográfica e metadata a 14px. Usou-se uma cópia reconstruída dos pacotes anteriores, dados simulados e fontes locais do sistema (sem carregamento das fontes externas). A publicação e o funcionamento da cache no site real não foram testados.
