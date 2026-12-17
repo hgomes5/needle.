@@ -12173,7 +12173,8 @@
       "host": "stereogum.com",
       "title": "Nick Hakim I Can See",
       "artist": "",
-      "published": "2026-07-21"
+      "published": "2026-07-21",
+      "last_attempt": "2026-12-17"
     },
     "url:https://stereogum.com/2504902/album-of-the-week-quicksand-bring-on-the-psychics/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
@@ -12625,24 +12626,6 @@
       "artist": "",
       "published": "2026-10-27",
       "last_attempt": "2026-12-17"
-    },
-    "url:https://stereogum.com/2506867/album-of-the-week-ceremony-tell-me-your-dream/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2506867/album-of-the-week-ceremony-tell-me-your-dream/reviews/album-of-the-week/",
-      "headline": "Ceremony Tell Me Your Dream",
-      "host": "stereogum.com",
-      "title": "Ceremony Tell Me Your Dream",
-      "artist": "",
-      "published": "2026-08-04"
-    },
-    "url:https://stereogum.com/2506443/album-of-the-week-mallory-hawk-chinook/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2506443/album-of-the-week-mallory-hawk-chinook/reviews/album-of-the-week/",
-      "headline": "Mallory Hawk Chinook",
-      "host": "stereogum.com",
-      "title": "Mallory Hawk Chinook",
-      "artist": "",
-      "published": "2026-07-28"
     },
     "url:https://pitchfork.com/reviews/albums/phoebe-bridgers-lost-weekend": {
       "source": "Pitchfork · Best New Albums",

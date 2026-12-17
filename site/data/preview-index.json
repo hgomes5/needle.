@@ -1840,5 +1840,62 @@
     "album": "I Tried to Tell You",
     "artist": "KP Skywalka",
     "checked": "2026-12-17"
+  },
+  "99599db8-0e36-4a93-b0e8-350e9d7502a9": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e8/f7/23/e8f723d9-c713-2032-178d-93d696cd4a49/mzaf_17386457819436357021.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/you-want-it-darker/1154297137?i=1154297433&uo=4",
+    "title": "You Want It Darker",
+    "album": "You Want It Darker",
+    "artist": "Leonard Cohen",
+    "checked": "2026-12-17"
+  },
+  "99fc75a4-3ff2-4248-9ae2-65d7026c7296": {
+    "album": "Ghosteen",
+    "artist": "Nick Cave and the Bad Seeds",
+    "checked": "2026-12-17"
+  },
+  "9a587528-a4f6-4365-8ef2-65a000e8bba2": {
+    "album": "Sinner",
+    "artist": "Moodymann",
+    "checked": "2026-12-17"
+  },
+  "9ba97882-489e-41c1-a0b4-a7c7749716e7": {
+    "album": "Some Rap Songs",
+    "artist": "Earl Sweatshirt",
+    "checked": "2026-12-17"
+  },
+  "9c1b8072-eb1d-33d2-af8c-984d46e40902": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/70/8e/ec/708eec4c-079e-fac8-5210-28257ce306b1/mzaf_1200789325963087621.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/tangled-up-in-blue/158320766?i=158320843&uo=4",
+    "title": "Tangled Up In Blue",
+    "album": "Blood on the Tracks",
+    "artist": "Bob Dylan",
+    "checked": "2026-12-17"
+  },
+  "9ce4d1c9-31d4-410b-98cf-207b85086e89": {
+    "album": "Sirens",
+    "artist": "Nicolas Jaar",
+    "checked": "2026-12-17"
+  },
+  "9dde8e62-7159-415f-9a54-74f170e2a4aa": {
+    "album": "Process",
+    "artist": "Sampha",
+    "checked": "2026-12-17"
+  },
+  "9e6a1d70-2b15-44f2-bb95-01b92a4e3e57": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/c3/75/4f/c3754f2f-197b-a3f7-3579-e8fea37af787/mzaf_8775028688983797578.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/in-my-room/1450001113?i=1450001114&uo=4",
+    "title": "In My Room",
+    "album": "Agora",
+    "artist": "Fennesz",
+    "checked": "2026-12-17"
+  },
+  "a08e02b3-f076-42c2-9a6a-374e15eda4fe": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/15/a2/9115a2bb-6966-815f-2c79-bf0d9e203196/mzaf_8037952327424104930.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/up-all-night/1242366660?i=1242366666&uo=4",
+    "title": "Up All Night",
+    "album": "A Deeper Understanding",
+    "artist": "The War on Drugs",
+    "checked": "2026-12-17"
   }
 }
