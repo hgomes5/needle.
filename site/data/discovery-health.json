@@ -27,7 +27,7 @@
     {
       "source": "Bandcamp Daily · Album of the Day",
       "status": "ok",
-      "candidates": 13,
+      "candidates": 12,
       "entries": 39,
       "unparsed": 0,
       "filtered": 0
@@ -86,7 +86,7 @@
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1797518768
+    "at": 1797536926
   },
   "total": 507,
   "counts": {
