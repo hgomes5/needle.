@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "added_seed": 0,
-  "added_online": 2,
+  "added_online": 0,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -41,11 +41,6 @@
       "filtered": 20
     },
     {
-      "source": "Stereogum · Album of the Week",
-      "status": "unmatched",
-      "headline": "L’Rain fata morgana"
-    },
-    {
       "source": "Pitchfork · Best New Albums",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
@@ -57,9 +52,7 @@
     }
   ],
   "reclassified": 0,
-  "added_online_by_kind": {
-    "recent": 2
-  },
+  "added_online_by_kind": {},
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
@@ -74,7 +67,7 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 14
+    "recent_feeds": 13
   },
   "http_failures": {
     "musicbrainz.org": 5
@@ -87,14 +80,13 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 14,
-    "query.wikidata.org": 1
+    "musicbrainz.org": 13
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1797501844
+    "at": 1797505718
   },
   "total": 507,
   "counts": {
@@ -333,6 +325,8 @@
     "recent": 500
   },
   "warnings": [
-    "Low recent-album reserve (<42; about 60 days at 70%)."
+    "No online albums added this run (see source diagnostics).",
+    "Low recent-album reserve (<42; about 60 days at 70%).",
+    "No new recent albums collected this run."
   ]
 }
