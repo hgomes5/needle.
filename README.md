@@ -1,11 +1,11 @@
-# needle. v0.5.2 — Ajustes visuais
+# needle. v0.5.3 — Miniaturas Audiofilia
 
-Atualização incremental sobre a v0.5.1. Extrair na raiz do repositório, mantendo os outros ficheiros (incluindo os 12 WebP em `site/audio-gear/`). Executar o workflow habitual de atualização e publicação.
+Atualização incremental sobre a v0.5.2. Extrair na raiz do repositório, mantendo os restantes ficheiros. Executar o workflow habitual de atualização e publicação.
 
-- Audiofilia: os contentores das fotografias mantêm proporção 1:1 e as imagens preenchem todo o interior (`object-fit: cover`), sem deformar. As fotografias originais não são modificadas; as extremidades podem ser recortadas na apresentação. Enquadramento vertical afinado para ATH-R30x e SHP9500.
-- Ficha do álbum: título a utilizar a largura disponível de `.hero-info`, com limite tipográfico superior e nova medição após a escala desktop. A assinatura do artista mantém a fonte e o estilo, com tamanho até 80% do título efetivamente apresentado. O título continua numa linha; títulos muito longos em ecrãs estreitos reduzem o tamanho para caber.
-- Metadata: conteúdo, estilos, cores e tamanho original mantidos. Nenhuma alteração ao motor de recomendações, recolha, catálogo, sincronização ou links nativos. Cache da PWA versionada para 0.5.2. Não é necessário alterar workflows ou secrets.
+- 24 miniaturas quadradas (256 e 512 px), obtidas diretamente das 12 fotografias originais através de Lanczos e guardadas em WebP sem perdas. As fotografias originais permanecem intactas no repositório.
+- `srcset` e `sizes` permitem ao navegador escolher a resolução adequada à densidade do ecrã, nos cartões, recomendações e modais. `image-rendering: auto` explicita a suavização normal. Mantém-se o recorte da v0.5.2, sem deformação, incluindo o enquadramento vertical a 30% nos ATH-R30x e SHP9500.
+- Cache PWA v0.5.3 com as 24 miniaturas. Não alterar workflows, secrets, motor de recomendações, recolha, catálogo ou metadata.
 
-## Validação local
+## Validação
 
-Cinco testes Node do motor de recomendações passaram. O teste de navegador Chromium passou com dois cenários (Lex Walton e Public Enemy), em quatro resoluções (1920×1080, 1366×768, 390×844, 320×640), incluindo 12 fotografias, fichas, recomendações, título numa linha, hierarquia tipográfica e metadata a 14px. Usou-se uma cópia reconstruída dos pacotes anteriores, dados simulados e fontes locais do sistema (sem carregamento das fontes externas). A publicação e o funcionamento da cache no site real não foram testados.
+Cinco testes Node passaram. Chromium passou em 1920x1080 DPR 1, 1366x768 DPR 1 e 2, 390x844 DPR 2 e 320x640 DPR 3, incluindo cartões, modais, recomendações, navegação e hierarquia tipográfica. As 24 miniaturas foram verificadas píxel a píxel contra a saída Lanczos; as 12 fotografias originais permaneceram idênticas à v0.5.1. As 24 entradas foram verificadas no manifesto de pré-cache. O teste efetivo do service worker num servidor local foi bloqueado pela política de rede do ambiente (ERR_BLOCKED_BY_ADMINISTRATOR); o funcionamento offline e a apresentação no site publicado ainda não foram validados. Os testes de interface usam dados simulados e fontes locais. A causa exata do efeito granulado no dispositivo do utilizador não está confirmada.

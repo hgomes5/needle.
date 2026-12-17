@@ -14,8 +14,8 @@ expected_title=albums[0]['title']
 core={'lex':{'fields':{'label':'Sub Pop Records'},'listenbrainz':{'source':'https://listenbrainz.org/album/example','listens':3148,'listeners':294,'tags':['noise pop']}}}
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-dev-shm-usage'])
-    for w,h in [(1920,1080),(1366,768),(390,844),(320,640)]:
-        c=browser.new_context(viewport={'width':w,'height':h},service_workers='block',reduced_motion='reduce')
+    for w,h,dpr in [(1920,1080,1),(1366,768,1),(390,844,2),(320,640,3),(1366,768,2)]:
+        c=browser.new_context(viewport={'width':w,'height':h},service_workers='block',reduced_motion='reduce',device_scale_factor=dpr)
         p=c.new_page();errors=[];p.on('pageerror',lambda e: errors.append(str(e)))
         def route_image(r):
             u=urlparse(r.request.url)
@@ -32,6 +32,11 @@ with sync_playwright() as pw:
         def check_square(img):
             info=img.evaluate('''i=>{const p=i.parentElement,b=i.getBoundingClientRect(),r=p.getBoundingClientRect();return {w:b.width,h:b.height,pw:r.width,ph:r.height,fit:getComputedStyle(i).objectFit}}''')
             assert info['fit']=='cover' and abs(info['w']-info['h'])<=1 and abs(info['pw']-info['ph'])<=1 and abs(info['w']-info['pw'])<=3 and abs(info['h']-info['ph'])<=3, info
+        def check_photo(img,model):
+            info=img.evaluate("""i=>({url:i.currentSrc,render:getComputedStyle(i).imageRendering,width:i.getBoundingClientRect().width,srcset:i.srcset})""")
+            expected=512 if info['width']*dpr>256 else 256
+            assert info['url'].endswith(f'/{model}-{expected}.webp?v=0.5.3'),info
+            assert info['render']=='auto' and '256w' in info['srcset'] and '512w' in info['srcset'],info
         def check_title():
             p.wait_for_timeout(150)
             info=p.evaluate('''()=>{const t=document.querySelector('.album-title'),s=t.firstElementChild,a=document.querySelector('.hero-info .artist-name'),m=document.querySelector('.hero-info .meta');return {tw:t.getBoundingClientRect().width,sw:s.getBoundingClientRect().width,aw:document.querySelector('.hero-info').getBoundingClientRect().width,ts:parseFloat(getComputedStyle(t).fontSize),as:parseFloat(getComputedStyle(a).fontSize),ws:getComputedStyle(s).whiteSpace,meta:getComputedStyle(m).fontSize}}''')
@@ -42,12 +47,12 @@ with sync_playwright() as pw:
             p.locator(f'[data-audio-signature="{sig}"]').click()
             for b in p.locator('#audio-gear-grid [data-audio-gear]').all():
                 model=b.get_attribute('data-audio-gear');seen.add(model)
-                img=b.locator('img');img.scroll_into_view_if_needed();img.evaluate('(i)=>i.decode()');assert img.evaluate('(i)=>i.naturalWidth>0');check_square(img);assert img.get_attribute('src')==f'./audio-gear/{model}.webp?v=0.5.2'
-                b.click();mi=p.locator('#audio-gear-head img');mi.evaluate('(i)=>i.decode()');assert mi.get_attribute('src')==img.get_attribute('src');assert mi.evaluate('(i)=>i.naturalWidth>0');check_square(mi);p.keyboard.press('Escape')
+                img=b.locator('img');img.scroll_into_view_if_needed();img.evaluate('(i)=>i.decode()');assert img.evaluate('(i)=>i.naturalWidth>0');check_square(img);check_photo(img,model)
+                b.click();mi=p.locator('#audio-gear-head img');mi.evaluate('(i)=>i.decode()');check_photo(mi,model);check_square(mi);p.keyboard.press('Escape')
         assert len(seen)==12
         p.locator('[data-audio-signature="balanced"]').click();assert p.locator('#audio-gear-grid [data-audio-gear]').count()==4;p.locator('[data-audio-type="iem"]').click();assert p.locator('#audio-gear-grid [data-audio-gear]').count()==2;p.locator('#audio-gear-grid [data-audio-gear]').first.click();assert p.locator('#audio-gear-dialog').evaluate('(d)=>d.open');p.keyboard.press('Escape');assert not p.locator('#audio-gear-dialog').evaluate('(d)=>d.open')
         p.evaluate('''([d,o])=>{personal=clean({revealed:{[d]:'lex'},albums:{jazz:{favorite:true,heard:true,rating:4}}});localStorage.setItem('needle.personal.v1',JSON.stringify(personal));location.hash='today'}''',[today,old]);p.locator('#audio-listen').wait_for();check_title();assert p.locator('#audio-listen svg').count()==1;assert p.locator('#audio-listen').inner_text()=='Como ouvir este disco';assert p.locator('#audio-listen').evaluate('(b)=>getComputedStyle(b).fontSize')=='14px';assert p.locator('#share-open').count()==1;assert p.locator('#share-open').bounding_box()['y'] < p.locator('#audio-listen').bounding_box()['y'];assert '3148' not in p.locator('#main').inner_text();assert '294 ouvintes' not in p.locator('#main').inner_text();p.locator('#audio-listen').click();p.locator('.audio-rec-grid').wait_for();assert expected_title in p.locator('#audio-rec-title').inner_text();assert p.locator('.audio-rec-grid [data-audio-gear]').count()==2;assert p.locator('.audio-rec-grid img').count()==2;[check_square(i) for i in p.locator('.audio-rec-grid img').all()];p.locator('#audio-back').click();p.locator('#audio-listen').wait_for();p.locator('[data-tab="history"]').click();p.locator('.list-item').filter(has_text='Kind of Blue').click();p.locator('#audio-listen').click();p.locator('.audio-rec-grid').wait_for();assert 'Kind of Blue' in p.locator('#audio-rec-title').inner_text();p.locator('#audio-back').click();p.locator('.album-title').wait_for();assert 'Kind of Blue' in p.locator('.album-title').inner_text();check_title();p.locator('[data-tab="audiofilia"]').click();p.locator('.audio-page').wait_for();assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1');assert not errors,errors
-        print(f'PASS {w}x{h}: no leak, filters, modal, today/history/back, share position, no counts, square cover, title hierarchy, no horizontal overflow',flush=True)
+        print(f'PASS {w}x{h} DPR {dpr}: no leak, filters, modal, today/history/back, share position, no counts, square cover, title hierarchy, no horizontal overflow',flush=True)
         if w==1920:p.screenshot(path='/tmp/needle-audio-desktop.png',full_page=True)
         if w==390:p.screenshot(path='/tmp/needle-audio-mobile.png',full_page=True)
         c.close()
