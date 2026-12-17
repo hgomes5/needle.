@@ -12643,6 +12643,26 @@
       "title": "Mallory Hawk Chinook",
       "artist": "",
       "published": "2026-07-28"
+    },
+    "url:https://pitchfork.com/reviews/albums/phoebe-bridgers-lost-weekend": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/phoebe-bridgers-lost-weekend/",
+      "headline": "Lost Weekend",
+      "host": "pitchfork.com",
+      "title": "Lost Weekend",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-08-13"
+    },
+    "url:https://stereogum.com/2508517/album-of-the-week-westside-cowboy-it-goes-on/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2508517/album-of-the-week-westside-cowboy-it-goes-on/reviews/album-of-the-week/",
+      "headline": "Westside Cowboy It Goes On",
+      "host": "stereogum.com",
+      "title": "Westside Cowboy It Goes On",
+      "artist": "",
+      "published": "2026-08-18",
+      "last_attempt": "2026-12-17"
     }
   },
   "rejected": {
