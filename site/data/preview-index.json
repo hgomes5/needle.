@@ -2254,5 +2254,65 @@
     "album": "Labyrinthitis",
     "artist": "Destroyer",
     "checked": "2026-12-18"
+  },
+  "bfedb7ca-9067-4cdb-8921-1f0cd920f2e9": {
+    "album": "American Dream",
+    "artist": "LCD Soundsystem",
+    "checked": "2026-12-18"
+  },
+  "c0fe261d-d690-463b-9a07-e42568a6987b": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/6d/70/436d7044-bb0a-0fac-4ea9-d58554c6fdec/mzaf_4846582872594655064.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/hangout-at-the-gallows/1364116200?i=1364116322&uo=4",
+    "title": "Hangout at the Gallows",
+    "album": "God’s Favorite Customer",
+    "artist": "Father John Misty",
+    "checked": "2026-12-18"
+  },
+  "c11bc5d0-9334-476a-a21d-9ba0aa5b8a56": {
+    "album": "Xavier",
+    "artist": "xaviersobased",
+    "checked": "2026-12-18"
+  },
+  "c137e1f0-00bf-4bee-8d69-631664b52d1f": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cb/b1/27/cbb127d6-a355-3725-abdc-847fdf8bca25/mzaf_3562773892021874329.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/arisen-my-senses-feat-arca/1726631069?i=1726631071&uo=4",
+    "title": "Arisen My Senses (feat. Arca)",
+    "album": "Utopia",
+    "artist": "Björk",
+    "checked": "2026-12-18"
+  },
+  "c3084620-1577-457e-893c-6ef5d6d1aea1": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f9/d4/9d/f9d49d6f-ec1d-843e-0b38-4eaba456cb37/mzaf_9149564731729596315.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/lipstick-stains/1545923170?i=1545923172&uo=4",
+    "title": "Lipstick Stains",
+    "album": "Everybody Works",
+    "artist": "Jay Som",
+    "checked": "2026-12-18"
+  },
+  "c3160c68-cba9-427b-a37f-c677e18627f9": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/bb/52/a9bb522a-399e-e503-1668-ff3c3ec55167/mzaf_16061874649719374273.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/intro/1828291444?i=1828291446&uo=4",
+    "title": "Intro",
+    "album": "Yes Lawd!",
+    "artist": "NxWorries",
+    "checked": "2026-12-18"
+  },
+  "c35d3885-e1a2-4959-81ff-9c005c319b22": {
+    "album": "The Collective",
+    "artist": "Kim Gordon",
+    "checked": "2026-12-18"
+  },
+  "c3fefa72-7a38-4f32-ab53-a10aa8b05ce1": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c2/b2/60/c2b260b3-bb21-4619-4630-1fdc82e7511e/mzaf_15537185118946892998.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/fiend-for-corpses/1593553007?i=1593553009&uo=4",
+    "title": "Fiend for Corpses",
+    "album": "It’s Time… to Rise From the Grave",
+    "artist": "Undeath",
+    "checked": "2026-12-18"
+  },
+  "c51761fc-9f1b-486e-9ff2-74aafb5b70ea": {
+    "album": "DAYTONA",
+    "artist": "Pusha T",
+    "checked": "2026-12-18"
   }
 }
