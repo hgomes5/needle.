@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "added_seed": 0,
-  "added_online": 2,
+  "added_online": 0,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -26,8 +26,11 @@
     },
     {
       "source": "Bandcamp Daily · Album of the Day",
-      "status": "error",
-      "error": "The read operation timed out"
+      "status": "ok",
+      "candidates": 11,
+      "entries": 39,
+      "unparsed": 0,
+      "filtered": 0
     },
     {
       "source": "All About Jazz · Críticas ≥4,5/5",
@@ -49,13 +52,11 @@
     }
   ],
   "reclassified": 0,
-  "added_online_by_kind": {
-    "recent": 2
-  },
+  "added_online_by_kind": {},
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 71,
+  "pending_feed": 77,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -66,29 +67,26 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 11
+    "recent_feeds": 3
   },
   "http_failures": {
-    "daily.bandcamp.com": 3,
-    "musicbrainz.org": 5
+    "musicbrainz.org": 3
   },
   "blocked_hosts": [
-    "daily.bandcamp.com",
     "musicbrainz.org"
   ],
   "requests": {
     "pitchfork.com": 1,
     "stereogum.com": 1,
-    "daily.bandcamp.com": 3,
+    "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 11,
-    "query.wikidata.org": 1
+    "musicbrainz.org": 3
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1797593264
+    "at": 1797610785
   },
   "total": 509,
   "counts": {
@@ -326,5 +324,8 @@
     "classic": 3000,
     "recent": 500
   },
-  "warnings": []
+  "warnings": [
+    "No online albums added this run (see source diagnostics).",
+    "No new recent albums collected this run."
+  ]
 }
