@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "added_seed": 0,
-  "added_online": 0,
+  "added_online": 2,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -26,11 +26,8 @@
     },
     {
       "source": "Bandcamp Daily · Album of the Day",
-      "status": "ok",
-      "candidates": 12,
-      "entries": 39,
-      "unparsed": 0,
-      "filtered": 0
+      "status": "error",
+      "error": "The read operation timed out"
     },
     {
       "source": "All About Jazz · Críticas ≥4,5/5",
@@ -41,7 +38,7 @@
       "filtered": 20
     },
     {
-      "source": "Pitchfork · Best New Albums",
+      "source": "Stereogum · Album of the Week",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -52,11 +49,13 @@
     }
   ],
   "reclassified": 0,
-  "added_online_by_kind": {},
+  "added_online_by_kind": {
+    "recent": 2
+  },
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 77,
+  "pending_feed": 71,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,34 +66,36 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 3
+    "recent_feeds": 11
   },
   "http_failures": {
-    "musicbrainz.org": 3
+    "daily.bandcamp.com": 3,
+    "musicbrainz.org": 5
   },
   "blocked_hosts": [
+    "daily.bandcamp.com",
     "musicbrainz.org"
   ],
   "requests": {
     "pitchfork.com": 1,
     "stereogum.com": 1,
-    "daily.bandcamp.com": 1,
+    "daily.bandcamp.com": 3,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 3,
+    "musicbrainz.org": 11,
     "query.wikidata.org": 1
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1797587438
+    "at": 1797593264
   },
-  "total": 507,
+  "total": 509,
   "counts": {
-    "recent": 55,
+    "recent": 57,
     "classic": 452,
     "available_classic": 446,
-    "available_recent": 40
+    "available_recent": 42
   },
   "genres": {
     "Afrobeat": 1,
@@ -317,7 +318,7 @@
   },
   "excluded": {
     "reserved_or_past": 21,
-    "missing_genre": 40
+    "missing_genre": 42
   },
   "classified": 464,
   "missing_days": [],
@@ -325,9 +326,5 @@
     "classic": 3000,
     "recent": 500
   },
-  "warnings": [
-    "No online albums added this run (see source diagnostics).",
-    "Low recent-album reserve (<42; about 60 days at 70%).",
-    "No new recent albums collected this run."
-  ]
+  "warnings": []
 }

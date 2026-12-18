@@ -11414,6 +11414,7 @@
     }
   },
   "done": [
+    "001c0c77-95ee-4b9a-8292-63f237ae383a",
     "00456e95-4609-47a4-b5c8-772ee0728433",
     "0053519b-1604-42b6-b744-37ea4923a553",
     "02926e8c-e861-4c8a-9060-0d5dd401d568",
@@ -11847,6 +11848,7 @@
     "ddc2afd1-6bc1-4732-80b2-56fbd98bafde",
     "de3537cf-8dac-475a-b456-42227e314d7e",
     "de7128f5-4ae6-4fdc-916c-1e68dd8798ef",
+    "de928b96-183b-4c3f-926d-9ea2c67695e3",
     "deca614f-7b89-4546-b77e-2dbeccfe0c75",
     "e0683a54-bd60-4657-abf9-2fff5a3a6847",
     "e0dd6ed3-ae56-4906-8a16-0b95a09f1695",
@@ -12036,26 +12038,6 @@
       "published": "2026-07-24",
       "last_attempt": "2026-12-17"
     },
-    "url:https://pitchfork.com/reviews/albums/nirosta-steel-my-skyscraper": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/nirosta-steel-my-skyscraper/",
-      "headline": "My Skyscraper",
-      "host": "pitchfork.com",
-      "title": "My Skyscraper",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-07-09"
-    },
-    "url:https://pitchfork.com/reviews/albums/sml-spontaneous-music-live": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/sml-spontaneous-music-live/",
-      "headline": "Spontaneous Music Live",
-      "host": "pitchfork.com",
-      "title": "Spontaneous Music Live",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-06-30"
-    },
     "url:https://pitchfork.com/reviews/albums/olivia-rodrigo-you-seem-pretty-sad-for-a-girl-so-in-love": {
       "source": "Pitchfork · Best New Albums",
       "source_url": "https://pitchfork.com/reviews/albums/olivia-rodrigo-you-seem-pretty-sad-for-a-girl-so-in-love/",
@@ -12176,24 +12158,6 @@
       "published": "2026-07-21",
       "last_attempt": "2026-12-17"
     },
-    "url:https://stereogum.com/2504902/album-of-the-week-quicksand-bring-on-the-psychics/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2504902/album-of-the-week-quicksand-bring-on-the-psychics/reviews/album-of-the-week/",
-      "headline": "Quicksand Bring On The Psychics",
-      "host": "stereogum.com",
-      "title": "Quicksand Bring On The Psychics",
-      "artist": "",
-      "published": "2026-07-14"
-    },
-    "url:https://stereogum.com/2504380/album-of-the-week-kelela-new-avatar/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2504380/album-of-the-week-kelela-new-avatar/reviews/album-of-the-week/",
-      "headline": "Kelela new avatar",
-      "host": "stereogum.com",
-      "title": "Kelela new avatar",
-      "artist": "",
-      "published": "2026-07-07"
-    },
     "url:https://stereogum.com/2503205/album-of-the-week-nixon-boyd-every-time-we-turn-a-corner/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2503205/album-of-the-week-nixon-boyd-every-time-we-turn-a-corner/reviews/album-of-the-week/",
@@ -12201,7 +12165,8 @@
       "host": "stereogum.com",
       "title": "Nixon Boyd Every Time We Turn A Corner",
       "artist": "",
-      "published": "2026-06-30"
+      "published": "2026-06-30",
+      "last_attempt": "2026-12-18"
     },
     "url:https://stereogum.com/2502949/album-of-the-week-tasha-you-are-spring/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
@@ -12669,24 +12634,6 @@
       "title_only": true,
       "published": "2026-09-03",
       "last_attempt": "2026-12-18"
-    },
-    "url:https://stereogum.com/2506867/album-of-the-week-ceremony-tell-me-your-dream/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2506867/album-of-the-week-ceremony-tell-me-your-dream/reviews/album-of-the-week/",
-      "headline": "Ceremony Tell Me Your Dream",
-      "host": "stereogum.com",
-      "title": "Ceremony Tell Me Your Dream",
-      "artist": "",
-      "published": "2026-08-04"
-    },
-    "url:https://stereogum.com/2506443/album-of-the-week-mallory-hawk-chinook/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2506443/album-of-the-week-mallory-hawk-chinook/reviews/album-of-the-week/",
-      "headline": "Mallory Hawk Chinook",
-      "host": "stereogum.com",
-      "title": "Mallory Hawk Chinook",
-      "artist": "",
-      "published": "2026-07-28"
     }
   },
   "rejected": {
