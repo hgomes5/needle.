@@ -41,6 +41,29 @@ with sync_playwright() as pw:
   assert p.locator('#share-open').is_visible()
   assert p.locator('.album-title').evaluate("e=>e.firstElementChild.getBoundingClientRect().width <= e.getBoundingClientRect().width+1")
   no_overflow()
+  # Reference geometry: the centre of the album matches the available space;
+  # the physical record is always the exact same DOM element.
+  assert p.locator('.brand-mark').count()==0
+  if width>=1000 and not p.locator('main').evaluate("e=>e.classList.contains('album-overflow')"):
+   assert p.evaluate("""()=>{const m=document.querySelector('main').getBoundingClientRect(),a=document.querySelector('.album-layout').getBoundingClientRect();return Math.abs(a.top+a.height/2-(m.top+m.height/2))<2}""")
+  p.locator('[data-hero-art]').scroll_into_view_if_needed()
+  p.evaluate("window.originalDisc=document.querySelector('.hero-vinyl-record')")
+  home=p.locator('.hero-vinyl-record').bounding_box()
+  cover=p.locator('[data-hero-art]').bounding_box()
+  assert abs(home['y']+home['height']/2-cover['y']-cover['height']/2)<1
+  p.locator('[data-hero-art]').click()
+  p.wait_for_function("""()=>{const d=document.querySelector('.hero-vinyl-record'),r=d.getBoundingClientRect();return d===window.originalDisc&&d.getAnimations().length===0&&Math.abs(r.x+r.width/2-innerWidth/2)<2&&Math.abs(r.y+r.height/2-innerHeight/2)<2}""",timeout=5000)
+  assert p.locator('.hero-vinyl-record').evaluate("e=>getComputedStyle(e).opacity")== '1'
+  p.keyboard.press('Escape')
+  # At intermediate return time there must be only the original disc and no
+  # opacity hand-off. The cover may progressively occlude the moving disc.
+  p.wait_for_function("document.documentElement.classList.contains('vinyl-recall-returning')")
+  assert p.evaluate("document.querySelector('.hero-vinyl-record')===window.originalDisc")
+  assert p.locator('main').evaluate("e=>getComputedStyle(e).opacity")=='1'
+  p.locator('.vinyl-recall-stage').wait_for(state='detached')
+  end=p.locator('.hero-vinyl-record').bounding_box()
+  assert all(abs(home[k]-end[k])<2 for k in ('x','y','width','height')),(home,end)
+  assert p.evaluate("document.querySelector('.hero-vinyl-record')===window.originalDisc")
   p.locator('.recent-record').first.click();p.wait_for_function("location.hash==='#history'&&!!document.querySelector('#back')");assert p.locator('.album-title').inner_text()=='Árvore';assert p.locator('#share-open').is_visible();assert p.locator('.daily-return').count()==0
   p.locator('[data-tab="favorites"]').click();p.locator('.favorites-page').wait_for()
   assert p.locator('.collection-grid').count()==1
@@ -56,14 +79,17 @@ with sync_playwright() as pw:
   p.locator('[data-view="grid"]').click();assert p.locator('.collection-grid').count()==1
   no_overflow()
   p.locator('#favorite-add').click();p.locator('.history-page').wait_for()
+  assert p.locator('.history-rating').first.evaluate("e=>getComputedStyle(e).color")=='rgb(228, 183, 130)'
   p.locator('[data-tab="audiofilia"]').click();p.locator('.audio-page').wait_for()
   body=p.locator('.audio-page').inner_text()
   assert all(t not in body for t in ['THE LISTENING EXPERIENCE','Sem informação musical suficiente','Alguns equipamentos da coleção ainda','Uma seleção acessível'])
   rec=p.locator('.audio-rec-grid .audio-gear')
   assert rec.count()==2
   border=rec.first.evaluate('el=>getComputedStyle(el).borderTopColor')
-  assert border==rec.nth(1).evaluate('el=>getComputedStyle(el).borderTopColor')==p.locator('.audio-signature[aria-pressed=true]').evaluate('el=>getComputedStyle(el).borderTopColor')
-  p.locator('#audio-collection-open').click();assert p.locator('#audio-collection-dialog').is_visible();p.locator('#close-audio-collection').click();p.locator('#audio-collection-dialog').wait_for(state='hidden')
+  gold=p.locator('.audio-signature[aria-pressed=true]').evaluate('el=>getComputedStyle(el).borderTopColor')
+  assert border==rec.nth(1).evaluate('el=>getComputedStyle(el).borderTopColor') and border!=gold
+  assert p.locator('#audio-collection-open').evaluate('el=>getComputedStyle(el).borderTopColor')==gold
+  p.locator('#audio-collection-open').click();assert p.locator('#audio-collection-dialog').is_visible();assert p.locator('#audio-collection-dialog').evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(25, 26, 29)';p.locator('#close-audio-collection').click();p.locator('#audio-collection-dialog').wait_for(state='hidden')
   no_overflow()
   p.locator('[data-tab="wrapped"]').click();p.locator('.recap').wait_for();assert p.locator('.recap-stat').count()==5;assert p.locator('.recap-grid section').count()==4
   p.locator('[data-mode="year"]').click();assert p.locator('#recap-month').count()==0

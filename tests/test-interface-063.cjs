@@ -46,7 +46,7 @@ test('initial navigation cannot render a fake unrevealed album before catalogue 
  vm.runInContext(fragment('function render(duringReveal','function setTab'),ctx);
  ctx.render();assert.equal(called,0);ctx.catalogReady=true;ctx.render();assert.equal(called,1);
 });
-test('Audiofilia removes only requested copy; both owned recommendations receive the same gold stroke as signatures',()=>{
+test('Audiofilia removes only requested copy; the collection button receives the gold stroke instead of recommendations',()=>{
  const container={innerHTML:'',querySelectorAll:()=>[],querySelector:()=>({innerHTML:'',setAttribute(){},hidden:true})};
  const ctx=vm.createContext({window:{NeedleAudiophile:gear}});vm.runInContext(audio,ctx);
  const options={owned:()=>['hexa','jt1','moondrop-kato'],art,dialog:{},collectionDialog:{},open(){},close(){}};
@@ -54,7 +54,7 @@ test('Audiofilia removes only requested copy; both owned recommendations receive
  for(const phrase of ['THE LISTENING EXPERIENCE','Sem informação musical suficiente','Alguns equipamentos da coleção ainda','Uma seleção acessível'])assert(!container.innerHTML.includes(phrase));
  assert.equal((container.innerHTML.match(/data-personal="true"/g)||[]).length,2);
  assert(container.innerHTML.includes('Assinatura sugerida'));assert(container.innerHTML.includes('Sugestão de escuta com os teus equipamentos'));
- assert.match(audioCss,/\.audio-rec-grid \.audio-gear\[data-personal="true"\],\.audio-signature\[aria-pressed=true\]\{border:1px solid var\(--gold-stroke\)/);
+ assert.match(audioCss,/\.audio-signature\[aria-pressed=true\],#audio-collection-open\{border:1px solid var\(--gold-stroke\)/);assert.doesNotMatch(audioCss,/\.audio-rec-grid \.audio-gear\[data-personal="true"\][^{]*\{border:1px solid var\(--gold-stroke\)/);
  ctx.window.NeedleAudiophileUI.render(container,{title:'Unknown',artist:'Unknown',genre:'Jazz'},{},options);
  assert(container.innerHTML.includes('class="audio-reason"'));
 });
@@ -62,9 +62,10 @@ test('album hero order and honest history data; share remains present on older a
  const elements=new Map();const make=()=>({dataset:{},classList:{remove(){},toggle(){}},addEventListener(){},setAttribute(){},querySelector(){return null},querySelectorAll(){return[]},style:{}});
  let markup='';const main={get innerHTML(){return markup},set innerHTML(x){markup=x},querySelector(sel){return markup?(elements.get(sel)||elements.set(sel,make()).get(sel)):null},querySelectorAll(){return[]}};
  const ctx=base({main,$:sel=>main.querySelector(sel),tab:'today',personal:{revealed:{[today]:'now'},albums:states},storageOK:true,dailyReveal:null,vinylRecall:null,window:{NeedleNativeLinks:{webAlbum:()=>null,bind(){}},NeedleMotion:{mount(){}}},theme(){},coreInfo:()=>({}),spotifyLink:()=>({url:'https://open.spotify.com/search/demo',label:'Ouvir no Spotify'}),visualStyle:()=>({font:'caveat'}),albumFactValue:()=>'',editorialContext:()=>'',ratingMarkup:()=>'<span>ratings</span>',timer:()=>'<span class="countdown">00:00:00</span>',enrichedCredit:(_,k)=>`<div><dt>${k}</dt><dd>Não confirmado</dd></div>`,fact:(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`,extraAlbum:()=>'',audioFacts:()=>'<div>Resolução ainda não confirmada</div>',collectionRows:()=>rows,bindVinylRecall(){},bindRating(){},wireImages(){},fitAlbum(){},scheduleAlbumFit(){}});
+ vm.runInContext(fragment('function heroVinylMarkup','function attachHeroVinyl'),ctx);
  vm.runInContext(fragment('function openHistoryDate','const expandedGenres'),ctx);
  ctx.renderAlbum(albums[0],today);
- assert(markup.includes('Current &lt;album&gt;'));assert.equal((markup.match(/id="share-open"/g)||[]).length,1);assert(markup.indexOf('id="share-open"')<markup.indexOf('class="personal"'));assert(markup.indexOf('class="personal"')<markup.indexOf('id="audio-listen"'));assert(markup.includes('daily-return'));assert(markup.includes('album-year'));assert.equal((markup.match(/class="album-detail-card"/g)||[]).length,2);assert(markup.includes('Histórico recente'));
+ assert(markup.includes('Current &lt;album&gt;'));assert.equal((markup.match(/id="share-open"/g)||[]).length,1);assert(markup.indexOf('id="share-open"')<markup.indexOf('class="personal"'));assert(markup.indexOf('class="personal"')<markup.indexOf('id="audio-listen"'));assert(markup.includes('daily-return'));assert(markup.includes('album-year'));assert.equal((markup.match(/class="hero-vinyl-record"/g)||[]).length,1);assert.equal((markup.match(/class="album-detail-card"/g)||[]).length,2);assert(markup.includes('Histórico recente'));
  ctx.tab='history';ctx.renderAlbum(albums[1],'2026-12-17');assert(markup.includes('id="share-open"'));assert(!markup.includes('daily-return'));
 });
 test('Wrapped calculates actual figures and no mock metrics',()=>{

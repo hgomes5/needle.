@@ -33,7 +33,7 @@
 .audio-signature-line{color:var(--muted);font-size:12px;margin-bottom:10px}
 .audio-rec-grid,.audio-gear-grid{gap:12px}
 .audio-gear{background:#1b1c1f;border-radius:10px;padding:12px;gap:12px}
-.audio-rec-grid .audio-gear[data-personal="true"],.audio-signature[aria-pressed=true]{border:1px solid var(--gold-stroke);background:linear-gradient(125deg,#a77c521a,transparent 85%),var(--surface)}
+.audio-signature[aria-pressed=true],#audio-collection-open{border:1px solid var(--gold-stroke);background:linear-gradient(125deg,#a77c521a,transparent 85%),var(--surface)}
 .audio-signature svg{stroke:var(--gold)}
 .audio-filter button[aria-pressed=true]{background:var(--gold-fill);color:var(--gold);border-color:var(--gold-stroke)}
 .audio-guide{margin-bottom:17px}
