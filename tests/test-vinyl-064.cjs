@@ -63,7 +63,7 @@ test('reduced motion goes directly to centre and restores identity',()=>{
 test('CSS does not fade the entire main, centres disc vertically and keeps home margins',()=>{
  assert(!/\.vinyl-recall-active[^{}]*body>main[^{}]*\{[^}]*opacity:0/.test(css));
  assert.match(css,/\.hero-vinyl-slot\{[^}]*top:50%[^}]*translateY\(-50%\)/);
- assert.match(css,/main:has\(>\.album-layout\)>\.album-layout\{[^}]*margin-block:auto/);
+ assert.match(css,/main:has\(>\.album-layout\)>\.album-layout\{[^}]*margin-block:0/);
  assert.match(css,/\.history-page \.history-rating\{color:var\(--gold\)/);
  assert.match(css,/dialog\{background:var\(--panel\)/);
  const html=fs.readFileSync(path.join(__dirname,'../site/index.html'),'utf8');assert(!html.includes('class="brand-mark"'));

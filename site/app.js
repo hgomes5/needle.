@@ -130,10 +130,10 @@ function fitAlbum(){
  const layout=main.querySelector('.album-layout');if(!layout)return;
  layout.style.removeProperty('--album-zoom');main.classList.remove('album-overflow','album-compact-description','album-compact-details');fitTitle();
  if(!matchMedia('(min-width:1000px)').matches)return;
- const css=getComputedStyle(main),available=main.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom);if(available<=0)return;
+ const css=getComputedStyle(main),header=document.querySelector("body > .top"),footer=document.querySelector("body > footer"),gap=header&&footer?footer.getBoundingClientRect().top-header.getBoundingClientRect().bottom:main.clientHeight,available=Math.min(main.clientHeight,gap)-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom);if(available<=0)return;
  // Keep the new fixed two-column proportions; only scale if the viewport is short.
  function attempt(){layout.style.removeProperty('--album-zoom');fitTitle();const natural=layout.getBoundingClientRect().height;if(natural<=0)return true;
- const scale=Math.min(1,Math.max(.82,(available-4)/natural));layout.style.setProperty('--album-zoom',String(scale));fitTitle();return layout.getBoundingClientRect().height<=available+1;}
+ const scale=Math.min(1,Math.max(.82,(available-2)/natural));layout.style.setProperty('--album-zoom',String(scale));fitTitle();return layout.getBoundingClientRect().height<=available+1;}
  if(attempt())return;main.classList.add('album-compact-description');if(attempt())return;main.classList.add('album-overflow');
 }
 let lastViewportWidth=innerWidth,lastMainWidth=0;
@@ -222,7 +222,7 @@ function playDailyReveal(a){
  later(()=>{root.classList.add('reveal-interface-hidden');theme(a)},900);const introStart=performance.now();Promise.all([move.finished,spin.finished]).then(()=>{if(closed)return;later(()=>{phase='waiting';reconcileViewport();stage.classList.add('is-waiting');next.setAttribute('aria-disabled','false');next.focus({preventScroll:true})},Math.max(0,4000-(performance.now()-introStart))) }).catch(()=>{});
  document.fonts?.ready.then(()=>{if(!closed&&phase!=='docking')fitRevealTitle()});
 }
-// v0.6.4 — the very same record travels out of, and back into, the sleeve.
+// v0.6.5 — the very same record travels out of, and back into, the sleeve.
 let vinylRecall=null;
 function heroVinylMarkup(){return '<div class="hero-vinyl-slot" aria-hidden="true"><div class="hero-vinyl-record"><div class="reveal-disc"></div><div class="reveal-label"><span class="reveal-label-fallback">n.</span><img alt="" data-wired="1" hidden></div><span class="reveal-hole"></span></div></div>'}
 function attachHeroVinyl(a,record){

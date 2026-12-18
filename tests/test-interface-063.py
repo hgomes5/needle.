@@ -45,7 +45,7 @@ with sync_playwright() as pw:
   # the physical record is always the exact same DOM element.
   assert p.locator('.brand-mark').count()==0
   if width>=1000 and not p.locator('main').evaluate("e=>e.classList.contains('album-overflow')"):
-   assert p.evaluate("""()=>{const m=document.querySelector('main').getBoundingClientRect(),a=document.querySelector('.album-layout').getBoundingClientRect();return Math.abs(a.top+a.height/2-(m.top+m.height/2))<2}""")
+   assert p.evaluate("""()=>{const h=document.querySelector('.top').getBoundingClientRect(),f=document.querySelector('footer').getBoundingClientRect(),a=document.querySelector('.album-layout').getBoundingClientRect();return Math.abs((a.top-h.bottom)-(f.top-a.bottom))<2}""")
   p.locator('[data-hero-art]').scroll_into_view_if_needed()
   p.evaluate("window.originalDisc=document.querySelector('.hero-vinyl-record')")
   home=p.locator('.hero-vinyl-record').bounding_box()
