@@ -109,7 +109,7 @@ dialog{overscroll-behavior:contain;touch-action:pan-y;max-height:85dvh}
  body:has(main .album-layout)>.top,body:has(main .album-layout)>footer{flex:none}
  main:has(.album-layout){min-height:0;flex:1 1 0;margin:0 auto;overflow:hidden;align-items:center;justify-content:center}
  main:has(.album-layout).album-overflow{overflow:auto;justify-content:flex-start;overscroll-behavior:contain}
- .album-layout{flex:none;zoom:var(--album-zoom,1);width:100%;margin-inline:auto}
+ .album-layout{flex:none;width:100%;margin-inline:auto}
  .album-layout .back{padding-bottom:10px}
 }
 /* 0.2.12 — two-stage shared-element vinyl reveal. No filter changes the cover. */
@@ -544,13 +544,12 @@ body:has(.album-layout) .top nav .nav-indicator{background:var(--ink)}
 .album-detail-card .facts dt{display:flex;align-items:flex-start;gap:4px}
 .album-detail-card .fact-glyph{display:block;width:13px;height:13px;flex:none;color:var(--muted)}
 
-/* v0.6.5 — centre the actual scaled flex item in the header/footer gap. */
+/* v0.6.6 — equal CSS grid tracks above and below the unscaled album. */
 @media(min-width:1000px){
  body:has(main>.album-layout){height:100dvh;min-height:0;overflow:hidden}
  body:has(main>.album-layout)>.top,body:has(main>.album-layout)>footer{flex:0 0 auto;margin-block:0}
- main:has(>.album-layout){display:flex;flex:1 1 0;min-height:0;margin-block:0;justify-content:center;align-items:center;padding-block:12px;overflow:hidden}
- main:has(>.album-layout)>.album-layout{flex:0 0 auto;margin-block:0}
- main:has(>.album-layout).album-overflow{justify-content:flex-start;overflow:auto}
+ main:has(>.album-layout){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);flex:1 1 0;min-height:0;margin-block:0;justify-content:normal;align-items:start;padding-block:12px;overflow:auto;scrollbar-width:none}
+ main:has(>.album-layout)>.album-layout{grid-row:2;grid-column:1;align-self:start;margin:0;width:100%;zoom:1}
 }
 .history-page .history-rating{color:var(--gold)}
 

@@ -1,4 +1,2 @@
-# needle. v0.6.5
-Atualização incremental sobre v0.6.4. Substituir os ficheiros site/ incluídos no repositório, mantendo os restantes.
-Centragem desktop por Flexbox sem margens verticais automáticas; altura útil limitada pelo cabeçalho e footer. Scroll de segurança para conteúdo alto. Mobile mantém o comportamento anterior. Cache PWA atualizado.
-Validação: sintaxe JS e seis testes de vinil/CSS. Teste visual não executado; o pacote incremental não inclui todas as dependências do teste de integração.
+# needle. 0.6.6
+Substitui os ficheiros site/ pelos correspondentes no repositório. Centramento desktop por CSS Grid com duas faixas iguais e conteúdo sem zoom dinâmico. Em alturas insuficientes, o main permite scroll sem cortar o início. Mobile mantém as regras existentes. JavaScript continua a ajustar apenas o título. Cache PWA atualizado. Validação: sintaxe JavaScript; teste visual não concluído (Chromium não respondeu).
