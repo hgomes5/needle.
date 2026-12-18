@@ -34,7 +34,7 @@ with sync_playwright() as pw:
    p.mouse.click(2,2);assert not dialog.evaluate('d=>d.open'),id
   p.locator('#audio-collection-open').click();p.locator('[data-owned-detail="hexa"]').click();p.locator('#audio-gear-head img').evaluate('i=>i.decode()');p.locator('#close-audio-gear').click();assert d.is_visible();p.locator('#close-audio-collection').click()
   p.evaluate("location.hash='today'");p.locator('#audio-listen').wait_for();assert p.locator('#audio-listen').inner_text()=='Como disfrutar deste disco'
-  rect=p.evaluate('''()=>{let a=document.querySelector('#share-open').getBoundingClientRect(),b=document.querySelector('#audio-listen').getBoundingClientRect(),c=document.querySelector('.personal').getBoundingClientRect();return [a.bottom,(b.top+b.bottom)/2,c.top]}''');assert abs(rect[1]-(rect[0]+rect[2])/2)<1,rect
+  assert p.locator('#audio-listen').evaluate("el=>!!el.closest('.personal')") # v0.6.3 reference places this action alongside the personal controls
   assert p.locator('footer #sources-open').count()==1
   f=p.locator('footer').bounding_box();s=p.locator('#sources-open').bounding_box();assert abs(f['x']+f['width']/2-s['x']-s['width']/2)<1,(f,s)
   # Controlled loading and error states (no production access)

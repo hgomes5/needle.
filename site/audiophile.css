@@ -17,3 +17,31 @@
 
 /* Keep the glossary beside its own subtitle. */
 .audio-signature-heading{display:flex;align-items:center;gap:8px;margin:0 0 8px}.audio-signature-heading .audio-proposals-title{margin:0}.audio-signature-heading .audio-glossary-button{padding:0 4px;line-height:1.2}
+
+/* v0.6.3 — Audiofilia reference, without replacing the existing studio photos. */
+.audio-page{max-width:1000px;margin:0 auto}
+.audio-intro{margin-bottom:20px}
+.audio-page h1{margin:0 0 10px}
+.audio-collection-toolbar{margin-bottom:12px}
+.audio-collection-toolbar button{min-height:38px;padding:8px 15px;font-size:12px;background:#ffffff03}
+.audio-panel,.audio-guide,.audio-signature{background:var(--surface);border-radius:11px}
+.audio-panel{padding:clamp(15px,2vw,23px);margin-bottom:23px}
+.audio-album{gap:14px;margin-bottom:14px}
+.audio-album .art{width:62px}
+.audio-album h2{font-size:19px;margin:4px 0}
+.audio-page h2{font-size:20px}
+.audio-signature-line{color:var(--muted);font-size:12px;margin-bottom:10px}
+.audio-rec-grid,.audio-gear-grid{gap:12px}
+.audio-gear{background:#1b1c1f;border-radius:10px;padding:12px;gap:12px}
+.audio-rec-grid .audio-gear[data-personal="true"],.audio-signature[aria-pressed=true]{border:1px solid var(--gold-stroke);background:linear-gradient(125deg,#a77c521a,transparent 85%),var(--surface)}
+.audio-signature svg{stroke:var(--gold)}
+.audio-filter button[aria-pressed=true]{background:var(--gold-fill);color:var(--gold);border-color:var(--gold-stroke)}
+.audio-guide{margin-bottom:17px}
+.audio-explore-heading{margin-bottom:9px}
+.audio-method{font-size:11px;margin-top:15px}
+.audio-signature-heading{margin-bottom:8px}
+.audio-page .audio-intro p{font-size:13px}
+@media(max-width:767px){.audio-page h1{font-size:42px}.audio-page h2{font-size:19px}.audio-gear{padding:10px}.audio-collection-toolbar{margin-top:0}}
+/* The latest desktop reference puts the listening action in the personal row. */
+.album-layout .hero-info:has(.audio-link)>.personal{margin-top:19px}
+@media(min-width:1000px) and (max-height:850px){.album-layout .hero-info:has(.audio-link)>.personal{margin-top:12px}}
