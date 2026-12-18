@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "added_seed": 0,
   "added_online": 0,
   "sources": [
@@ -41,7 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Stereogum · Album of the Week",
+      "source": "Pitchfork · Best New Albums",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -56,7 +56,7 @@
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 74,
+  "pending_feed": 77,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,10 +67,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 8
+    "recent_feeds": 3
   },
   "http_failures": {
-    "musicbrainz.org": 5
+    "musicbrainz.org": 3
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,20 +80,21 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 8
+    "musicbrainz.org": 3,
+    "query.wikidata.org": 1
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1797546305
+    "at": 1797587438
   },
   "total": 507,
   "counts": {
     "recent": 55,
     "classic": 452,
     "available_classic": 446,
-    "available_recent": 41
+    "available_recent": 40
   },
   "genres": {
     "Afrobeat": 1,
@@ -158,7 +159,7 @@
     "blues rock": 1,
     "boom bap": 2,
     "breakbeat": 2,
-    "chamber folk": 4,
+    "chamber folk": 3,
     "chamber pop": 1,
     "chicago drill": 2,
     "choral symphony": 1,
@@ -167,7 +168,7 @@
     "cloud rap": 1,
     "club": 1,
     "conscious hip hop": 5,
-    "contemporary folk": 3,
+    "contemporary folk": 2,
     "contemporary jazz": 2,
     "contemporary r&b": 17,
     "country": 6,
@@ -235,7 +236,7 @@
     "hyperpop": 2,
     "hypnagogic pop": 3,
     "idm": 2,
-    "indie folk": 17,
+    "indie folk": 16,
     "indie pop": 12,
     "indie rock": 77,
     "industrial": 1,
@@ -315,7 +316,7 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 20,
+    "reserved_or_past": 21,
     "missing_genre": 40
   },
   "classified": 464,

@@ -179,7 +179,7 @@
   "f50db738-adc3-4986-928c-a2af7b9a097d": {
     "album": "Live at Carnegie Hall",
     "artist": "Cameron Winter",
-    "checked": "2026-12-10"
+    "checked": "2026-12-18"
   },
   "fb8011c9-6074-4aba-a737-0887ec3f5e42": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/78/36/dc/7836dcd6-549d-4604-be67-9c98fbf76cda/mzaf_3903386414308235918.plus.aac.p.m4a",
@@ -1897,5 +1897,62 @@
     "album": "A Deeper Understanding",
     "artist": "The War on Drugs",
     "checked": "2026-12-17"
+  },
+  "a0ad316d-89a2-4f49-b439-8296ca98be01": {
+    "album": "Rat Saw God",
+    "artist": "Wednesday",
+    "checked": "2026-12-18"
+  },
+  "a0f0cb15-7873-44f4-a0d5-89f4f11e61fc": {
+    "album": "The Passionate Ones",
+    "artist": "Nourished by Time",
+    "checked": "2026-12-18"
+  },
+  "a100a7f2-137c-4e93-82b2-ac4f22dce244": {
+    "album": "Red Moon in Venus",
+    "artist": "Kali Uchis",
+    "checked": "2026-12-18"
+  },
+  "a17be10e-9a70-4f77-b264-5b68486c26aa": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/13/af/40/13af4034-4be5-8d0e-fecb-223cbcdf8bc2/mzaf_16289457107319276362.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/bronwyn/1805659541?i=1805659545&uo=4",
+    "title": "Bronwyn",
+    "album": "Keeper of the Shepherd",
+    "artist": "Hannah Frances",
+    "checked": "2026-12-18"
+  },
+  "a23791fe-603b-48ae-aebb-3991886a2b6e": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/df/e1/e0/dfe1e0ea-c501-b6d9-7daf-d5e2ecbc311d/mzaf_7534436713229422569.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/after-its-own-death-side-a/1450884344?i=1450884351&uo=4",
+    "title": "After its own death: Side A",
+    "album": "After Its Own Death / Walking in a Spiral Towards the House",
+    "artist": "Nivhek",
+    "checked": "2026-12-18"
+  },
+  "a2d10e26-9e34-45b7-a47d-3f439dcb6291": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/2b/aa/74/2baa74f6-cc50-2f92-17ed-f0e1adfa2049/mzaf_16628652116899676375.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/dallas/1676038814?i=1676038973&uo=4",
+    "title": "Dallas",
+    "album": "Sun Arcs",
+    "artist": "Blue Lake",
+    "checked": "2026-12-18"
+  },
+  "a32980ce-a8cd-4472-9e3c-0101236f21a1": {
+    "album": "Room 25",
+    "artist": "Noname",
+    "checked": "2026-12-18"
+  },
+  "a32fb3f5-0c38-47cc-980c-44cc181c52de": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b2/fb/7e/b2fb7e9d-ea7d-b2c9-f223-efb8ef1f305d/mzaf_10370639480813361467.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/welcome-homecoming-live/1690402352?i=1690402700&uo=4",
+    "title": "Welcome (Homecoming Live)",
+    "album": "HOMECOMING: THE LIVE ALBUM",
+    "artist": "Beyoncé",
+    "checked": "2026-12-18"
+  },
+  "a35d1120-2f27-41ca-8340-58cc1ea750b2": {
+    "album": "i've seen a way",
+    "artist": "Mandy, Indiana",
+    "checked": "2026-12-18"
   }
 }
