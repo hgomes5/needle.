@@ -11523,5 +11523,43 @@
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
     "wikidata_genre_attempt": "2026-12-18"
+  },
+  {
+    "mbid": "81a72272-5f70-4cce-90b7-70ef699d37ec",
+    "artist": "Tasha",
+    "title": "You Are Spring!",
+    "date": "2026-06-26",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "",
+    "source": "Stereogum · Album of the Week",
+    "source_url": "https://stereogum.com/2502949/album-of-the-week-tasha-you-are-spring/reviews/album-of-the-week/",
+    "id": "81a72272-5f70-4cce-90b7-70ef699d37ec",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/81a72272-5f70-4cce-90b7-70ef699d37ec/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/81a72272-5f70-4cce-90b7-70ef699d37ec",
+    "comment": "«You Are Spring!», de Tasha, integra a seleção Stereogum · Album of the Week.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-18"
+  },
+  {
+    "mbid": "0b66e0dc-2a1c-4399-8d49-641c30757f1a",
+    "artist": "Styrofoam Winos",
+    "title": "Any River",
+    "date": "2026-06-19",
+    "kind": "recent",
+    "type": "Estúdio",
+    "genre": "",
+    "source": "Stereogum · Album of the Week",
+    "source_url": "https://stereogum.com/2502000/album-of-the-week-styrofoam-winos-any-river/reviews/album-of-the-week/",
+    "id": "0b66e0dc-2a1c-4399-8d49-641c30757f1a",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/0b66e0dc-2a1c-4399-8d49-641c30757f1a/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/0b66e0dc-2a1c-4399-8d49-641c30757f1a",
+    "comment": "«Any River», de Styrofoam Winos, integra a seleção Stereogum · Album of the Week.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-18"
   }
 ]

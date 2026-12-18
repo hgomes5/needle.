@@ -11436,6 +11436,7 @@
     "0ab15adb-b131-4066-97d4-bf2e769fdec2",
     "0af7f21b-34f8-499e-af71-7ad34c05bf5d",
     "0afc2c07-d35c-4618-864a-0519a8bc69c4",
+    "0b66e0dc-2a1c-4399-8d49-641c30757f1a",
     "0babcbe7-a768-4d30-a0a6-3a9098f53a94",
     "0bec9e1e-ccca-452b-8ffc-1317dc50d7e7",
     "0c308741-7b98-4a36-b44e-1ba437b4e2c4",
@@ -11650,6 +11651,7 @@
     "80d6be52-084e-4dc4-ba42-3f8f29db67f9",
     "813a8daf-8ed5-447a-875e-635f42072ade",
     "8185d872-3e73-4445-8af8-03afbda05f32",
+    "81a72272-5f70-4cce-90b7-70ef699d37ec",
     "831bbe09-d3d3-4ff0-b0d2-3566982c4c13",
     "833a7cf9-e2dd-400d-892d-7deb80139f2b",
     "835fec57-059b-489d-86bd-e4ffd464db48",
@@ -12038,26 +12040,6 @@
       "published": "2026-07-24",
       "last_attempt": "2026-12-17"
     },
-    "url:https://pitchfork.com/reviews/albums/olivia-rodrigo-you-seem-pretty-sad-for-a-girl-so-in-love": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/olivia-rodrigo-you-seem-pretty-sad-for-a-girl-so-in-love/",
-      "headline": "you seem pretty sad for a girl so in love",
-      "host": "pitchfork.com",
-      "title": "you seem pretty sad for a girl so in love",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-06-12"
-    },
-    "url:https://pitchfork.com/reviews/albums/b0yg1rl-novagang-exit-2b": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/b0yg1rl-novagang-exit-2b/",
-      "headline": "EXIT 2B",
-      "host": "pitchfork.com",
-      "title": "EXIT 2B",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-06-09"
-    },
     "url:https://pitchfork.com/reviews/albums/boards-of-canada-inferno": {
       "source": "Pitchfork · Best New Albums",
       "source_url": "https://pitchfork.com/reviews/albums/boards-of-canada-inferno/",
@@ -12168,24 +12150,6 @@
       "published": "2026-06-30",
       "last_attempt": "2026-12-18"
     },
-    "url:https://stereogum.com/2502949/album-of-the-week-tasha-you-are-spring/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2502949/album-of-the-week-tasha-you-are-spring/reviews/album-of-the-week/",
-      "headline": "Tasha You Are Spring!",
-      "host": "stereogum.com",
-      "title": "Tasha You Are Spring!",
-      "artist": "",
-      "published": "2026-06-23"
-    },
-    "url:https://stereogum.com/2502000/album-of-the-week-styrofoam-winos-any-river/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2502000/album-of-the-week-styrofoam-winos-any-river/reviews/album-of-the-week/",
-      "headline": "Styrofoam Winos Any River",
-      "host": "stereogum.com",
-      "title": "Styrofoam Winos Any River",
-      "artist": "",
-      "published": "2026-06-16"
-    },
     "url:https://stereogum.com/2501203/album-of-the-week-wiki-ancient-history/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2501203/album-of-the-week-wiki-ancient-history/reviews/album-of-the-week/",
@@ -12193,7 +12157,8 @@
       "host": "stereogum.com",
       "title": "Wiki Ancient History",
       "artist": "",
-      "published": "2026-06-09"
+      "published": "2026-06-09",
+      "last_attempt": "2026-12-18"
     },
     "url:https://stereogum.com/2500983/album-of-the-week-slippers-slippers-08/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
@@ -12635,26 +12600,6 @@
       "published": "2026-09-03",
       "last_attempt": "2026-12-18"
     },
-    "url:https://pitchfork.com/reviews/albums/nirosta-steel-my-skyscraper": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/nirosta-steel-my-skyscraper/",
-      "headline": "My Skyscraper",
-      "host": "pitchfork.com",
-      "title": "My Skyscraper",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-07-09"
-    },
-    "url:https://pitchfork.com/reviews/albums/sml-spontaneous-music-live": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/sml-spontaneous-music-live/",
-      "headline": "Spontaneous Music Live",
-      "host": "pitchfork.com",
-      "title": "Spontaneous Music Live",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-06-30"
-    },
     "url:https://stereogum.com/2506867/album-of-the-week-ceremony-tell-me-your-dream/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2506867/album-of-the-week-ceremony-tell-me-your-dream/reviews/album-of-the-week/",
@@ -12674,24 +12619,6 @@
       "artist": "",
       "published": "2026-07-28",
       "last_attempt": "2026-12-18"
-    },
-    "url:https://stereogum.com/2504902/album-of-the-week-quicksand-bring-on-the-psychics/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2504902/album-of-the-week-quicksand-bring-on-the-psychics/reviews/album-of-the-week/",
-      "headline": "Quicksand Bring On The Psychics",
-      "host": "stereogum.com",
-      "title": "Quicksand Bring On The Psychics",
-      "artist": "",
-      "published": "2026-07-14"
-    },
-    "url:https://stereogum.com/2504380/album-of-the-week-kelela-new-avatar/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2504380/album-of-the-week-kelela-new-avatar/reviews/album-of-the-week/",
-      "headline": "Kelela new avatar",
-      "host": "stereogum.com",
-      "title": "Kelela new avatar",
-      "artist": "",
-      "published": "2026-07-07"
     }
   },
   "rejected": {
