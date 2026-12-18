@@ -12619,6 +12619,36 @@
       "artist": "",
       "published": "2026-07-28",
       "last_attempt": "2026-12-18"
+    },
+    "url:https://pitchfork.com/reviews/albums/olivia-rodrigo-you-seem-pretty-sad-for-a-girl-so-in-love": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/olivia-rodrigo-you-seem-pretty-sad-for-a-girl-so-in-love/",
+      "headline": "you seem pretty sad for a girl so in love",
+      "host": "pitchfork.com",
+      "title": "you seem pretty sad for a girl so in love",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-06-12"
+    },
+    "url:https://pitchfork.com/reviews/albums/b0yg1rl-novagang-exit-2b": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/b0yg1rl-novagang-exit-2b/",
+      "headline": "EXIT 2B",
+      "host": "pitchfork.com",
+      "title": "EXIT 2B",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-06-09"
+    },
+    "url:https://stereogum.com/2502000/album-of-the-week-styrofoam-winos-any-river/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2502000/album-of-the-week-styrofoam-winos-any-river/reviews/album-of-the-week/",
+      "headline": "Styrofoam Winos Any River",
+      "host": "stereogum.com",
+      "title": "Styrofoam Winos Any River",
+      "artist": "",
+      "published": "2026-06-16",
+      "last_attempt": "2026-12-18"
     }
   },
   "rejected": {
