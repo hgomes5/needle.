@@ -179,7 +179,7 @@
   "f50db738-adc3-4986-928c-a2af7b9a097d": {
     "album": "Live at Carnegie Hall",
     "artist": "Cameron Winter",
-    "checked": "2026-12-18"
+    "checked": "2026-12-19"
   },
   "fb8011c9-6074-4aba-a737-0887ec3f5e42": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/78/36/dc/7836dcd6-549d-4604-be67-9c98fbf76cda/mzaf_3903386414308235918.plus.aac.p.m4a",
@@ -2314,5 +2314,65 @@
     "album": "DAYTONA",
     "artist": "Pusha T",
     "checked": "2026-12-18"
+  },
+  "f87f5a13-c17d-4d0c-a36c-1e2b639466db": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/9c/a7/5d9ca7da-1d59-24f6-d906-2460381d392f/mzaf_12183252018789150618.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/the-pulley/6771438710?i=6771438711&uo=4",
+    "title": "The Pulley",
+    "album": "Lightspheres on Their Way",
+    "artist": "Lily Seabird",
+    "checked": "2026-12-19"
+  },
+  "c5f84905-0f9c-4e2b-8a56-b2ff60464a76": {
+    "album": "LEGACY! LEGACY!",
+    "artist": "Jamila Woods",
+    "checked": "2026-12-19"
+  },
+  "c6106d68-3fd7-4dc3-ad97-865e8a47f9b7": {
+    "album": "Hypnos",
+    "artist": "Ravyn Lenae",
+    "checked": "2026-12-19"
+  },
+  "c65de046-7a48-4269-b4e5-4db0ed328f47": {
+    "album": "CALL ME IF YOU GET LOST",
+    "artist": "Tyler, The Creator",
+    "checked": "2026-12-19"
+  },
+  "c65fb96b-08dc-44b4-b0ca-3576317b5513": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ff/38/f6/ff38f6b1-8c11-de8d-8e95-3eb72235806f/mzaf_5245399503830803353.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/953/1463962813?i=1463962823&uo=4",
+    "title": "953",
+    "album": "Schlagenheim",
+    "artist": "black midi",
+    "checked": "2026-12-19"
+  },
+  "c70deb1c-54c4-426d-8372-2feda98982d8": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/00/b8/4b00b8d7-fe49-aca5-922b-97f48b7eaf4b/mzaf_618059688617513945.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/slave-species-of-the-gods/1481510602?i=1481510605&uo=4",
+    "title": "Slave Species of the Gods",
+    "album": "Hidden History of the Human Race",
+    "artist": "Blood Incantation",
+    "checked": "2026-12-19"
+  },
+  "c7ecbe20-3924-4462-996a-bdfbefe4ae2e": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/20/49/2f204948-2d27-8b57-bfad-9c6e96ecba99/mzaf_2196946164508690917.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/arrow/1616711163?i=1616711539&uo=4",
+    "title": "Arrow",
+    "album": "Cherry",
+    "artist": "Daphni",
+    "checked": "2026-12-19"
+  },
+  "c87a52c3-c88f-4b4b-92d1-e2455224bfe5": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/08/d7/7308d78f-0f43-2d45-3eb6-ca6feac1241b/mzaf_7073766177697119882.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/yarrow/6841632192?i=6841632196&uo=4",
+    "title": "Yarrow",
+    "album": "Loom Dream",
+    "artist": "Leif",
+    "checked": "2026-12-19"
+  },
+  "c942e0ab-e950-4f3c-b8c2-6f601f4bc237": {
+    "album": "Mondays at The Enfield Tennis Academy",
+    "artist": "Jeff Parker ETA IVtet",
+    "checked": "2026-12-19"
   }
 }

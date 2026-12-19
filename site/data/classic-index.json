@@ -11551,6 +11551,7 @@
     "4af815ea-5fe3-4649-a342-1e964aa3d6fd",
     "4c4eee61-da1e-4115-8eb9-07e5b671fefe",
     "4c5a17f8-b098-48a1-8cbd-1772b2e5e3fc",
+    "4c7f0597-8f7f-49f0-8258-ebf7b67712bc",
     "4cfc8830-0de7-4617-b886-ce9507f7580d",
     "4f195d0d-7e0f-4162-a30e-ed118315b42b",
     "4f2282bf-1642-4e3b-b379-8f21e4a81078",
@@ -12048,7 +12049,8 @@
       "title": "Inferno",
       "artist": "",
       "title_only": true,
-      "published": "2026-05-29"
+      "published": "2026-05-29",
+      "last_attempt": "2026-12-19"
     },
     "url:https://pitchfork.com/reviews/albums/aldous-harding-train-on-the-island": {
       "source": "Pitchfork · Best New Albums",
@@ -12160,15 +12162,6 @@
       "published": "2026-06-09",
       "last_attempt": "2026-12-18"
     },
-    "url:https://stereogum.com/2500983/album-of-the-week-slippers-slippers-08/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2500983/album-of-the-week-slippers-slippers-08/reviews/album-of-the-week/",
-      "headline": "Slippers Slippers 08",
-      "host": "stereogum.com",
-      "title": "Slippers Slippers 08",
-      "artist": "",
-      "published": "2026-06-02"
-    },
     "url:https://stereogum.com/2500138/album-of-the-week-ear-rumspringa/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2500138/album-of-the-week-ear-rumspringa/reviews/album-of-the-week/",
@@ -12176,7 +12169,8 @@
       "host": "stereogum.com",
       "title": "ear Rumspringa",
       "artist": "",
-      "published": "2026-05-26"
+      "published": "2026-05-26",
+      "last_attempt": "2026-12-19"
     },
     "url:https://stereogum.com/2499260/album-of-the-week-lowertown-ugly-duckling-union/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
@@ -12620,26 +12614,6 @@
       "published": "2026-07-28",
       "last_attempt": "2026-12-18"
     },
-    "url:https://pitchfork.com/reviews/albums/olivia-rodrigo-you-seem-pretty-sad-for-a-girl-so-in-love": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/olivia-rodrigo-you-seem-pretty-sad-for-a-girl-so-in-love/",
-      "headline": "you seem pretty sad for a girl so in love",
-      "host": "pitchfork.com",
-      "title": "you seem pretty sad for a girl so in love",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-06-12"
-    },
-    "url:https://pitchfork.com/reviews/albums/b0yg1rl-novagang-exit-2b": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/b0yg1rl-novagang-exit-2b/",
-      "headline": "EXIT 2B",
-      "host": "pitchfork.com",
-      "title": "EXIT 2B",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-06-09"
-    },
     "url:https://stereogum.com/2502000/album-of-the-week-styrofoam-winos-any-river/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2502000/album-of-the-week-styrofoam-winos-any-river/reviews/album-of-the-week/",
@@ -12650,16 +12624,6 @@
       "published": "2026-06-16",
       "last_attempt": "2026-12-18"
     },
-    "url:https://pitchfork.com/reviews/albums/sml-spontaneous-music-live": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/sml-spontaneous-music-live/",
-      "headline": "Spontaneous Music Live",
-      "host": "pitchfork.com",
-      "title": "Spontaneous Music Live",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-06-30"
-    },
     "url:https://stereogum.com/2504380/album-of-the-week-kelela-new-avatar/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2504380/album-of-the-week-kelela-new-avatar/reviews/album-of-the-week/",
@@ -12669,15 +12633,6 @@
       "artist": "",
       "published": "2026-07-07",
       "last_attempt": "2026-12-18"
-    },
-    "url:https://stereogum.com/2502949/album-of-the-week-tasha-you-are-spring/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2502949/album-of-the-week-tasha-you-are-spring/reviews/album-of-the-week/",
-      "headline": "Tasha You Are Spring!",
-      "host": "stereogum.com",
-      "title": "Tasha You Are Spring!",
-      "artist": "",
-      "published": "2026-06-23"
     }
   },
   "rejected": {

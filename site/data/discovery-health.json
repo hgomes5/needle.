@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "added_seed": 0,
-  "added_online": 0,
+  "added_online": 1,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -41,6 +41,11 @@
       "filtered": 20
     },
     {
+      "source": "Pitchfork · Best New Albums",
+      "status": "unmatched",
+      "headline": "Inferno"
+    },
+    {
       "source": "Stereogum · Album of the Week",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
@@ -52,11 +57,13 @@
     }
   ],
   "reclassified": 0,
-  "added_online_by_kind": {},
+  "added_online_by_kind": {
+    "classic": 1
+  },
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 75,
+  "pending_feed": 70,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,10 +74,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 6
+    "recent_feeds": 13
   },
   "http_failures": {
-    "musicbrainz.org": 4
+    "musicbrainz.org": 5
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,20 +87,21 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 6
+    "musicbrainz.org": 13,
+    "query.wikidata.org": 1
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1797623432
+    "at": 1797672324
   },
-  "total": 511,
+  "total": 512,
   "counts": {
     "recent": 59,
-    "classic": 452,
-    "available_classic": 446,
-    "available_recent": 44
+    "classic": 453,
+    "available_classic": 447,
+    "available_recent": 43
   },
   "genres": {
     "Afrobeat": 1,
@@ -315,7 +323,7 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 21,
+    "reserved_or_past": 22,
     "missing_genre": 44
   },
   "classified": 464,
@@ -325,7 +333,6 @@
     "recent": 500
   },
   "warnings": [
-    "No online albums added this run (see source diagnostics).",
     "No new recent albums collected this run."
   ]
 }
