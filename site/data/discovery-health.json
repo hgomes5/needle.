@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "added_seed": 0,
   "added_online": 0,
   "sources": [
@@ -41,7 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Stereogum · Album of the Week",
+      "source": "Pitchfork · Best New Albums",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -51,12 +51,12 @@
       "candidates": 0
     }
   ],
-  "reclassified": 0,
+  "reclassified": 1,
   "added_online_by_kind": {},
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 77,
+  "pending_feed": 74,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,7 +67,7 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 3
+    "recent_feeds": 6
   },
   "http_failures": {
     "musicbrainz.org": 3
@@ -80,21 +80,21 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 3,
+    "musicbrainz.org": 6,
     "query.wikidata.org": 1
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1797707385
+    "at": 1797759188
   },
   "total": 512,
   "counts": {
-    "recent": 59,
-    "classic": 453,
-    "available_classic": 447,
-    "available_recent": 43
+    "recent": 58,
+    "classic": 454,
+    "available_classic": 448,
+    "available_recent": 41
   },
   "genres": {
     "Afrobeat": 1,
@@ -104,7 +104,6 @@
     "Art Pop": 1,
     "Baroque Pop": 1,
     "Bluegrass": 1,
-    "Classical": 1,
     "Country": 1,
     "Dream Pop": 1,
     "Drum and Bass": 1,
@@ -316,7 +315,7 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 22,
+    "reserved_or_past": 23,
     "missing_genre": 44
   },
   "classified": 464,
@@ -327,6 +326,7 @@
   },
   "warnings": [
     "No online albums added this run (see source diagnostics).",
+    "Low recent-album reserve (<42; about 60 days at 70%).",
     "No new recent albums collected this run."
   ]
 }

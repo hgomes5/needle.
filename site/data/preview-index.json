@@ -52,7 +52,7 @@
     "title": "My Lagan Love (Arr. for Soprano and Piano by Hamilton Harty)",
     "album": "The Deeps Have Music",
     "artist": "Beth Taylor & Hamish Brown",
-    "checked": "2026-12-10"
+    "checked": "2026-12-20"
   },
   "4c4eee61-da1e-4115-8eb9-07e5b671fefe": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/39/80/fd39809c-85a0-48db-e2a6-e5536a51cf87/mzaf_17480287566624243135.plus.aac.p.m4a",
@@ -179,7 +179,7 @@
   "f50db738-adc3-4986-928c-a2af7b9a097d": {
     "album": "Live at Carnegie Hall",
     "artist": "Cameron Winter",
-    "checked": "2026-12-19"
+    "checked": "2026-12-20"
   },
   "fb8011c9-6074-4aba-a737-0887ec3f5e42": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/78/36/dc/7836dcd6-549d-4604-be67-9c98fbf76cda/mzaf_3903386414308235918.plus.aac.p.m4a",
@@ -2443,5 +2443,51 @@
     "album": "U",
     "artist": "underscores",
     "checked": "2026-12-19"
+  },
+  "cf75fd5a-ca84-4371-94d7-27410360f06b": {
+    "album": "Punisher",
+    "artist": "Phoebe Bridgers",
+    "checked": "2026-12-20"
+  },
+  "coltrane-love": {
+    "album": "A Love Supreme",
+    "artist": "John Coltrane",
+    "checked": "2026-12-20"
+  },
+  "d0ca24de-27aa-4a3b-a53a-7ae2a205a4db": {
+    "album": "Pray for Haiti",
+    "artist": "Mach‐Hommy",
+    "checked": "2026-12-20"
+  },
+  "d1e4e7cd-95aa-4fa9-b394-e1e57421d8d1": {
+    "album": "Luminescent Creatures",
+    "artist": "青葉市子",
+    "checked": "2026-12-20"
+  },
+  "d1fd3845-664c-4211-a92f-343db83d363a": {
+    "album": "Ten Fold",
+    "artist": "Yaya Bey",
+    "checked": "2026-12-20"
+  },
+  "d24e94ad-80e2-405d-b20a-8fd6927213dd": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/74/13/5a/74135a72-8623-ec98-2a14-a300b866278b/mzaf_12873178385671960852.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/quorum/1391898131?i=1391898344&uo=4",
+    "title": "Quorum",
+    "album": "Double Negative",
+    "artist": "Low",
+    "checked": "2026-12-20"
+  },
+  "d311b0eb-11b0-4115-a989-c18189b60b2f": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7c/d1/2f/7cd12f7e-a3a2-42f3-ecb4-37dbe5826ac7/mzaf_12321660127952402699.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/we-are-torn-wide-open/1884319212?i=1884319215&uo=4",
+    "title": "We Are Torn Wide Open",
+    "album": "An Undying Love for a Burning World",
+    "artist": "Neurosis",
+    "checked": "2026-12-20"
+  },
+  "d36553b5-d136-45ca-bda4-91e9adfd40d9": {
+    "album": "KicK iii",
+    "artist": "Arca",
+    "checked": "2026-12-20"
   }
 }
