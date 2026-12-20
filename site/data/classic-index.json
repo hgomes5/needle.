@@ -12673,6 +12673,26 @@
       "title": "Slippers Slippers 08",
       "artist": "",
       "published": "2026-06-02"
+    },
+    "url:https://pitchfork.com/reviews/albums/sml-spontaneous-music-live": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/sml-spontaneous-music-live/",
+      "headline": "Spontaneous Music Live",
+      "host": "pitchfork.com",
+      "title": "Spontaneous Music Live",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-06-30",
+      "last_attempt": "2026-12-20"
+    },
+    "url:https://stereogum.com/2502949/album-of-the-week-tasha-you-are-spring/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2502949/album-of-the-week-tasha-you-are-spring/reviews/album-of-the-week/",
+      "headline": "Tasha You Are Spring!",
+      "host": "stereogum.com",
+      "title": "Tasha You Are Spring!",
+      "artist": "",
+      "published": "2026-06-23"
     }
   },
   "rejected": {
