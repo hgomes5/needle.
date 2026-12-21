@@ -1,7 +1,7 @@
 {
   "date": "2026-12-21",
   "added_seed": 0,
-  "added_online": 0,
+  "added_online": 2,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -52,11 +52,13 @@
     }
   ],
   "reclassified": 0,
-  "added_online_by_kind": {},
+  "added_online_by_kind": {
+    "classic": 2
+  },
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 77,
+  "pending_feed": 72,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,10 +69,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 3
+    "recent_feeds": 10
   },
   "http_failures": {
-    "musicbrainz.org": 3
+    "musicbrainz.org": 5
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,20 +82,20 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 3,
+    "musicbrainz.org": 10,
     "query.wikidata.org": 1
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1797847615
+    "at": 1797850325
   },
-  "total": 512,
+  "total": 514,
   "counts": {
     "recent": 58,
-    "classic": 454,
-    "available_classic": 448,
+    "classic": 456,
+    "available_classic": 450,
     "available_recent": 40
   },
   "genres": {
@@ -316,7 +318,7 @@
   },
   "excluded": {
     "reserved_or_past": 24,
-    "missing_genre": 43
+    "missing_genre": 45
   },
   "classified": 464,
   "missing_days": [],
@@ -325,7 +327,6 @@
     "recent": 500
   },
   "warnings": [
-    "No online albums added this run (see source diagnostics).",
     "Low recent-album reserve (<42; about 60 days at 70%).",
     "No new recent albums collected this run."
   ]

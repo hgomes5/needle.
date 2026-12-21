@@ -11730,6 +11730,7 @@
     "a32fb3f5-0c38-47cc-980c-44cc181c52de",
     "a35d1120-2f27-41ca-8340-58cc1ea750b2",
     "a392a1a8-8d91-4a79-82a4-0f7e894eb435",
+    "a46e7c2e-c3af-48b5-b683-440e01081bb8",
     "a4e2c243-afb5-4df4-8a9e-70293e245bb4",
     "a7f2202c-d606-49d4-ad6a-b2d5fbe26bb1",
     "a89c1a1f-8787-42d2-ba69-dd3fcf810cf7",
@@ -11896,6 +11897,7 @@
     "f1eb6b16-413c-487e-a7c9-1fd94d279152",
     "f27e47f4-86b0-42cf-a8f5-0d5c5ffe44b8",
     "f2d14b6c-f804-4402-975a-1f2c6d08d779",
+    "f3bab073-dd83-4b4d-960c-c4160bd387c1",
     "f3ddf9a6-ab09-42af-828f-e77e269d3256",
     "f455f658-dd55-4790-8cd3-99c7c273018a",
     "f480ab60-a5c1-4472-8789-393d0b0e4a7a",
@@ -12060,7 +12062,8 @@
       "title": "Train on the Island",
       "artist": "",
       "title_only": true,
-      "published": "2026-05-08"
+      "published": "2026-05-08",
+      "last_attempt": "2026-12-21"
     },
     "url:https://pitchfork.com/reviews/albums/ana-roxanne-poem-1": {
       "source": "Pitchfork · Best New Albums",
@@ -12171,24 +12174,6 @@
       "artist": "",
       "published": "2026-05-26",
       "last_attempt": "2026-12-19"
-    },
-    "url:https://stereogum.com/2499260/album-of-the-week-lowertown-ugly-duckling-union/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2499260/album-of-the-week-lowertown-ugly-duckling-union/reviews/album-of-the-week/",
-      "headline": "Lowertown Ugly Duckling Union",
-      "host": "stereogum.com",
-      "title": "Lowertown Ugly Duckling Union",
-      "artist": "",
-      "published": "2026-05-19"
-    },
-    "url:https://stereogum.com/2498695/album-of-the-week-touch-girl-apple-blossom-graceful/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2498695/album-of-the-week-touch-girl-apple-blossom-graceful/reviews/album-of-the-week/",
-      "headline": "Touch Girl Apple Blossom Graceful",
-      "host": "stereogum.com",
-      "title": "Touch Girl Apple Blossom Graceful",
-      "artist": "",
-      "published": "2026-05-12"
     },
     "url:https://stereogum.com/2497851/album-of-the-week-aldous-harding-train-on-the-island/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
@@ -12645,16 +12630,6 @@
       "published": "2026-06-12",
       "last_attempt": "2026-12-20"
     },
-    "url:https://pitchfork.com/reviews/albums/b0yg1rl-novagang-exit-2b": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/b0yg1rl-novagang-exit-2b/",
-      "headline": "EXIT 2B",
-      "host": "pitchfork.com",
-      "title": "EXIT 2B",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-06-09"
-    },
     "url:https://stereogum.com/2504902/album-of-the-week-quicksand-bring-on-the-psychics/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2504902/album-of-the-week-quicksand-bring-on-the-psychics/reviews/album-of-the-week/",
@@ -12664,15 +12639,6 @@
       "artist": "",
       "published": "2026-07-14",
       "last_attempt": "2026-12-19"
-    },
-    "url:https://stereogum.com/2500983/album-of-the-week-slippers-slippers-08/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2500983/album-of-the-week-slippers-slippers-08/reviews/album-of-the-week/",
-      "headline": "Slippers Slippers 08",
-      "host": "stereogum.com",
-      "title": "Slippers Slippers 08",
-      "artist": "",
-      "published": "2026-06-02"
     },
     "url:https://pitchfork.com/reviews/albums/sml-spontaneous-music-live": {
       "source": "Pitchfork · Best New Albums",
@@ -12684,15 +12650,6 @@
       "title_only": true,
       "published": "2026-06-30",
       "last_attempt": "2026-12-20"
-    },
-    "url:https://stereogum.com/2502949/album-of-the-week-tasha-you-are-spring/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2502949/album-of-the-week-tasha-you-are-spring/reviews/album-of-the-week/",
-      "headline": "Tasha You Are Spring!",
-      "host": "stereogum.com",
-      "title": "Tasha You Are Spring!",
-      "artist": "",
-      "published": "2026-06-23"
     },
     "url:https://pitchfork.com/reviews/albums/nirosta-steel-my-skyscraper": {
       "source": "Pitchfork · Best New Albums",
