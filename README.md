@@ -1,2 +1,2 @@
-# needle. 0.6.6
-Substitui os ficheiros site/ pelos correspondentes no repositório. Centramento desktop por CSS Grid com duas faixas iguais e conteúdo sem zoom dinâmico. Em alturas insuficientes, o main permite scroll sem cortar o início. Mobile mantém as regras existentes. JavaScript continua a ajustar apenas o título. Cache PWA atualizado. Validação: sintaxe JavaScript; teste visual não concluído (Chromium não respondeu).
+# needle. 0.6.7
+Mobile: entrada com fade de opacidade sem deslocamento; animações de capa preservadas. Atualização incremental sobre 0.6.6. Validação sintática, sem teste em dispositivo.

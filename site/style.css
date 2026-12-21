@@ -544,7 +544,7 @@ body:has(.album-layout) .top nav .nav-indicator{background:var(--ink)}
 .album-detail-card .facts dt{display:flex;align-items:flex-start;gap:4px}
 .album-detail-card .fact-glyph{display:block;width:13px;height:13px;flex:none;color:var(--muted)}
 
-/* v0.6.6 — equal CSS grid tracks above and below the unscaled album. */
+/* v0.6.7 — equal CSS grid tracks above and below the unscaled album. */
 @media(min-width:1000px){
  body:has(main>.album-layout){height:100dvh;min-height:0;overflow:hidden}
  body:has(main>.album-layout)>.top,body:has(main>.album-layout)>footer{flex:0 0 auto;margin-block:0}
@@ -569,3 +569,15 @@ body:has(.album-layout) .top nav .nav-indicator{background:var(--ink)}
 .vinyl-recall-active body>main{pointer-events:none}
 .vinyl-recall-active .hero-vinyl-record{will-change:transform}
 .vinyl-recall-active .hero-cover .art{pointer-events:none}
+
+/* Mobile startup: opacity only; never translate the layout or the cover. */
+@media(max-width:999px){
+ main{transition:opacity .42s cubic-bezier(.2,.65,.3,1)}
+ main.startup-enter{opacity:0;transition:none}
+ main:has(>.startup-loading){justify-content:center;align-items:center}
+ .startup-loading{margin:auto}
+ .reveal{animation:needle-mobile-fade .42s ease both}
+ .album-layout .hero{animation:none}
+}
+@keyframes needle-mobile-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){main{transition:none!important}main.startup-enter{opacity:1}.reveal{animation:none!important}}
