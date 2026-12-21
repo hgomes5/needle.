@@ -12661,6 +12661,44 @@
       "title_only": true,
       "published": "2026-07-09",
       "last_attempt": "2026-12-21"
+    },
+    "url:https://pitchfork.com/reviews/albums/b0yg1rl-novagang-exit-2b": {
+      "source": "Pitchfork · Best New Albums",
+      "source_url": "https://pitchfork.com/reviews/albums/b0yg1rl-novagang-exit-2b/",
+      "headline": "EXIT 2B",
+      "host": "pitchfork.com",
+      "title": "EXIT 2B",
+      "artist": "",
+      "title_only": true,
+      "published": "2026-06-09",
+      "last_attempt": "2026-12-21"
+    },
+    "url:https://stereogum.com/2500983/album-of-the-week-slippers-slippers-08/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2500983/album-of-the-week-slippers-slippers-08/reviews/album-of-the-week/",
+      "headline": "Slippers Slippers 08",
+      "host": "stereogum.com",
+      "title": "Slippers Slippers 08",
+      "artist": "",
+      "published": "2026-06-02"
+    },
+    "url:https://stereogum.com/2499260/album-of-the-week-lowertown-ugly-duckling-union/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2499260/album-of-the-week-lowertown-ugly-duckling-union/reviews/album-of-the-week/",
+      "headline": "Lowertown Ugly Duckling Union",
+      "host": "stereogum.com",
+      "title": "Lowertown Ugly Duckling Union",
+      "artist": "",
+      "published": "2026-05-19"
+    },
+    "url:https://stereogum.com/2498695/album-of-the-week-touch-girl-apple-blossom-graceful/reviews/album-of-the-week": {
+      "source": "Stereogum · Album of the Week",
+      "source_url": "https://stereogum.com/2498695/album-of-the-week-touch-girl-apple-blossom-graceful/reviews/album-of-the-week/",
+      "headline": "Touch Girl Apple Blossom Graceful",
+      "host": "stereogum.com",
+      "title": "Touch Girl Apple Blossom Graceful",
+      "artist": "",
+      "published": "2026-05-12"
     }
   },
   "rejected": {
