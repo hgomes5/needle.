@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "added_seed": 0,
   "added_online": 0,
   "sources": [
@@ -56,7 +56,7 @@
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 76,
+  "pending_feed": 75,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,10 +67,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 4
+    "recent_feeds": 7
   },
   "http_failures": {
-    "musicbrainz.org": 3
+    "musicbrainz.org": 5
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,20 +80,21 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 4
+    "musicbrainz.org": 7,
+    "query.wikidata.org": 1
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1797892834
+    "at": 1797935316
   },
   "total": 514,
   "counts": {
     "recent": 58,
     "classic": 456,
     "available_classic": 450,
-    "available_recent": 40
+    "available_recent": 39
   },
   "genres": {
     "Afrobeat": 1,
@@ -314,8 +315,8 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 24,
-    "missing_genre": 45
+    "reserved_or_past": 25,
+    "missing_genre": 44
   },
   "classified": 464,
   "missing_days": [],

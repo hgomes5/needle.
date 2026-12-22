@@ -12683,15 +12683,6 @@
       "published": "2026-06-02",
       "last_attempt": "2026-12-21"
     },
-    "url:https://stereogum.com/2499260/album-of-the-week-lowertown-ugly-duckling-union/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2499260/album-of-the-week-lowertown-ugly-duckling-union/reviews/album-of-the-week/",
-      "headline": "Lowertown Ugly Duckling Union",
-      "host": "stereogum.com",
-      "title": "Lowertown Ugly Duckling Union",
-      "artist": "",
-      "published": "2026-05-19"
-    },
     "url:https://stereogum.com/2498695/album-of-the-week-touch-girl-apple-blossom-graceful/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2498695/album-of-the-week-touch-girl-apple-blossom-graceful/reviews/album-of-the-week/",
@@ -12699,7 +12690,8 @@
       "host": "stereogum.com",
       "title": "Touch Girl Apple Blossom Graceful",
       "artist": "",
-      "published": "2026-05-12"
+      "published": "2026-05-12",
+      "last_attempt": "2026-12-22"
     }
   },
   "rejected": {
