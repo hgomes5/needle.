@@ -41,7 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Stereogum · Album of the Week",
+      "source": "Pitchfork · Best New Albums",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -67,10 +67,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 7
+    "recent_feeds": 5
   },
   "http_failures": {
-    "musicbrainz.org": 5
+    "musicbrainz.org": 3
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,14 +80,14 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 7,
+    "musicbrainz.org": 5,
     "query.wikidata.org": 1
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1797935316
+    "at": 1797972820
   },
   "total": 514,
   "counts": {
