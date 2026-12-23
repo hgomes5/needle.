@@ -2,7 +2,7 @@
   "beatles-abbey": {
     "album": "Abbey Road",
     "artist": "The Beatles",
-    "checked": "2026-12-09"
+    "checked": "2026-12-23"
   },
   "miles-kind": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/e8/0a/54e80a8b-1d60-6b59-e908-6fd65c4ff783/mzaf_2469862574651846302.plus.aac.p.m4a",
@@ -34,17 +34,17 @@
     "title": "Feelingz Go Numb",
     "album": "Emotional Junglist",
     "artist": "Nia Archives",
-    "checked": "2026-12-10"
+    "checked": "2026-12-23"
   },
   "15010f36-5433-4a29-9b68-26c13fb4c7ec": {
     "album": "Music, Fashion, Film",
     "artist": "Charli xcx",
-    "checked": "2026-12-10"
+    "checked": "2026-12-23"
   },
   "27a54d93-207f-4ba6-b2bc-9053373ad342": {
     "album": "Popstar",
     "artist": "Tinashe",
-    "checked": "2026-12-10"
+    "checked": "2026-12-23"
   },
   "408a0912-a005-454b-a2a8-fb16fff5b195": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/38/69/ad3869d8-00ed-6344-eb5f-904e16bf9785/mzaf_13828110110236533291.plus.aac.p.m4a",
@@ -68,7 +68,7 @@
     "title": "The Drums (Live)",
     "album": "Spontaneous Music Live",
     "artist": "SML",
-    "checked": "2026-12-10"
+    "checked": "2026-12-23"
   },
   "6c06e277-ab82-41bf-9202-a5840e37c22": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/79/13/ba79135a-0218-ba05-52fe-3d5bc6b1f062/mzaf_12392498253099505997.plus.aac.p.m4a",
@@ -76,7 +76,7 @@
     "title": "rumors of light",
     "album": "fata morgana",
     "artist": "L’Rain",
-    "checked": "2026-12-10"
+    "checked": "2026-12-23"
   },
   "706578f8-fb48-47f2-806d-a047dc408332": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/1c/56/d21c563d-34d2-5ac5-e5ae-b24867a848da/mzaf_4756553347120176170.plus.aac.p.m4a",
@@ -3077,6 +3077,35 @@
   "ffe90330-8efd-49ec-b3dd-5edf11348eea": {
     "album": "ORQUÍDEAS",
     "artist": "Kali Uchis",
+    "checked": "2026-12-23"
+  },
+  "james-apollo": {
+    "album": "Live at the Apollo",
+    "artist": "James Brown",
+    "checked": "2026-12-23"
+  },
+  "joni-blue": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/d7/40/82d74051-46a4-0843-0072-bb3f7d552f5b/mzaf_513646954426248088.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/all-i-want/1492263092?i=1492263093&uo=4",
+    "title": "All I Want",
+    "album": "Blue",
+    "artist": "Joni Mitchell",
+    "checked": "2026-12-23"
+  },
+  "lauryn-miseducation": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/79/f6/3c/79f63c7c-cc4c-2b96-a7ca-7e300c3cadff/mzaf_469736941641834030.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/intro/1276760743?i=1276760744&uo=4",
+    "title": "Intro",
+    "album": "The Miseducation of Lauryn Hill",
+    "artist": "Lauryn Hill",
+    "checked": "2026-12-23"
+  },
+  "marvin-going": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/f3/f4/08f3f452-b24f-e25b-92bc-15850f1bdc6a/mzaf_14002930736666872327.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/whats-going-on/1538081586?i=1538081594&uo=4",
+    "title": "What's Going On",
+    "album": "What’s Going On",
+    "artist": "Marvin Gaye",
     "checked": "2026-12-23"
   }
 }
