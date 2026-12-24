@@ -11677,6 +11677,7 @@
     "8b47a40d-5eea-494a-a226-7433efa790f3",
     "8ba1896b-8940-4891-a3a4-0818df5746f2",
     "8c0b866c-0a74-4dba-9de0-a6d15a90da47",
+    "8ca5eb8d-3e6e-436e-8d03-90d5520632e6",
     "8dfa6a22-8718-4cc8-b4e1-d9085bd61f9f",
     "8f15d44a-5ee7-442e-ab53-e99b6d45adb3",
     "8f7e23d4-8b15-491f-b006-4a9ff5a41229",
@@ -11771,6 +11772,7 @@
     "b7cf92f5-a814-4e4c-9906-97a2af67f357",
     "b835ce22-736e-4338-8a88-f558daa84d60",
     "b88655ba-7469-48b8-a296-b9011ab73ef3",
+    "b8edcb3d-7d8d-4593-8454-5e244969fb7d",
     "b9d32d7c-22e1-431f-921f-f13b264d9c1e",
     "b9f3c1b2-5294-4790-8735-4192a20d2c7b",
     "ba79ea64-4835-46d9-845d-78314b8d9cf2",
@@ -12187,24 +12189,6 @@
       "published": "2026-04-28",
       "last_attempt": "2026-12-23"
     },
-    "url:https://stereogum.com/2496478/album-of-the-week-carla-dal-forno-confession/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2496478/album-of-the-week-carla-dal-forno-confession/reviews/album-of-the-week/",
-      "headline": "Carla dal Forno Confession",
-      "host": "stereogum.com",
-      "title": "Carla dal Forno Confession",
-      "artist": "",
-      "published": "2026-04-21"
-    },
-    "url:https://stereogum.com/2495758/album-of-the-week-winston-hightower-100-acre-wood/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2495758/album-of-the-week-winston-hightower-100-acre-wood/reviews/album-of-the-week/",
-      "headline": "Winston Hightower 100 Acre Wood",
-      "host": "stereogum.com",
-      "title": "Winston Hightower 100 Acre Wood",
-      "artist": "",
-      "published": "2026-04-14"
-    },
     "url:https://stereogum.com/2494947/album-of-the-week-wu-lyf-a-wave-that-will-never-break/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2494947/album-of-the-week-wu-lyf-a-wave-that-will-never-break/reviews/album-of-the-week/",
@@ -12212,7 +12196,8 @@
       "host": "stereogum.com",
       "title": "WU LYF A Wave That Will Never Break",
       "artist": "",
-      "published": "2026-04-07"
+      "published": "2026-04-07",
+      "last_attempt": "2026-12-24"
     },
     "url:https://stereogum.com/2494076/album-of-the-week-makthaverskan-glass-and-bones/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
