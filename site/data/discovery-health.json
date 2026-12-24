@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "added_seed": 0,
   "added_online": 0,
   "sources": [
@@ -41,7 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Stereogum · Album of the Week",
+      "source": "Pitchfork · Best New Albums",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -67,10 +67,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 5
+    "recent_feeds": 4
   },
   "http_failures": {
-    "musicbrainz.org": 4
+    "musicbrainz.org": 3
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,21 +80,21 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 5,
+    "musicbrainz.org": 4,
     "query.wikidata.org": 1
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1798058793
+    "at": 1798108756
   },
   "total": 514,
   "counts": {
     "recent": 58,
     "classic": 456,
     "available_classic": 449,
-    "available_recent": 39
+    "available_recent": 38
   },
   "genres": {
     "Afrobeat": 1,
@@ -209,7 +209,7 @@
     "experimental rock": 6,
     "flamenco": 2,
     "flamenco pop": 1,
-    "folk": 29,
+    "folk": 28,
     "folk rock": 9,
     "folktronica": 2,
     "footwork": 1,
@@ -235,7 +235,7 @@
     "hyperpop": 2,
     "hypnagogic pop": 3,
     "idm": 2,
-    "indie folk": 16,
+    "indie folk": 15,
     "indie pop": 12,
     "indie rock": 77,
     "industrial": 1,
@@ -315,7 +315,7 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 26,
+    "reserved_or_past": 27,
     "missing_genre": 44
   },
   "classified": 464,
