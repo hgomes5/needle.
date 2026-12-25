@@ -2495,7 +2495,7 @@
     "comment": "«Girlfriend», de Grace Ives, integra a seleção Pitchfork · Best New Album.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-24"
+    "wikidata_genre_attempt": "2026-12-25"
   },
   {
     "mbid": "9148e1c7-ce65-434d-9f89-78167a2c3216",
@@ -2600,7 +2600,7 @@
     "comment": "«As of Now», de Lord Jah‐Monte Ogbon, integra a seleção Pitchfork · Best New Album.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-24"
+    "wikidata_genre_attempt": "2026-12-25"
   },
   {
     "mbid": "362e059b-f4d8-4031-87d6-9118fdb5867f",
@@ -4472,7 +4472,7 @@
     "comment": "«Ten Total», de 1010benja, integra a seleção Pitchfork · Best New Album.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-24"
+    "wikidata_genre_attempt": "2026-12-25"
   },
   {
     "mbid": "1d0c63e3-cbd0-443a-8f64-0b0b100078ff",
@@ -11636,7 +11636,7 @@
     "comment": "«Confession», de Carla dal Forno, integra a seleção Stereogum · Album of the Week.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
-    "wikidata_genre_attempt": "2026-12-24"
+    "wikidata_genre_attempt": "2026-12-25"
   },
   {
     "mbid": "8ca5eb8d-3e6e-436e-8d03-90d5520632e6",
@@ -11653,6 +11653,25 @@
     "cover": "https://coverartarchive.org/release-group/8ca5eb8d-3e6e-436e-8d03-90d5520632e6/front-500",
     "metadata_source": "https://musicbrainz.org/release-group/8ca5eb8d-3e6e-436e-8d03-90d5520632e6",
     "comment": "«100 Acre Wood», de Winston Hightower, integra a seleção Stereogum · Album of the Week.",
+    "comment_auto": true,
+    "comment_mode": "Seleção editorial · guia de escuta em preparação",
+    "wikidata_genre_attempt": "2026-12-25"
+  },
+  {
+    "mbid": "57e435b2-c93a-4efc-991d-335a175138c0",
+    "artist": "Stuck",
+    "title": "Optimizer",
+    "date": "2026-03-27",
+    "kind": "classic",
+    "type": "Estúdio",
+    "genre": "",
+    "source": "Stereogum · Album of the Week",
+    "source_url": "https://stereogum.com/2493187/album-of-the-week-stuck-optimizer/reviews/album-of-the-week/",
+    "id": "57e435b2-c93a-4efc-991d-335a175138c0",
+    "color": "#687450",
+    "cover": "https://coverartarchive.org/release-group/57e435b2-c93a-4efc-991d-335a175138c0/front-500",
+    "metadata_source": "https://musicbrainz.org/release-group/57e435b2-c93a-4efc-991d-335a175138c0",
+    "comment": "«Optimizer», de Stuck, integra a seleção Stereogum · Album of the Week.",
     "comment_auto": true,
     "comment_mode": "Seleção editorial · guia de escuta em preparação",
     "wikidata_genre_attempt": "2026-12-25"

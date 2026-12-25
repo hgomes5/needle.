@@ -11573,6 +11573,7 @@
     "57abbb77-2308-4813-8367-e17f34d99238",
     "57c12332-a6e9-413a-86ee-2eb0507e44c7",
     "57d84f17-7b18-4800-b7c2-15833b468637",
+    "57e435b2-c93a-4efc-991d-335a175138c0",
     "580b7c85-e72c-4e2e-accb-286c18c60de2",
     "591e3145-737f-4765-95b3-297ea7ceb0e2",
     "5b8d6b45-e0a2-4846-8ce3-1f2d9fc9340d",
@@ -12209,15 +12210,6 @@
       "published": "2026-03-31",
       "last_attempt": "2026-12-25"
     },
-    "url:https://stereogum.com/2493187/album-of-the-week-stuck-optimizer/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2493187/album-of-the-week-stuck-optimizer/reviews/album-of-the-week/",
-      "headline": "Stuck Optimizer",
-      "host": "stereogum.com",
-      "title": "Stuck Optimizer",
-      "artist": "",
-      "published": "2026-03-24"
-    },
     "url:https://stereogum.com/2492498/album-of-the-week-grace-ives-girlfriend/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2492498/album-of-the-week-grace-ives-girlfriend/reviews/album-of-the-week/",
@@ -12225,7 +12217,8 @@
       "host": "stereogum.com",
       "title": "Grace Ives Girlfriend",
       "artist": "",
-      "published": "2026-03-17"
+      "published": "2026-03-17",
+      "last_attempt": "2026-12-25"
     },
     "url:https://stereogum.com/2491669/album-of-the-week-kim-gordon-play-me/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
