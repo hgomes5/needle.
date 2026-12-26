@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "added_seed": 0,
-  "added_online": 1,
+  "added_online": 0,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -52,13 +52,11 @@
     }
   ],
   "reclassified": 0,
-  "added_online_by_kind": {
-    "classic": 1
-  },
+  "added_online_by_kind": {},
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 74,
+  "pending_feed": 76,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -69,10 +67,11 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 6
+    "recent_feeds": 5
   },
   "http_failures": {
-    "musicbrainz.org": 3
+    "musicbrainz.org": 4,
+    "query.wikidata.org": 2
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -82,21 +81,21 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 6,
-    "query.wikidata.org": 1
+    "musicbrainz.org": 5,
+    "query.wikidata.org": 3
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1798239736
+    "at": 1798280202
   },
   "total": 517,
   "counts": {
     "recent": 58,
     "classic": 459,
     "available_classic": 451,
-    "available_recent": 38
+    "available_recent": 37
   },
   "genres": {
     "Afrobeat": 1,
@@ -317,8 +316,8 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 28,
-    "missing_genre": 47
+    "reserved_or_past": 29,
+    "missing_genre": 46
   },
   "classified": 464,
   "missing_days": [],
@@ -327,6 +326,7 @@
     "recent": 500
   },
   "warnings": [
+    "No online albums added this run (see source diagnostics).",
     "Low recent-album reserve (<42; about 60 days at 70%).",
     "No new recent albums collected this run."
   ]
