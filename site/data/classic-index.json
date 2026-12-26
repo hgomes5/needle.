@@ -12227,7 +12227,8 @@
       "host": "stereogum.com",
       "title": "Kim Gordon PLAY ME",
       "artist": "",
-      "published": "2026-03-10"
+      "published": "2026-03-10",
+      "last_attempt": "2026-12-26"
     },
     "variousartists|soundcityjoburgsouthafricastownshipsoul19691981": {
       "source": "Bandcamp Daily · Album of the Day",
@@ -12705,15 +12706,6 @@
       "artist": "",
       "published": "2026-04-14",
       "last_attempt": "2026-12-26"
-    },
-    "url:https://stereogum.com/2493187/album-of-the-week-stuck-optimizer/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2493187/album-of-the-week-stuck-optimizer/reviews/album-of-the-week/",
-      "headline": "Stuck Optimizer",
-      "host": "stereogum.com",
-      "title": "Stuck Optimizer",
-      "artist": "",
-      "published": "2026-03-24"
     }
   },
   "rejected": {
