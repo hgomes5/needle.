@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
   "added_seed": 0,
-  "added_online": 0,
+  "added_online": 1,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -41,9 +41,14 @@
       "filtered": 20
     },
     {
-      "source": "Stereogum · Album of the Week",
+      "source": "Bandcamp Daily · Album of the Day",
+      "status": "unmatched",
+      "headline": "Various Artists, “Sound City Joburg: South Africa’s Township Soul 1969-1981”"
+    },
+    {
+      "source": "Bandcamp Daily · Album of the Day",
       "status": "candidate_retry",
-      "error": "<urlopen error [Errno 101] Network is unreachable>"
+      "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
     {
       "source": "Wikidata · genre repair",
@@ -51,12 +56,14 @@
       "candidates": 0
     }
   ],
-  "reclassified": 2,
-  "added_online_by_kind": {},
+  "reclassified": 0,
+  "added_online_by_kind": {
+    "recent": 1
+  },
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 77,
+  "pending_feed": 74,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,10 +74,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 3
+    "recent_feeds": 8
   },
   "http_failures": {
-    "musicbrainz.org": 3
+    "musicbrainz.org": 5
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,20 +87,21 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 3,
+    "musicbrainz.org": 8,
     "query.wikidata.org": 1
   },
   "mb_collection_block": {
-    "operation": "unknown",
-    "status": "network",
-    "at": 1798367412
+    "operation": "search",
+    "status": 503,
+    "retry_after": true,
+    "at": 1798401169
   },
-  "total": 517,
+  "total": 518,
   "counts": {
-    "recent": 56,
+    "recent": 57,
     "classic": 461,
     "available_classic": 452,
-    "available_recent": 35
+    "available_recent": 36
   },
   "genres": {
     "Afrobeat": 1,
@@ -315,7 +323,7 @@
   },
   "excluded": {
     "reserved_or_past": 30,
-    "missing_genre": 46
+    "missing_genre": 47
   },
   "classified": 464,
   "missing_days": [],
@@ -324,8 +332,6 @@
     "recent": 500
   },
   "warnings": [
-    "No online albums added this run (see source diagnostics).",
-    "Low recent-album reserve (<42; about 60 days at 70%).",
-    "No new recent albums collected this run."
+    "Low recent-album reserve (<42; about 60 days at 70%)."
   ]
 }
