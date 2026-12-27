@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "added_seed": 0,
   "added_online": 0,
   "sources": [
@@ -43,7 +43,7 @@
     {
       "source": "Stereogum · Album of the Week",
       "status": "candidate_retry",
-      "error": "HTTP Error 503: Service Temporarily Unavailable"
+      "error": "<urlopen error [Errno 101] Network is unreachable>"
     },
     {
       "source": "Wikidata · genre repair",
@@ -51,12 +51,12 @@
       "candidates": 0
     }
   ],
-  "reclassified": 0,
+  "reclassified": 2,
   "added_online_by_kind": {},
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 75,
+  "pending_feed": 77,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -67,10 +67,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 7
+    "recent_feeds": 3
   },
   "http_failures": {
-    "musicbrainz.org": 5
+    "musicbrainz.org": 3
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -80,21 +80,20 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 7,
+    "musicbrainz.org": 3,
     "query.wikidata.org": 1
   },
   "mb_collection_block": {
-    "operation": "search",
-    "status": 503,
-    "retry_after": true,
-    "at": 1798313322
+    "operation": "unknown",
+    "status": "network",
+    "at": 1798367412
   },
   "total": 517,
   "counts": {
-    "recent": 58,
-    "classic": 459,
-    "available_classic": 451,
-    "available_recent": 37
+    "recent": 56,
+    "classic": 461,
+    "available_classic": 452,
+    "available_recent": 35
   },
   "genres": {
     "Afrobeat": 1,
@@ -137,7 +136,7 @@
     "alternative r&b": 9,
     "alternative rock": 18,
     "alté": 1,
-    "ambient": 28,
+    "ambient": 27,
     "ambient americana": 1,
     "ambient pop": 9,
     "american primitive guitar": 1,
@@ -201,10 +200,10 @@
     "electro-industrial": 1,
     "electroacoustic": 2,
     "electroclash": 1,
-    "electronic": 102,
+    "electronic": 101,
     "electropop": 4,
     "emo": 4,
-    "experimental": 37,
+    "experimental": 36,
     "experimental hip hop": 6,
     "experimental rock": 6,
     "flamenco": 2,
@@ -315,7 +314,7 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 29,
+    "reserved_or_past": 30,
     "missing_genre": 46
   },
   "classified": 464,
