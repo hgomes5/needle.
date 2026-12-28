@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "added_seed": 0,
-  "added_online": 1,
+  "added_online": 0,
   "sources": [
     {
       "source": "Reserva editorial · candidatos recentes",
@@ -41,12 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Bandcamp Daily · Album of the Day",
-      "status": "unmatched",
-      "headline": "Various Artists, “Sound City Joburg: South Africa’s Township Soul 1969-1981”"
-    },
-    {
-      "source": "Bandcamp Daily · Album of the Day",
+      "source": "Pitchfork · Best New Albums",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -57,13 +52,11 @@
     }
   ],
   "reclassified": 0,
-  "added_online_by_kind": {
-    "recent": 1
-  },
+  "added_online_by_kind": {},
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 74,
+  "pending_feed": 73,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -74,7 +67,7 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 8
+    "recent_feeds": 7
   },
   "http_failures": {
     "musicbrainz.org": 5
@@ -87,21 +80,21 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 8,
+    "musicbrainz.org": 7,
     "query.wikidata.org": 1
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1798401169
+    "at": 1798455664
   },
   "total": 518,
   "counts": {
     "recent": 57,
     "classic": 461,
     "available_classic": 452,
-    "available_recent": 36
+    "available_recent": 35
   },
   "genres": {
     "Afrobeat": 1,
@@ -322,8 +315,8 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 30,
-    "missing_genre": 47
+    "reserved_or_past": 31,
+    "missing_genre": 46
   },
   "classified": 464,
   "missing_days": [],
@@ -332,6 +325,8 @@
     "recent": 500
   },
   "warnings": [
-    "Low recent-album reserve (<42; about 60 days at 70%)."
+    "No online albums added this run (see source diagnostics).",
+    "Low recent-album reserve (<42; about 60 days at 70%).",
+    "No new recent albums collected this run."
   ]
 }

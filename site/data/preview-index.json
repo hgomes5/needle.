@@ -577,12 +577,12 @@
     "title": "Welcome to My Island",
     "album": "Desire, I Want to Turn Into You",
     "artist": "Caroline Polachek",
-    "checked": "2026-12-11"
+    "checked": "2026-12-28"
   },
   "2115a6f9-9c00-4a96-90aa-8f13771845fb": {
     "album": "softscars",
     "artist": "yeule",
-    "checked": "2026-12-11"
+    "checked": "2026-12-28"
   },
   "2178c2dc-1aaf-466a-98eb-7477f7ddc285": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/c3/2a/57c32aed-847c-a2d5-2e91-04c7e62b9979/mzaf_5176255452446883093.plus.aac.p.m4a",
@@ -590,7 +590,7 @@
     "title": "Shepherd's Welcome",
     "album": "Shepherd in a Sheepskin Vest",
     "artist": "Bill Callahan",
-    "checked": "2026-12-11"
+    "checked": "2026-12-28"
   },
   "21951a7a-594a-4389-87f9-9cbad425dcb4": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/cd/b2/e5cdb289-5a5a-5b9f-1fab-e55fff4938cd/mzaf_3598998742010248632.plus.aac.p.m4a",
@@ -598,7 +598,7 @@
     "title": "Opening Night",
     "album": "Quiet Signs",
     "artist": "Jessica Pratt",
-    "checked": "2026-12-11"
+    "checked": "2026-12-28"
   },
   "23990464-bedc-4665-b021-b96b4c9b465e": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/06/60/de0660d7-8b77-9544-ad37-05f25c78d1df/mzaf_4695490359595691451.plus.aac.p.m4a",
@@ -606,7 +606,7 @@
     "title": "Plonk I",
     "album": "Plonk",
     "artist": "Huerco S.",
-    "checked": "2026-12-11"
+    "checked": "2026-12-28"
   },
   "2458a981-bc0e-4359-8f3b-b53c25ed4830": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/f2/a1/40f2a19b-aad9-9e5e-eedc-6b25ebe9625f/mzaf_9637261136044535168.plus.aac.p.m4a",
@@ -614,22 +614,22 @@
     "title": "Space 1",
     "album": "Space 1.8",
     "artist": "Nala Sinephro",
-    "checked": "2026-12-11"
+    "checked": "2026-12-28"
   },
   "247ec1bd-06a6-4faa-af47-f64d7caa1f71": {
     "album": "Did you know that there’s a tunnel under Ocean Blvd",
     "artist": "Lana Del Rey",
-    "checked": "2026-12-11"
+    "checked": "2026-12-28"
   },
   "24942280-2605-4e49-a507-67136d22a0b4": {
     "album": "So Much Fun",
     "artist": "Young Thug",
-    "checked": "2026-12-11"
+    "checked": "2026-12-28"
   },
   "24fd0887-9e83-42e3-b27e-e7f89ead4c03": {
     "album": "Norman Fucking Rockwell!",
     "artist": "Lana Del Rey",
-    "checked": "2026-12-12"
+    "checked": "2026-12-28"
   },
   "25267682-bdfc-435a-b6a7-89c266f7d0e8": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/aa/93/0faa9311-cd5a-f7b8-e42c-87bf48556472/mzaf_3981490562860124883.plus.aac.p.m4a",
@@ -3115,5 +3115,13 @@
     "album": "Sakamoto: 1996",
     "artist": "Bang on a Can All-Stars",
     "checked": "2026-12-26"
+  },
+  "9e5273f2-fd16-4842-814b-a06fbbe92f3f": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4f/3c/d1/4f3cd18e-4c2d-a82b-fd63-7a285883af8b/mzaf_5340863918745207539.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/idiofone/6795584360?i=6795584361&uo=4",
+    "title": "Idiofone",
+    "album": "Animative",
+    "artist": "Josh Johnson",
+    "checked": "2026-12-28"
   }
 }
