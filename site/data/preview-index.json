@@ -89,7 +89,7 @@
   "70f8bf0b-3d10-443a-9e80-7a34a2012dc2": {
     "album": "SWALLOW!",
     "artist": "Shygirl",
-    "checked": "2026-12-14"
+    "checked": "2026-12-29"
   },
   "71376977-e4e5-487d-9c1d-2cb6b5f95a7d": {
     "album": "Um Corpo Preto",
@@ -208,7 +208,7 @@
   "f7479a73-66a7-41be-9f77-9e70828a5809": {
     "album": "Die Lit",
     "artist": "Playboi Carti",
-    "checked": "2026-12-13"
+    "checked": "2026-12-29"
   },
   "sofie-biva": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1b/e8/3e/1be83ef8-8eec-cdce-abcc-c96f1a135f19/mzaf_16086024331696907923.plus.aac.p.m4a",
@@ -702,12 +702,12 @@
     "title": "I'M THAT GIRL",
     "album": "RENAISSANCE",
     "artist": "Beyoncé",
-    "checked": "2026-12-13"
+    "checked": "2026-12-29"
   },
   "2c5de955-68c8-426b-bcc4-31f71d192e18": {
     "album": "Whole Lotta Red",
     "artist": "Playboi Carti",
-    "checked": "2026-12-13"
+    "checked": "2026-12-29"
   },
   "2d698e91-b640-452b-894c-57837c91b854": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/f5/9c/97f59c1a-50e1-7501-72b2-d11a737f9a8a/mzaf_13126034381248885208.plus.aac.p.m4a",
@@ -715,22 +715,22 @@
     "title": "Passage Through The Spheres",
     "album": "All Life Long",
     "artist": "Kali Malone",
-    "checked": "2026-12-13"
+    "checked": "2026-12-29"
   },
   "2e79d576-9906-402f-b04e-0332f10e75f8": {
     "album": "Powerplant",
     "artist": "Girlpool",
-    "checked": "2026-12-13"
+    "checked": "2026-12-29"
   },
   "300b8e12-f4cc-4e4e-ac52-c13efffb002e": {
     "album": "im hole",
     "artist": "aya",
-    "checked": "2026-12-14"
+    "checked": "2026-12-29"
   },
   "300e6509-b05b-40f1-ab06-d9096ebf294e": {
     "album": "MAY GOD BLESS YOUR HUSTLE",
     "artist": "MIKE",
-    "checked": "2026-12-14"
+    "checked": "2026-12-29"
   },
   "3105cdad-9f5d-4c9b-a7c1-cf26f2d7e502": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/98/47/659847f3-f07f-2144-dcc1-25155bd932a6/mzaf_15118625007555974970.plus.aac.p.m4a",
@@ -738,7 +738,7 @@
     "title": "Lit Me Up",
     "album": "Science Fiction",
     "artist": "Brand New",
-    "checked": "2026-12-14"
+    "checked": "2026-12-29"
   },
   "31cf497b-5cf6-4663-8497-54a21fceb236": {
     "album": "Everything’s Fine",
@@ -3123,5 +3123,10 @@
     "album": "Animative",
     "artist": "Josh Johnson",
     "checked": "2026-12-28"
+  },
+  "001c0c77-95ee-4b9a-8292-63f237ae383a": {
+    "album": "new avatar",
+    "artist": "Kelela",
+    "checked": "2026-12-29"
   }
 }
