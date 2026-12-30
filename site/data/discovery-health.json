@@ -41,12 +41,7 @@
       "filtered": 20
     },
     {
-      "source": "Pitchfork · Best New Albums",
-      "status": "unmatched",
-      "headline": "cantu of the sower EP"
-    },
-    {
-      "source": "Pitchfork · Best New Albums",
+      "source": "Stereogum · Album of the Week",
       "status": "candidate_retry",
       "error": "HTTP Error 503: Service Temporarily Unavailable"
     },
@@ -56,7 +51,7 @@
       "candidates": 0
     }
   ],
-  "reclassified": 1,
+  "reclassified": 0,
   "added_online_by_kind": {},
   "genres_repaired": 0,
   "indexed": 3161,
@@ -72,7 +67,7 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 4
+    "recent_feeds": 3
   },
   "http_failures": {
     "musicbrainz.org": 3
@@ -85,14 +80,14 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 4,
+    "musicbrainz.org": 3,
     "query.wikidata.org": 1
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1798628194
+    "at": 1798674227
   },
   "total": 518,
   "counts": {
