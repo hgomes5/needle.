@@ -973,17 +973,17 @@
     "title": "Jesus Alone",
     "album": "Skeleton Tree",
     "artist": "Nick Cave & the Bad Seeds",
-    "checked": "2026-12-15"
+    "checked": "2026-12-31"
   },
   "4a04a70c-1b1c-42b6-b5c8-96f5b7e44daf": {
     "album": "A Martyr’s Reward",
     "artist": "Ka",
-    "checked": "2026-12-15"
+    "checked": "2026-12-31"
   },
   "4a1dd863-7f8a-4c5e-991b-ad315b367b21": {
     "album": "Mahashmashana",
     "artist": "Father John Misty",
-    "checked": "2026-12-15"
+    "checked": "2026-12-31"
   },
   "4a2445e0-58b6-42cb-b845-c7ea06c1b39c": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/6a/cb/fa6acb17-06e2-798f-5c39-a5b942f9e2fc/mzaf_15743114486542600068.plus.aac.p.m4a",
@@ -991,7 +991,7 @@
     "title": "I swear, I Really Wanted To Make A \"Rap\" Album But This Is Literally The Way The Wind Blew Me This Time",
     "album": "New Blue Sun",
     "artist": "André 3000",
-    "checked": "2026-12-15"
+    "checked": "2026-12-31"
   },
   "4af815ea-5fe3-4649-a342-1e964aa3d6fd": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/5e/2f/5c5e2f37-91ba-e6ed-914c-083085db1368/mzaf_10317831892160377020.plus.aac.p.m4a",
@@ -999,17 +999,17 @@
     "title": "Aey Nehin",
     "album": "Night Reign",
     "artist": "Arooj Aftab",
-    "checked": "2026-12-15"
+    "checked": "2026-12-31"
   },
   "4cfc8830-0de7-4617-b886-ce9507f7580d": {
     "album": "Live Laugh Love",
     "artist": "Earl Sweatshirt",
-    "checked": "2026-12-15"
+    "checked": "2026-12-31"
   },
   "4f195d0d-7e0f-4162-a30e-ed118315b42b": {
     "album": "Twin Fantasy (Mirror to Mirror)",
     "artist": "Car Seat Headrest",
-    "checked": "2026-12-15"
+    "checked": "2026-12-31"
   },
   "4f2282bf-1642-4e3b-b379-8f21e4a81078": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/bb/4c/22/bb4c22e6-8f09-fd5b-8ff3-f6fcd81e1bc1/mzaf_678721011127849049.plus.aac.p.m4a",
@@ -1022,7 +1022,7 @@
   "50b9771f-40fd-4511-bc8e-408cd3358b12": {
     "album": "A Light for Attracting Attention",
     "artist": "The Smile",
-    "checked": "2026-12-15"
+    "checked": "2026-12-31"
   },
   "51904819-4c1a-422a-b375-45039de171c1": {
     "album": "Mama, You Can Bet!",
@@ -3127,6 +3127,14 @@
   "001c0c77-95ee-4b9a-8292-63f237ae383a": {
     "album": "new avatar",
     "artist": "Kelela",
-    "checked": "2026-12-30"
+    "checked": "2026-12-31"
+  },
+  "412b61ba-292a-4f14-ae48-6637eff16e9d": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/c8/72/96c87211-959a-f312-37f3-4ef8751b0f72/mzaf_16799175884460882403.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/play-revelry/6817371474?i=6817371476&uo=4",
+    "title": "Play Revelry",
+    "album": "Where the Rubbish Goes",
+    "artist": "Soup Activists",
+    "checked": "2026-12-31"
   }
 }
