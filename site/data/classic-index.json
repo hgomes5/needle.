@@ -12285,7 +12285,7 @@
       "artist": "",
       "title_only": true,
       "published": "2026-10-19",
-      "last_attempt": "2026-12-11"
+      "last_attempt": "2026-12-31"
     },
     "url:https://stereogum.com/2530073/album-of-the-week-roc-marciano-mount-marci-ii/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
@@ -12297,16 +12297,6 @@
       "published": "2026-12-08",
       "last_attempt": "2026-12-30"
     },
-    "url:https://stereogum.com/2515021/album-of-the-week-josh-johnson-animative/reviews/album-of-the-week": {
-      "source": "Stereogum · Album of the Week",
-      "source_url": "https://stereogum.com/2515021/album-of-the-week-josh-johnson-animative/reviews/album-of-the-week/",
-      "headline": "Josh Johnson Animative",
-      "host": "stereogum.com",
-      "title": "Josh Johnson Animative",
-      "artist": "",
-      "published": "2026-10-20",
-      "last_attempt": "2026-12-11"
-    },
     "url:https://stereogum.com/2513341/album-of-the-week-cameron-winter-live-at-carnegie-hall/reviews/album-of-the-week": {
       "source": "Stereogum · Album of the Week",
       "source_url": "https://stereogum.com/2513341/album-of-the-week-cameron-winter-live-at-carnegie-hall/reviews/album-of-the-week/",
@@ -12316,17 +12306,6 @@
       "artist": "",
       "published": "2026-10-06",
       "last_attempt": "2026-12-12"
-    },
-    "url:https://pitchfork.com/reviews/albums/alchemical-sisters-alchemical-sisters": {
-      "source": "Pitchfork · Best New Albums",
-      "source_url": "https://pitchfork.com/reviews/albums/alchemical-sisters-alchemical-sisters/",
-      "headline": "Alchemical Sisters",
-      "host": "pitchfork.com",
-      "title": "Alchemical Sisters",
-      "artist": "",
-      "title_only": true,
-      "published": "2026-10-22",
-      "last_attempt": "2026-12-11"
     },
     "justice|grandtheftautovioriginalscore": {
       "source": "Bandcamp Daily · Album of the Day",
