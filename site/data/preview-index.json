@@ -1153,7 +1153,7 @@
   "5b99067d-f93e-4b1d-98df-a9d683ac2b32": {
     "album": "DFTK",
     "artist": "Yung Kayo",
-    "checked": "2026-12-16"
+    "checked": "2027-01-01"
   },
   "5bb8e065-25f9-4427-85a6-56979cb99b19": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ff/50/46/ff504668-df2e-e0cd-5605-cc0716d48ab1/mzaf_3307798065727766619.plus.aac.p.m4a",
@@ -1161,7 +1161,7 @@
     "title": "Follow My Voice",
     "album": "Not Even Happiness",
     "artist": "Julie Byrne",
-    "checked": "2026-12-16"
+    "checked": "2027-01-01"
   },
   "5bed2109-60ce-4c13-804a-fc04946ba7f7": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/03/44/d9/0344d991-5240-93f7-61b9-a721e0dd5926/mzaf_3024040870348222799.plus.aac.p.m4a",
@@ -1169,12 +1169,12 @@
     "title": "Reality TV Argument Bleeds",
     "album": "Bleeds",
     "artist": "Wednesday",
-    "checked": "2026-12-16"
+    "checked": "2027-01-01"
   },
   "5c2f70bf-800a-4155-9075-94f7366dedba": {
     "album": "I’m All Ears",
     "artist": "Let’s Eat Grandma",
-    "checked": "2026-12-16"
+    "checked": "2027-01-01"
   },
   "5c61b138-6ffa-4f14-a156-25e6d6e70120": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/3b/81/083b8190-831c-cafe-e904-7c652a0c648f/mzaf_11678467196353529563.plus.aac.p.m4a",
@@ -1182,7 +1182,7 @@
     "title": "Velvet 4 Sale",
     "album": "In a Poem Unlimited",
     "artist": "U.S. Girls",
-    "checked": "2026-12-16"
+    "checked": "2027-01-01"
   },
   "5cd7f051-a173-4d7a-84a2-74f6976139c0": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/cf/e3/1ccfe3f3-10b0-4bde-4ca6-c2a4dfeacf0d/mzaf_1630079611171854362.plus.aac.p.m4a",
@@ -1190,22 +1190,22 @@
     "title": "Tintin in Tibet",
     "album": "Now Only",
     "artist": "Mount Eerie",
-    "checked": "2026-12-16"
+    "checked": "2027-01-01"
   },
   "5d005c69-b6c5-41eb-ad1c-b22fa01ab707": {
     "album": "After the Magic",
     "artist": "파란노을",
-    "checked": "2026-12-16"
+    "checked": "2027-01-01"
   },
   "5d78819e-18b5-4d1a-a286-d816ce868044": {
     "album": "MAGDALENE",
     "artist": "FKA twigs",
-    "checked": "2026-12-16"
+    "checked": "2027-01-01"
   },
   "5db2a448-b0a0-45d1-ab3b-d02a333bb754": {
     "album": "Dedicated to Bobby Jameson",
     "artist": "Ariel Pink",
-    "checked": "2026-12-16"
+    "checked": "2027-01-01"
   },
   "5ee717bb-5c0a-40aa-af0d-29e0a0be2de1": {
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/25/36/8d2536a7-1cbd-91bb-c5ff-0c5b44b5cef3/mzaf_9598088116800541616.plus.aac.p.m4a",
@@ -3136,5 +3136,13 @@
     "album": "Where the Rubbish Goes",
     "artist": "Soup Activists",
     "checked": "2026-12-31"
+  },
+  "ccce195d-6f6b-4a3c-a3f5-38f8d7ec657d": {
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/16/56/8d165649-e39b-d0bb-f95b-e2154416ce9f/mzaf_1716952191624161594.plus.aac.p.m4a",
+    "store": "https://music.apple.com/pt/album/tomorrow/6793997982?i=6793997984&uo=4",
+    "title": "Tomorrow",
+    "album": "Cocoon",
+    "artist": "Morphine",
+    "checked": "2027-01-01"
   }
 }
