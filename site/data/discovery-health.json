@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "added_seed": 0,
   "added_online": 0,
   "sources": [
@@ -43,12 +43,7 @@
     {
       "source": "Pitchfork · Best New Albums",
       "status": "unmatched",
-      "headline": "DJ-Kicks"
-    },
-    {
-      "source": "Pitchfork · Best New Albums",
-      "status": "unmatched",
-      "headline": "Autosmile"
+      "headline": "Popstar"
     },
     {
       "source": "Stereogum · Album of the Week",
@@ -66,7 +61,7 @@
   "genres_repaired": 0,
   "indexed": 3161,
   "pending_index": 2664,
-  "pending_feed": 74,
+  "pending_feed": 66,
   "request_budgets": {
     "recent_feeds": 16,
     "recent_index": 8,
@@ -77,10 +72,10 @@
     "classic_albums": 14
   },
   "requests_by_stage": {
-    "recent_feeds": 6
+    "recent_feeds": 15
   },
   "http_failures": {
-    "musicbrainz.org": 3
+    "musicbrainz.org": 5
   },
   "blocked_hosts": [
     "musicbrainz.org"
@@ -90,20 +85,20 @@
     "stereogum.com": 1,
     "daily.bandcamp.com": 1,
     "allaboutjazz.com": 1,
-    "musicbrainz.org": 6,
+    "musicbrainz.org": 15,
     "query.wikidata.org": 1
   },
   "mb_collection_block": {
     "operation": "search",
     "status": 503,
     "retry_after": true,
-    "at": 1798839862
+    "at": 1798886159
   },
   "total": 518,
   "counts": {
     "recent": 55,
     "classic": 463,
-    "available_classic": 454,
+    "available_classic": 453,
     "available_recent": 29
   },
   "genres": {
@@ -279,7 +274,7 @@
     "plena": 1,
     "plunderphonics": 1,
     "political hip hop": 2,
-    "pop": 70,
+    "pop": 69,
     "pop rap": 7,
     "pop rock": 3,
     "post-hardcore": 3,
@@ -293,12 +288,12 @@
     "psychedelic": 1,
     "psychedelic pop": 2,
     "psychedelic rock": 3,
-    "punk": 8,
+    "punk": 7,
     "qawwali": 1,
     "r&b": 12,
     "rage": 2,
     "reggaeton": 4,
-    "rock": 107,
+    "rock": 106,
     "salsa": 1,
     "samba": 1,
     "shoegaze": 8,
@@ -324,7 +319,7 @@
     "world fusion": 1
   },
   "excluded": {
-    "reserved_or_past": 35,
+    "reserved_or_past": 36,
     "missing_genre": 43
   },
   "classified": 464,
